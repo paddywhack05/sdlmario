@@ -1,0 +1,1 @@
+/usr/bin/gcc -g CMakeFiles/mario.dir/main.c.o -o Debug/mario  -Wl,-rpath,/home/paddy/code/SdlMario/build/Debug Debug/libSDL3.so.0.5.0 

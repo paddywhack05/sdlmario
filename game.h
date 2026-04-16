@@ -1,0 +1,32 @@
+
+#ifndef GAME_H_
+#define GAME_H_
+
+
+typedef struct
+{
+    char name[20];
+    int health;
+    int state;
+    int x;
+    int y;
+}Enemy;
+typedef struct
+{
+    int lives;
+    int state;
+    int x;
+    int y;
+    int w;
+    int h;
+    bool isBig;
+    bool hasFire;
+}Player;
+typedef struct
+{
+    int timer;
+    Enemy enemyList[5];
+
+}game_t;
+
+#endif
