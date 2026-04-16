@@ -65,7 +65,7 @@ void deleteKey(SDL_Keycode key,SDL_Keycode *currentKeysDown,int *keyIndex){
     (*keyIndex)--;
     LogInput(currentKeysDown,keyIndex);
 }
-int main(){
+int main(int argc, char* argv[]){
     int width = 640;
     int height = 480;
     SDL_Window *window;
