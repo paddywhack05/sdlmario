@@ -36,7 +36,7 @@ void manageInput(Player *mario){
         printf("w");
     }
 }
-int main(){
+int main(int argc, char* argv[]){
     int width = 640;
     int height = 480;
     SDL_Window *window;
