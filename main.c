@@ -17,53 +17,24 @@ void LogInput(SDL_Keycode *currentKeysDown,int *keyIndex){
     }
     printf("\n");
 }
-void manageInput(SDL_Keycode key,Player *mario){
-            if(key == SDLK_D){
-                mario->x+=2;
-            }
-            if(key == SDLK_A){
-                mario->x-=2;
-            }
-            if(key == SDLK_S){
-                mario->y+=2;
-            }
-            if(key == SDLK_W){
-                mario->y-=2;
-            }
-}
-void insertKey(SDL_Keycode key,SDL_Keycode *currentKeysDown,int *keyIndex){
-    if(!(*keyIndex < 8)){
-        return;
+void manageInput(Player *mario){
+    const bool *state = SDL_GetKeyboardState(NULL);
+    if(state[SDL_SCANCODE_D] == true){
+        printf("d");
+        mario->x+=2;
     }
-    for(int i=0;i<=*keyIndex;i++){
-        if(currentKeysDown[i]==key){
-            return;
-        }
+    if(state[SDL_SCANCODE_A] == true){
+        mario->x-=2;
+        printf("a");
     }
-    currentKeysDown[*keyIndex] = key;
-    printf("\nbefore: %d\n",*keyIndex);
-    (*keyIndex)++;
-        printf("\nafter: %d\n",*keyIndex);
-    //keyIndex++;
-    //SDL_Log("input beforre arr %d\n",key);
-    LogInput(currentKeysDown,keyIndex);
-}
-void deleteKey(SDL_Keycode key,SDL_Keycode *currentKeysDown,int *keyIndex){
-    int i;
-    for(i=0;i<*keyIndex;i++){
-        if(currentKeysDown[i]==key){
-            currentKeysDown[i]=SDLK_UNKNOWN;
-            break;
-        }
+    if(state[SDL_SCANCODE_S] == true){
+        mario->y+=2;
+        printf("s");
     }
-    if(i==*keyIndex){
-        return;
+    if(state[SDL_SCANCODE_W] == true){
+        mario->y-=2;
+        printf("w");
     }
-    for(int j=i; j<*keyIndex;j++){
-        currentKeysDown[j]=currentKeysDown[j+1];
-    }
-    (*keyIndex)--;
-    LogInput(currentKeysDown,keyIndex);
 }
 int main(){
     int width = 640;
@@ -106,8 +77,10 @@ int main(){
         return EXIT_FAILURE;
     }
     bool running=true;
-    int keyIndex=0;
     SDL_Keycode currentKeysDown[8]={0};
+    int keyIndex=0;
+    Uint64 oldTicks=SDL_GetTicks();
+    Uint64 currentTicks=SDL_GetTicks();
     while (running) {
         while(SDL_PollEvent(&event)){
             switch(event.type){
@@ -116,39 +89,20 @@ int main(){
             break;
             case SDL_EVENT_KEY_DOWN:
             bgColor.b=230;
-            //printf("key hit %d\n",event.key.key);
-                LogInput(currentKeysDown,&keyIndex);
-            insertKey(event.key.key,currentKeysDown,&keyIndex);
-            //if(keyIndex<8){
-            //    currentKeysDown[keyIndex] = event.key.key;
-            //}
             if(event.key.key == SDLK_ESCAPE){
             running = false;
             }
-            for(int i =0;i<keyIndex;i++){
-                manageInput(currentKeysDown[i],&mario);
-            }
-            /*
-            if(event.key.key == SDLK_D){
-                mario.x+=2;
-            }
-            if(event.key.key == SDLK_A){
-                mario.x-=2;
-            }
-            if(event.key.key == SDLK_S){
-                mario.y+=2;
-            }
-            if(event.key.key == SDLK_W){
-                mario.y-=2;
-            }
-                */
             break;
             case SDL_EVENT_KEY_UP:
-            deleteKey(event.key.key,currentKeysDown,&keyIndex);
             break;
         }
         }
-        
+        currentTicks = SDL_GetTicks();
+        SDL_PumpEvents();
+        if(currentTicks > oldTicks + 10){
+        manageInput(&mario);
+        oldTicks=currentTicks;
+        }
     surface = IMG_Load("./imgs/characters.gif");
 
     texture = SDL_CreateTextureFromSurface(renderer, surface);
