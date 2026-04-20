@@ -4,7 +4,8 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
 #include "game.h"
-
+int width = 256;
+int height = 240;
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
@@ -21,24 +22,30 @@ void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
     if(state[SDL_SCANCODE_D] == true){
         printf("d");
+        if(mario->x+2+mario->w <= width){
         mario->x+=2;
+        }
     }
     if(state[SDL_SCANCODE_A] == true){
+        if(mario->x-2 >= 0){
         mario->x-=2;
+        }
         printf("a");
     }
     if(state[SDL_SCANCODE_S] == true){
+        if(mario->y+2+mario->h <= height){
         mario->y+=2;
+        }
         printf("s");
     }
     if(state[SDL_SCANCODE_W] == true){
+        if(mario->y-2 >= 0){
         mario->y-=2;
+        }
         printf("w");
     }
 }
 int main(int argc, char* argv[]){
-    int width = 640;
-    int height = 480;
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Surface *surface;
@@ -71,11 +78,13 @@ int main(int argc, char* argv[]){
     };
 
     SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS);
-    SDL_CreateWindowAndRenderer("Mario", width, height, SDL_WINDOW_MOUSE_CAPTURE|SDL_WINDOW_RESIZABLE , &window, &renderer);
+    SDL_CreateWindowAndRenderer("Mario", width, height, SDL_WINDOW_MOUSE_CAPTURE|SDL_WINDOW_RESIZABLE, &window, &renderer);
+    //SDL_WINDOW_FULLSCREEN_DESKTOP
     if(renderer==NULL||window==NULL){
         printf("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
         return EXIT_FAILURE;
     }
+    SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int keyIndex=0;
@@ -107,22 +116,32 @@ int main(int argc, char* argv[]){
 
     texture = SDL_CreateTextureFromSurface(renderer, surface);
 
-    SDL_DestroySurface(surface);
-
-
-
+            SDL_DestroySurface(surface);
             SDL_Rect mario_hitbox;
             mario_hitbox.w = mario.w; 
             mario_hitbox.h = mario.h; 
             mario_hitbox.x = mario.x;
             mario_hitbox.y = mario.y; 
             SDL_FRect mario_hitboxF;
-            SDL_RectToFRect(&mario_hitbox,&mario_hitboxF);
+            SDL_FRect bg_frect;
+            SDL_Rect bg_rect={
+                .w=width,
+                .h=height,
+                .x=0,
+                .y=0,
+            };
+            SDL_RectToFRect(&bg_rect,&bg_frect);
+            SDL_SetRenderDrawColor(renderer,0,0,0,255);
             SDL_RenderClear(renderer);
+            drawColor(renderer,bgColor);
+            //SDL_SetRenderTarget(renderer, NULL);
+            //SDL_GetRenderViewport(renderer, &bg_rect);
+            SDL_RenderFillRect(renderer,&bg_frect);
+           // SDL_FillSurfaceRect()
+            SDL_RectToFRect(&mario_hitbox,&mario_hitboxF);
             //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
             drawColor(renderer,marioColor);
             SDL_RenderRect(renderer,&mario_hitboxF);
-            drawColor(renderer,bgColor);
             //SDL_RenderRects();
             //SDL_SetRenderDrawColor(renderer,0,0,0,255);
             //SDL_FillSurfaceRect();
