@@ -65,7 +65,12 @@ int main(int argc, char* argv[]){
         .b=10,
         .a=255,
     };
-
+    SDL_Color tileColor={
+        .r=0,
+        .g=0,
+        .b=0,
+        .a=255,
+    };
     Player mario={
         .lives=3,
         .state=0,
@@ -138,6 +143,20 @@ int main(int argc, char* argv[]){
             //SDL_GetRenderViewport(renderer, &bg_rect);
             SDL_RenderFillRect(renderer,&bg_frect);
            // SDL_FillSurfaceRect()
+                       drawColor(renderer,tileColor);
+            for(int i = 0;i<30;i++){
+                for(int j = 0;j<32;j++){
+                    SDL_FRect tile_f;
+                    SDL_Rect tile={
+                        .w=8,
+                        .h=8,
+                        .x=j*8,
+                        .y=i*8,
+                    };
+                    SDL_RectToFRect(&tile,&tile_f);
+                    SDL_RenderRect(renderer,&tile_f);
+                }
+            }
             SDL_RectToFRect(&mario_hitbox,&mario_hitboxF);
             //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
             drawColor(renderer,marioColor);
