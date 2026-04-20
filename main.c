@@ -79,8 +79,8 @@ int main(int argc, char* argv[]){
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int keyIndex=0;
-    Uint64 oldTicks=SDL_GetTicks();
-    Uint64 currentTicks=SDL_GetTicks();
+    //Uint64 oldTicks=SDL_GetTicks();
+    //Uint64 currentTicks=SDL_GetTicks();
     while (running) {
         while(SDL_PollEvent(&event)){
             switch(event.type){
@@ -97,12 +97,12 @@ int main(int argc, char* argv[]){
             break;
         }
         }
-        currentTicks = SDL_GetTicks();
+        //currentTicks = SDL_GetTicks();
         SDL_PumpEvents();
-        if(currentTicks > oldTicks + 10){
+        //if(currentTicks > oldTicks + 10){
         manageInput(&mario);
-        oldTicks=currentTicks;
-        }
+        //oldTicks=currentTicks;
+        //}
     surface = IMG_Load("./imgs/characters.gif");
 
     texture = SDL_CreateTextureFromSurface(renderer, surface);
@@ -128,6 +128,7 @@ int main(int argc, char* argv[]){
             //SDL_FillSurfaceRect();
             //SDL_RenderTexture(renderer, texture, NULL, NULL);
             SDL_RenderPresent(renderer);
+            SDL_Delay(10);
     }
     SDL_DestroyWindow(window);
     SDL_Quit();
