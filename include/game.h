@@ -2,7 +2,8 @@
 #ifndef GAME_H_
 #define GAME_H_
 
-
+#include<SDL3/SDL.h>
+extern SDL_FRect marioSprite;
 typedef struct
 {
     char name[20];

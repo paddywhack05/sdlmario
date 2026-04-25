@@ -10,8 +10,13 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
 add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 add_subdirectory(SDL_image EXCLUDE_FROM_ALL)
 # Create your game executable target as usual
-add_executable(mario main.c)
-#add imgs to bin
+#add_executable(mario main.c)
+#add all c files to src
+file(GLOB SOURCES "src/*.c")
+add_executable(${PROJECT_NAME} ${SOURCES})
+#add all headers to include
+target_include_directories(${PROJECT_NAME} PRIVATE include)
+#add imgs to build
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR}/Debug)
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR})
 # Link to the actual SDL3 library.

@@ -3,7 +3,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
-#include "game.h"
+#include "../include/game.h"
 const int width = 256;
 const int height = 240;
 const int targetFps = 60;
@@ -102,12 +102,16 @@ int main(int argc, char* argv[]){
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
     SDL_Log("path is %s",SDL_GetBasePath());
-    surface = IMG_Load("imgs/mario.png");
-    if(surface ==NULL){
+    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
+    if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
-    texture = SDL_CreateTextureFromSurface(renderer, surface);
-    if(texture==NULL){
+    const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
+    SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
+    //SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
+    marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
+    SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
+    if(marioTexture==NULL){
         SDL_Log("%s",SDL_GetError());
     }
     //SDL_DestroySurface(surface);
@@ -178,7 +182,7 @@ int main(int argc, char* argv[]){
             drawColor(renderer,marioColor);
             //SDL_RenderTexture(renderer,texture,&mario_hitboxF,&mario_hitboxF);
             SDL_RenderRect(renderer,&mario_hitboxF);
-            bool err = SDL_RenderTexture(renderer,texture,NULL,&mario_hitboxF);
+            bool err = SDL_RenderTexture(renderer,marioTexture,&marioSprite,&mario_hitboxF);
             //SDL_Log("%d %s",err,SDL_GetError());
             //SDL_RenderTextureRotated()
             //SDL_RenderTexture()
@@ -195,7 +199,7 @@ int main(int argc, char* argv[]){
             }
     }
     SDL_DestroyWindow(window);
-    SDL_DestroyTexture(texture);
+    SDL_DestroyTexture(marioTexture);
     SDL_Quit();
     return 0;
 }
