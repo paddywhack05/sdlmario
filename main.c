@@ -13,15 +13,6 @@ const int DELAY = 1000 / targetFps;
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
-void LogInput(SDL_Keycode *currentKeysDown,int *keyIndex){
-    //SDL_Log("array ");
-
-    SDL_Log("keyIndex %d\n",*keyIndex);
-    for(int i=0;i<8;i++){
-        SDL_Log("%d,",currentKeysDown[i]);
-    }
-    SDL_Log("\n");
-}
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
     if(state[SDL_SCANCODE_D] == true){
@@ -47,6 +38,17 @@ void manageInput(Player *mario){
         mario->y-=2;
         }
         SDL_Log("w");
+    }
+}
+void acclerate(Player *mario){
+
+}
+void speedCheck(Player *mario){
+    if(mario->xAcceleration>3){
+
+    }
+    if(mario->yAcceleration<-4){
+        mario->yAcceleration = -4;
     }
 }
 int main(int argc, char* argv[]){
@@ -80,7 +82,7 @@ int main(int argc, char* argv[]){
         .state=0,
         .x=10,
         .y=10,
-        .w=12,
+        .w=16,
         .h=16,
         .xAcceleration=0,
         .yAcceleration=0,
@@ -97,6 +99,18 @@ int main(int argc, char* argv[]){
         return EXIT_FAILURE;
     }
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    //const char*path=SDL_GetBasePath();
+    //path = SDL_GetBasePath();
+    SDL_Log("path is %s",SDL_GetBasePath());
+    surface = IMG_Load("imgs/mario.png");
+    if(surface ==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    texture = SDL_CreateTextureFromSurface(renderer, surface);
+    if(texture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    //SDL_DestroySurface(surface);
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int keyIndex=0;
@@ -125,32 +139,21 @@ int main(int argc, char* argv[]){
         manageInput(&mario);
         //oldTicks=currentTicks;
         //}
-    surface = IMG_Load("./imgs/characters.gif");
-
-    texture = SDL_CreateTextureFromSurface(renderer, surface);
-
-            SDL_DestroySurface(surface);
-            SDL_Rect mario_hitbox;
-            mario_hitbox.w = mario.w; 
-            mario_hitbox.h = mario.h; 
-            mario_hitbox.x = mario.x;
-            mario_hitbox.y = mario.y; 
             SDL_FRect mario_hitboxF;
-            SDL_FRect bg_frect;
-            SDL_Rect bg_rect={
+            mario_hitboxF.w = mario.w; 
+            mario_hitboxF.h = mario.h; 
+            mario_hitboxF.x = mario.x;
+            mario_hitboxF.y = mario.y; 
+            SDL_FRect bg_frect={
                 .w=width,
                 .h=height,
                 .x=0,
                 .y=0,
             };
-            SDL_RectToFRect(&bg_rect,&bg_frect);
             SDL_SetRenderDrawColor(renderer,0,0,0,255);
             SDL_RenderClear(renderer);
             drawColor(renderer,bgColor);
-            //SDL_SetRenderTarget(renderer, NULL);
-            //SDL_GetRenderViewport(renderer, &bg_rect);
             SDL_RenderFillRect(renderer,&bg_frect);
-           // SDL_FillSurfaceRect()
                        drawColor(renderer,tileColor);
             for(int i = 0;i<30;i++){
                 for(int j = 0;j<32;j++){
@@ -165,10 +168,18 @@ int main(int argc, char* argv[]){
                     SDL_RenderRect(renderer,&tile_f);
                 }
             }
-            SDL_RectToFRect(&mario_hitbox,&mario_hitboxF);
             //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
+            SDL_FRect testRen={
+                .w=8,
+                .h=8,
+                .x=8,
+                .y=8,
+            };
             drawColor(renderer,marioColor);
+            //SDL_RenderTexture(renderer,texture,&mario_hitboxF,&mario_hitboxF);
             SDL_RenderRect(renderer,&mario_hitboxF);
+            bool err = SDL_RenderTexture(renderer,texture,NULL,&mario_hitboxF);
+            //SDL_Log("%d %s",err,SDL_GetError());
             //SDL_RenderTextureRotated()
             //SDL_RenderTexture()
             //SDL_RenderRects();
@@ -184,6 +195,7 @@ int main(int argc, char* argv[]){
             }
     }
     SDL_DestroyWindow(window);
+    SDL_DestroyTexture(texture);
     SDL_Quit();
     return 0;
 }

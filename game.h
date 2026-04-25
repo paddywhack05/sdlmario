@@ -19,8 +19,8 @@ typedef struct
     int y;
     int w;
     int h;
-    int xAcceleration;
-    int yAcceleration;
+    float xAcceleration;
+    float yAcceleration;
     bool isBig;
     bool hasFire;
     bool grounded;
