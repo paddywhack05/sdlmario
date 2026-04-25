@@ -4,24 +4,28 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
 #include "game.h"
-int width = 256;
-int height = 240;
+const int width = 256;
+const int height = 240;
+const int targetFps = 60;
+const int DELAY = 1000 / targetFps;
+
+  //SDL_RenderTextureRotated();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
 void LogInput(SDL_Keycode *currentKeysDown,int *keyIndex){
     //SDL_Log("array ");
 
-    printf("keyIndex %d\n",*keyIndex);
+    SDL_Log("keyIndex %d\n",*keyIndex);
     for(int i=0;i<8;i++){
-        printf("%d,",currentKeysDown[i]);
+        SDL_Log("%d,",currentKeysDown[i]);
     }
-    printf("\n");
+    SDL_Log("\n");
 }
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
     if(state[SDL_SCANCODE_D] == true){
-        printf("d");
+        SDL_Log("d");
         if(mario->x+2+mario->w <= width){
         mario->x+=2;
         }
@@ -30,19 +34,19 @@ void manageInput(Player *mario){
         if(mario->x-2 >= 0){
         mario->x-=2;
         }
-        printf("a");
+        SDL_Log("a");
     }
     if(state[SDL_SCANCODE_S] == true){
         if(mario->y+2+mario->h <= height){
         mario->y+=2;
         }
-        printf("s");
+        SDL_Log("s");
     }
     if(state[SDL_SCANCODE_W] == true){
         if(mario->y-2 >= 0){
         mario->y-=2;
         }
-        printf("w");
+        SDL_Log("w");
     }
 }
 int main(int argc, char* argv[]){
@@ -78,24 +82,28 @@ int main(int argc, char* argv[]){
         .y=10,
         .w=12,
         .h=16,
+        .xAcceleration=0,
+        .yAcceleration=0,
         .isBig=false,
         .hasFire=false,
+        .grounded=false,
     };
 
     SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS);
     SDL_CreateWindowAndRenderer("Mario", width, height, SDL_WINDOW_MOUSE_CAPTURE|SDL_WINDOW_RESIZABLE, &window, &renderer);
     //SDL_WINDOW_FULLSCREEN_DESKTOP
     if(renderer==NULL||window==NULL){
-        printf("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
+        SDL_Log("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
         return EXIT_FAILURE;
     }
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int keyIndex=0;
-    //Uint64 oldTicks=SDL_GetTicks();
-    //Uint64 currentTicks=SDL_GetTicks();
+    Uint64 startTicks;
+    Uint64 ticksElapsed;
     while (running) {
+        startTicks=SDL_GetTicks();
         while(SDL_PollEvent(&event)){
             switch(event.type){
             case SDL_EVENT_QUIT:
@@ -161,12 +169,19 @@ int main(int argc, char* argv[]){
             //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
             drawColor(renderer,marioColor);
             SDL_RenderRect(renderer,&mario_hitboxF);
+            //SDL_RenderTextureRotated()
+            //SDL_RenderTexture()
             //SDL_RenderRects();
             //SDL_SetRenderDrawColor(renderer,0,0,0,255);
             //SDL_FillSurfaceRect();
             //SDL_RenderTexture(renderer, texture, NULL, NULL);
             SDL_RenderPresent(renderer);
-            SDL_Delay(10);
+            ticksElapsed=SDL_GetTicks()-startTicks;
+            if(DELAY > ticksElapsed){
+            SDL_Delay(DELAY-ticksElapsed);
+            }else{
+                SDL_Log("frame stutter");
+            }
     }
     SDL_DestroyWindow(window);
     SDL_Quit();

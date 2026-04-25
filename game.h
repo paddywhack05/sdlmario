@@ -19,8 +19,11 @@ typedef struct
     int y;
     int w;
     int h;
+    int xAcceleration;
+    int yAcceleration;
     bool isBig;
     bool hasFire;
+    bool grounded;
 }Player;
 typedef struct
 {
