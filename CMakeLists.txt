@@ -11,6 +11,8 @@ add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)
 add_subdirectory(SDL_image EXCLUDE_FROM_ALL)
 # Create your game executable target as usual
 add_executable(mario main.c)
-
+#add imgs to bin
+file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR}/Debug)
+file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR})
 # Link to the actual SDL3 library.
 target_link_libraries(mario PRIVATE SDL3_image::SDL3_image SDL3::SDL3)
