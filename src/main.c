@@ -117,7 +117,8 @@ int main(int argc, char* argv[]){
     //SDL_DestroySurface(surface);
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
-    int keyIndex=0;
+    int frameCounter=0;
+    int marioAnimationIndex=0;
     Uint64 startTicks;
     Uint64 ticksElapsed;
     while (running) {
@@ -180,22 +181,29 @@ int main(int argc, char* argv[]){
                 .y=8,
             };
             drawColor(renderer,marioColor);
-            //SDL_RenderTexture(renderer,texture,&mario_hitboxF,&mario_hitboxF);
             SDL_RenderRect(renderer,&mario_hitboxF);
-            bool err = SDL_RenderTexture(renderer,marioTexture,&marioSprite,&mario_hitboxF);
-            //SDL_Log("%d %s",err,SDL_GetError());
+            SDL_FRect currentMarioSprite=baseMarioSprite;
+            if(frameCounter==210){
+                currentMarioSprite.x = baseMarioSprite.x+(marioAnimationIndex*2)+baseMarioSprite.w;
+                if(marioAnimationIndex!=2){
+                    marioAnimationIndex++;
+                }else{
+                    marioAnimationIndex=0;
+                }
+            }
+            bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
             //SDL_RenderTextureRotated()
-            //SDL_RenderTexture()
-            //SDL_RenderRects();
-            //SDL_SetRenderDrawColor(renderer,0,0,0,255);
-            //SDL_FillSurfaceRect();
-            //SDL_RenderTexture(renderer, texture, NULL, NULL);
             SDL_RenderPresent(renderer);
             ticksElapsed=SDL_GetTicks()-startTicks;
             if(DELAY > ticksElapsed){
             SDL_Delay(DELAY-ticksElapsed);
             }else{
                 SDL_Log("frame stutter");
+            }
+            if(frameCounter==210){
+                frameCounter=0;
+            }else{
+            frameCounter++;
             }
     }
     SDL_DestroyWindow(window);
