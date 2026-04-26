@@ -4,11 +4,13 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
 #include "../include/game.h"
+#define subpixel 0.0625
+
 const int width = 256;
 const int height = 240;
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
-
+void acclerate(Player *mario);
   //SDL_RenderTextureRotated();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
@@ -16,39 +18,39 @@ bool drawColor(SDL_Renderer *renderer,SDL_Color color){
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
     if(state[SDL_SCANCODE_D] == true){
-        SDL_Log("d");
-        if(mario->x+2+mario->w <= width){
-        mario->x+=2;
-        }
+        mario->xSpeed+=subpixel;
+        
     }
     if(state[SDL_SCANCODE_A] == true){
-        if(mario->x-2 >= 0){
-        mario->x-=2;
-        }
-        SDL_Log("a");
+        mario->xSpeed-=subpixel;
+        
     }
     if(state[SDL_SCANCODE_S] == true){
         if(mario->y+2+mario->h <= height){
         mario->y+=2;
         }
-        SDL_Log("s");
     }
     if(state[SDL_SCANCODE_W] == true){
         if(mario->y-2 >= 0){
         mario->y-=2;
         }
-        SDL_Log("w");
     }
+    acclerate(mario);
 }
 void acclerate(Player *mario){
-
+    float nextpos = mario->x+mario->xSpeed;
+    if(nextpos<256&&nextpos>0){
+    mario->x+=mario->xSpeed;
+    }else{
+        mario->xSpeed = 0;
+    }
 }
 void speedCheck(Player *mario){
-    if(mario->xAcceleration>3){
+    if(mario->xSpeed>3){
 
     }
-    if(mario->yAcceleration<-4){
-        mario->yAcceleration = -4;
+    if(mario->ySpeed<-4){
+        mario->ySpeed = -4;
     }
 }
 int main(int argc, char* argv[]){
@@ -59,24 +61,6 @@ int main(int argc, char* argv[]){
     SDL_Surface *marioSurface;
     SDL_Texture *marioTexture;
     SDL_Event event;
-    SDL_Color bgColor={
-        .r=10,
-        .g=150,
-        .b=10,
-        .a=255,
-    };
-    SDL_Color marioColor={
-        .r=170,
-        .g=10,
-        .b=10,
-        .a=255,
-    };
-    SDL_Color tileColor={
-        .r=0,
-        .g=0,
-        .b=0,
-        .a=255,
-    };
     Player mario={
         .lives=3,
         .state=0,
@@ -84,8 +68,8 @@ int main(int argc, char* argv[]){
         .y=10,
         .w=16,
         .h=16,
-        .xAcceleration=0,
-        .yAcceleration=0,
+        .xSpeed=0,
+        .ySpeed=0,
         .isBig=false,
         .hasFire=false,
         .grounded=false,
@@ -108,7 +92,6 @@ int main(int argc, char* argv[]){
     }
     const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
     SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
-    //SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "0");
     marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
     SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
     if(marioTexture==NULL){
@@ -138,12 +121,8 @@ int main(int argc, char* argv[]){
             break;
         }
         }
-        //currentTicks = SDL_GetTicks();
         SDL_PumpEvents();
-        //if(currentTicks > oldTicks + 10){
         manageInput(&mario);
-        //oldTicks=currentTicks;
-        //}
             SDL_FRect mario_hitboxF;
             mario_hitboxF.w = mario.w; 
             mario_hitboxF.h = mario.h; 
@@ -159,7 +138,7 @@ int main(int argc, char* argv[]){
             SDL_RenderClear(renderer);
             drawColor(renderer,bgColor);
             SDL_RenderFillRect(renderer,&bg_frect);
-                       drawColor(renderer,tileColor);
+            drawColor(renderer,tileColor);
             for(int i = 0;i<30;i++){
                 for(int j = 0;j<32;j++){
                     SDL_FRect tile_f;
@@ -174,12 +153,6 @@ int main(int argc, char* argv[]){
                 }
             }
             //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
-            SDL_FRect testRen={
-                .w=8,
-                .h=8,
-                .x=8,
-                .y=8,
-            };
             drawColor(renderer,marioColor);
             SDL_RenderRect(renderer,&mario_hitboxF);
             SDL_FRect currentMarioSprite=baseMarioSprite;

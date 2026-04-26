@@ -4,6 +4,9 @@
 
 #include<SDL3/SDL.h>
 extern SDL_FRect baseMarioSprite;
+extern SDL_Color bgColor;
+extern SDL_Color marioColor;
+extern SDL_Color tileColor;
 typedef struct
 {
     char name[20];
@@ -16,12 +19,12 @@ typedef struct
 {
     int lives;
     int state;
-    int x;
-    int y;
+    float x;
+    float y;
     int w;
     int h;
-    float xAcceleration;
-    float yAcceleration;
+    float xSpeed;
+    float ySpeed;
     bool isBig;
     bool hasFire;
     bool grounded;
