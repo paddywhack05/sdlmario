@@ -183,14 +183,6 @@ int main(int argc, char* argv[]){
             drawColor(renderer,marioColor);
             SDL_RenderRect(renderer,&mario_hitboxF);
             SDL_FRect currentMarioSprite=baseMarioSprite;
-            if(frameCounter==210){
-                currentMarioSprite.x = baseMarioSprite.x+(marioAnimationIndex*2)+baseMarioSprite.w;
-                if(marioAnimationIndex!=2){
-                    marioAnimationIndex++;
-                }else{
-                    marioAnimationIndex=0;
-                }
-            }
             bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
             //SDL_RenderTextureRotated()
             SDL_RenderPresent(renderer);
@@ -199,11 +191,6 @@ int main(int argc, char* argv[]){
             SDL_Delay(DELAY-ticksElapsed);
             }else{
                 SDL_Log("frame stutter");
-            }
-            if(frameCounter==210){
-                frameCounter=0;
-            }else{
-            frameCounter++;
             }
     }
     SDL_DestroyWindow(window);
