@@ -11,38 +11,55 @@ const int height = 240;
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
 void acclerate(Player *mario);
+void friction(Player *mario);
   //SDL_RenderTextureRotated();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
+    bool isInput=false;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel;
-        
+        isInput=true;
     }
     if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel;
-        
+        mario->xSpeed-=subpixel*2;
+        isInput=true;        
     }
     if(state[SDL_SCANCODE_S] == true){
         if(mario->y+2+mario->h <= height){
         mario->y+=2;
+        isInput=true;
         }
     }
     if(state[SDL_SCANCODE_W] == true){
         if(mario->y-2 >= 0){
         mario->y-=2;
+        isInput=true;
         }
     }
     acclerate(mario);
+    if(isInput==false){
+        friction(mario);
+    }
 }
 void acclerate(Player *mario){
     float nextpos = mario->x+mario->xSpeed;
-    if(nextpos<256&&nextpos>0){
+    if(nextpos+mario->w<256&&nextpos>0){
     mario->x+=mario->xSpeed;
     }else{
+        mario->x = (mario->x > 200) ?256-mario->w : 0;
         mario->xSpeed = 0;
+    }
+}
+void friction(Player *mario){
+    if(mario->xSpeed>0){
+        mario->xSpeed-=subpixel*2;
+        mario->xSpeed = (mario->xSpeed <= 0) ? 0 : mario->xSpeed;
+    }else if(mario->xSpeed!=0){
+        mario->xSpeed+=subpixel*2;
+        mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
     }
 }
 void speedCheck(Player *mario){
