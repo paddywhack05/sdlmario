@@ -4,6 +4,7 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
 #include "../include/game.h"
+#include"../include/marioMovement.h"
 #define subpixel 0.0625
 
 const int width = 256;
@@ -18,57 +19,31 @@ bool drawColor(SDL_Renderer *renderer,SDL_Color color){
 }
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
-    bool isInput=false;
+   // bool isInput=false;
     if(state[SDL_SCANCODE_D] == true){
-        mario->xSpeed+=subpixel;
-        isInput=true;
+        mario->xSpeed+=subpixel*4;
+        //isInput=true;
     }
     if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel*2;
-        isInput=true;        
+        mario->xSpeed-=subpixel*4;
+        //isInput=true;        
     }
     if(state[SDL_SCANCODE_S] == true){
         if(mario->y+2+mario->h <= height){
         mario->y+=2;
-        isInput=true;
+        //isInput=true;
         }
     }
     if(state[SDL_SCANCODE_W] == true){
         if(mario->y-2 >= 0){
         mario->y-=2;
-        isInput=true;
+        //isInput=true;
         }
     }
     acclerate(mario);
-    if(isInput==false){
+    //if(isInput==false){
         friction(mario);
-    }
-}
-void acclerate(Player *mario){
-    float nextpos = mario->x+mario->xSpeed;
-    if(nextpos+mario->w<256&&nextpos>0){
-    mario->x+=mario->xSpeed;
-    }else{
-        mario->x = (mario->x > 200) ?256-mario->w : 0;
-        mario->xSpeed = 0;
-    }
-}
-void friction(Player *mario){
-    if(mario->xSpeed>0){
-        mario->xSpeed-=subpixel*2;
-        mario->xSpeed = (mario->xSpeed <= 0) ? 0 : mario->xSpeed;
-    }else if(mario->xSpeed!=0){
-        mario->xSpeed+=subpixel*2;
-        mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
-    }
-}
-void speedCheck(Player *mario){
-    if(mario->xSpeed>3){
-
-    }
-    if(mario->ySpeed<-4){
-        mario->ySpeed = -4;
-    }
+    //}
 }
 int main(int argc, char* argv[]){
     SDL_Window *window;

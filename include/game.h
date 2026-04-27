@@ -1,7 +1,7 @@
 
 #ifndef GAME_H_
 #define GAME_H_
-
+#define subpixel 0.0625
 #include<SDL3/SDL.h>
 extern SDL_FRect baseMarioSprite;
 extern SDL_Color bgColor;

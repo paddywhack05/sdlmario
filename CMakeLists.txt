@@ -12,7 +12,7 @@ add_subdirectory(SDL_image EXCLUDE_FROM_ALL)
 # Create your game executable target as usual
 #add_executable(mario main.c)
 #add all c files to src
-file(GLOB SOURCES "src/*.c")
+file(GLOB_RECURSE SOURCES "src/*.c")
 add_executable(${PROJECT_NAME} ${SOURCES})
 #add all headers to include
 target_include_directories(${PROJECT_NAME} PRIVATE include)
