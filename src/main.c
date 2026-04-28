@@ -11,34 +11,6 @@
 
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
-void manageInput(Player *mario){
-    const bool *state = SDL_GetKeyboardState(NULL);
-   // bool isInput=false;
-    if(state[SDL_SCANCODE_D] == true){
-        mario->xSpeed+=subpixel*4;
-        //isInput=true;
-    }
-    if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel*4;
-        //isInput=true;        
-    }
-    if(state[SDL_SCANCODE_S] == true){
-        if(mario->y+2+mario->h <= height){
-        mario->y+=2;
-        //isInput=true;
-        }
-    }
-    if(state[SDL_SCANCODE_W] == true){
-        if(mario->y-2 >= 0){
-        mario->y-=2;
-        //isInput=true;
-        }
-    }
-    acclerate(mario);
-    //if(isInput==false){
-        friction(mario);
-    //}
-}
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;

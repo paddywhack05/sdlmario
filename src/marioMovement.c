@@ -1,6 +1,38 @@
 #include"../include/marioMovement.h"
 #include "../include/game.h"
-
+#include "../include/constants.h"
+void jump(Player *mario,int framesHeld);
+void gravity(Player *mario);
+void manageInput(Player *mario){
+    const bool *state = SDL_GetKeyboardState(NULL);
+   // bool isInput=false;
+   int framesJumpHeld=0;
+    if(state[SDL_SCANCODE_D] == true){
+        mario->xSpeed+=subpixel*4;
+    }
+    if(state[SDL_SCANCODE_A] == true){
+        mario->xSpeed-=subpixel*4;     
+    }
+    if(state[SDL_SCANCODE_S] == true){
+        if(mario->y+2+mario->h <= height){
+        mario->y+=2;
+        }
+    }
+    if(state[SDL_SCANCODE_W] == true){
+        if(mario->y-2 >= 0){
+        mario->y-=2;
+        }
+    }
+    if(state[SDL_SCANCODE_SPACE] == true){
+        framesJumpHeld++;
+        jump(mario,framesJumpHeld);
+    }else{
+        framesJumpHeld=0;
+    }
+    gravity(mario);
+    acclerate(mario);
+    friction(mario);
+}
 void acclerate(Player *mario){
     float nextpos = mario->x+mario->xSpeed;
     if(nextpos+mario->w<256&&nextpos>0){
@@ -11,6 +43,46 @@ void acclerate(Player *mario){
     }
     speedCheck(mario);
 }
+void applyYVelocity(Player *mario){
+    float nextpos = mario->y+mario->ySpeed;
+    //if(nextpos>0){
+        if(nextpos <=height){
+        mario->y+=mario->ySpeed;
+        }else{
+            mario->y=nextpos;
+            mario->grounded=true;
+        }
+    if(mario->y>=height-mario->h){
+        mario->y=height-mario->h;
+    }
+    //mario->y+=mario->ySpeed;
+   // }else{
+        //mario->x = (mario->x > 200) ?256-mario->w : 0;
+        //mario->xSpeed = 0;
+    //}
+}
+void jump(Player *mario,int framesHeld){
+    if(mario->grounded==true&&framesHeld==1){
+        mario->ySpeed-=4;
+        mario->grounded=false;
+    }else if(framesHeld>1&&framesHeld<5){
+        mario->ySpeed-=0.25;
+    }
+    applyYVelocity(mario);
+    speedCheck(mario);
+}
+
+void gravity(Player *mario){
+    if(mario->grounded==false){
+        mario->ySpeed+=0.125;
+    }else{
+        mario->ySpeed=0.125;
+    }
+    
+    applyYVelocity(mario);
+    speedCheck(mario);
+}
+
 void friction(Player *mario){
     if(mario->xSpeed>0){
         mario->xSpeed-=subpixel*2;
@@ -27,7 +99,7 @@ void speedCheck(Player *mario){
     if(mario->xSpeed<-3.5){
         mario->xSpeed=-3.5;
     }
-    if(mario->ySpeed<-4){
-        mario->ySpeed = -4;
-    }
+   // if(mario->ySpeed<-4){
+   //     mario->ySpeed = -4;
+   // }
 }
