@@ -9,6 +9,7 @@ void acclerate(Player *mario){
         mario->x = (mario->x > 200) ?256-mario->w : 0;
         mario->xSpeed = 0;
     }
+    speedCheck(mario);
 }
 void friction(Player *mario){
     if(mario->xSpeed>0){
@@ -20,8 +21,11 @@ void friction(Player *mario){
     }
 }
 void speedCheck(Player *mario){
-    if(mario->xSpeed>3){
-
+    if(mario->xSpeed>3.5){
+        mario->xSpeed=3.5;
+    }
+    if(mario->xSpeed<-3.5){
+        mario->xSpeed=-3.5;
     }
     if(mario->ySpeed<-4){
         mario->ySpeed = -4;

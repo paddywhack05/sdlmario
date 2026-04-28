@@ -1,0 +1,72 @@
+#include<SDL3/SDL.h>
+#include <SDL3_image/SDL_image.h>
+#include <../include/game.h>
+#include"../include/constants.h"
+//const int width = 256;
+//const int height = 240;
+
+SDL_Surface *surface;
+SDL_Texture *texture;
+SDL_Surface *marioSurface;
+SDL_Texture *marioTexture;
+bool drawColor(SDL_Renderer *renderer,SDL_Color color){
+    return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
+}
+void initRenderer(SDL_Renderer *renderer){
+    SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    //const char*path=SDL_GetBasePath();
+    //path = SDL_GetBasePath();
+    SDL_Log("path is %s",SDL_GetBasePath());
+    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
+    if(marioSurface ==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
+    SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
+    marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
+    SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
+    if(marioTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    SDL_DestroySurface(marioSurface);
+}
+void endRenderer(SDL_Renderer *renderer){
+    SDL_DestroyTexture(marioTexture);
+}
+void renderGame(SDL_Renderer *renderer,Player mario){
+    SDL_FRect mario_hitboxF;
+    mario_hitboxF.w = mario.w; 
+    mario_hitboxF.h = mario.h; 
+    mario_hitboxF.x = mario.x;
+    mario_hitboxF.y = mario.y; 
+    SDL_FRect bg_frect={
+        .w=width,
+        .h=height,
+        .x=0,
+        .y=0,
+    };
+
+    drawColor(renderer,bgColor);
+    SDL_RenderFillRect(renderer,&bg_frect);
+    drawColor(renderer,tileColor);
+
+    for(int i = 0;i<30;i++){
+        for(int j = 0;j<32;j++){
+            //SDL_FRect tile_f;
+            SDL_FRect tile_f={
+                .w=8,
+                .h=8,
+                .x=j*8,
+                .y=i*8,
+            };
+            //SDL_RectToFRect(&tile,&tile_f);
+            SDL_RenderRect(renderer,&tile_f);
+        }
+    }
+    //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
+    drawColor(renderer,marioColor);
+    SDL_RenderRect(renderer,&mario_hitboxF);
+    SDL_FRect currentMarioSprite=baseMarioSprite;
+    bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
+    //SDL_RenderTextureRotated
+}

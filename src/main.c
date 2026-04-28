@@ -5,18 +5,12 @@
 #include <SDL3_image/SDL_image.h>
 #include "../include/game.h"
 #include"../include/marioMovement.h"
-#define subpixel 0.0625
+#include"../include/rendering.h"
+#include"../include/constants.h"
 
-const int width = 256;
-const int height = 240;
+
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
-void acclerate(Player *mario);
-void friction(Player *mario);
-  //SDL_RenderTextureRotated();
-bool drawColor(SDL_Renderer *renderer,SDL_Color color){
-    return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
-}
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
@@ -48,10 +42,6 @@ void manageInput(Player *mario){
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
-    SDL_Surface *surface;
-    SDL_Texture *texture;
-    SDL_Surface *marioSurface;
-    SDL_Texture *marioTexture;
     SDL_Event event;
     Player mario={
         .lives=3,
@@ -74,22 +64,7 @@ int main(int argc, char* argv[]){
         SDL_Log("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
         return EXIT_FAILURE;
     }
-    SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
-    //const char*path=SDL_GetBasePath();
-    //path = SDL_GetBasePath();
-    SDL_Log("path is %s",SDL_GetBasePath());
-    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
-    if(marioSurface ==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
-    SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
-    marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
-    SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
-    if(marioTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    //SDL_DestroySurface(surface);
+    initRenderer(renderer);
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int frameCounter=0;
@@ -126,32 +101,13 @@ int main(int argc, char* argv[]){
                 .x=0,
                 .y=0,
             };
+
             SDL_SetRenderDrawColor(renderer,0,0,0,255);
             SDL_RenderClear(renderer);
-            drawColor(renderer,bgColor);
-            SDL_RenderFillRect(renderer,&bg_frect);
-            drawColor(renderer,tileColor);
-            for(int i = 0;i<30;i++){
-                for(int j = 0;j<32;j++){
-                    SDL_FRect tile_f;
-                    SDL_Rect tile={
-                        .w=8,
-                        .h=8,
-                        .x=j*8,
-                        .y=i*8,
-                    };
-                    SDL_RectToFRect(&tile,&tile_f);
-                    SDL_RenderRect(renderer,&tile_f);
-                }
-            }
-            //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
-            drawColor(renderer,marioColor);
-            SDL_RenderRect(renderer,&mario_hitboxF);
-            SDL_FRect currentMarioSprite=baseMarioSprite;
-            bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
-            //SDL_RenderTextureRotated()
+            renderGame(renderer,mario);
             SDL_RenderPresent(renderer);
             ticksElapsed=SDL_GetTicks()-startTicks;
+            //delays if frame is done before rendering
             if(DELAY > ticksElapsed){
             SDL_Delay(DELAY-ticksElapsed);
             }else{
@@ -159,7 +115,8 @@ int main(int argc, char* argv[]){
             }
     }
     SDL_DestroyWindow(window);
-    SDL_DestroyTexture(marioTexture);
+    endRenderer(renderer);
+    //SDL_DestroyTexture(marioTexture);
     SDL_Quit();
     return 0;
 }
