@@ -50,10 +50,11 @@ void applyYVelocity(Player *mario){
         mario->y+=mario->ySpeed;
         }else{
             mario->y=nextpos;
-            mario->grounded=true;
+            //mario->grounded=true;
         }
     if(mario->y>=height-mario->h){
         mario->y=height-mario->h;
+        mario->grounded=true;
     }
     //mario->y+=mario->ySpeed;
    // }else{
