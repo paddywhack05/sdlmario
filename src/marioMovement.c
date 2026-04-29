@@ -3,10 +3,10 @@
 #include "../include/constants.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
+   int framesJumpHeld=0;
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
-   int framesJumpHeld=0;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel*4;
     }
@@ -66,8 +66,9 @@ void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
         mario->ySpeed-=4;
         mario->grounded=false;
-    }else if(framesHeld>1&&framesHeld<5){
+    }else if(mario->grounded=false&&framesHeld>1&&framesHeld<5){
         mario->ySpeed-=0.25;
+        mario->grounded=false;
     }
     applyYVelocity(mario);
     speedCheck(mario);
@@ -77,7 +78,7 @@ void gravity(Player *mario){
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
     }else{
-        mario->ySpeed=0.125;
+        mario->ySpeed=0.25;
     }
     
     applyYVelocity(mario);
