@@ -26,8 +26,10 @@ void manageInput(Player *mario){
     if(state[SDL_SCANCODE_SPACE] == true){
         framesJumpHeld++;
         jump(mario,framesJumpHeld);
+        SDL_Log("jump");
     }else{
         framesJumpHeld=0;
+        SDL_Log("no boost");
     }
     gravity(mario);
     acclerate(mario);
@@ -66,12 +68,12 @@ void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
         mario->ySpeed-=4;
         mario->grounded=false;
-    }else if(mario->grounded=false&&framesHeld>1&&framesHeld<5){
-        mario->ySpeed-=0.25;
-        mario->grounded=false;
+        applyYVelocity(mario);
+    }else if(mario->grounded==false&&framesHeld>1&&framesHeld<5){
+        mario->ySpeed-=0.125;
+        applyYVelocity(mario);
     }
-    applyYVelocity(mario);
-    speedCheck(mario);
+   // speedCheck(mario);
 }
 
 void gravity(Player *mario){

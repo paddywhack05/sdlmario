@@ -67,6 +67,10 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,marioColor);
     SDL_RenderRect(renderer,&mario_hitboxF);
     SDL_FRect currentMarioSprite=baseMarioSprite;
+    if(mario.grounded==false){
+        currentMarioSprite.x = baseMarioSprite.x+(baseMarioSprite.w*5)+3;//+84;
+        currentMarioSprite.y = baseMarioSprite.y-1;
+    }
     bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
     //SDL_RenderTextureRotated
 }
