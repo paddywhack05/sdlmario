@@ -80,7 +80,7 @@ void gravity(Player *mario){
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
     }else{
-        mario->ySpeed=0.25;
+        mario->ySpeed=0.125;
     }
     
     applyYVelocity(mario);
