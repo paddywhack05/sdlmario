@@ -83,7 +83,7 @@ void jump(Player *mario,int framesHeld){
 void gravity(Player *mario){
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
-    }else if(mario->ySpeed>0){
+    }else{
         mario->ySpeed=0.25;
     }
     
