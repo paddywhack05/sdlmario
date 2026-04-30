@@ -4,6 +4,7 @@
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
    int framesJumpHeld=0;
+   bool canincrease=false;
 void manageInput(Player *mario){
     const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
@@ -24,12 +25,19 @@ void manageInput(Player *mario){
         }
     }
     if(state[SDL_SCANCODE_SPACE] == true){
+        if(mario->grounded==true&&framesJumpHeld==0){
         framesJumpHeld++;
         jump(mario,framesJumpHeld);
+        canincrease=true;
+        }else if(canincrease){
+        framesJumpHeld++;
+        jump(mario,framesJumpHeld);
+        }
         
         //SDL_Log("jump");
     }else{
         framesJumpHeld=0;
+        canincrease=false;
         //SDL_Log("no boost");
     }
     gravity(mario);
@@ -71,9 +79,9 @@ void applyYVelocity(Player *mario){
 void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
         mario->ySpeed-=4;
-        mario->grounded=false;
+        //mario->grounded=false;
         //applyYVelocity(mario);
-    }else if(mario->grounded==false&&framesHeld>2&&framesHeld<10){
+    }else if(mario->grounded==false&&framesHeld>1&&framesHeld<10){
         mario->ySpeed-=0.125;
         //applyYVelocity(mario);
     }
@@ -81,9 +89,13 @@ void jump(Player *mario,int framesHeld){
 }
 
 void gravity(Player *mario){
+    if(!(mario->y>=height-mario->h)){
+        //mario->y=height-mario->h;
+        mario->grounded=false;
+    }
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
-    }else{
+    }else if(mario->ySpeed>0.25){
         mario->ySpeed=0.25;
     }
     
