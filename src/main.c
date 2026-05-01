@@ -17,13 +17,14 @@ int main(int argc, char* argv[]){
     SDL_Event event;
     Player mario={
         .lives=3,
-        .state=0,
+        .animationState=0,
         .x=10,
         .y=10,
         .w=16,
         .h=16,
         .xSpeed=0,
         .ySpeed=0,
+        .mirrored=false,
         .isBig=false,
         .hasFire=false,
         .grounded=false,
@@ -43,6 +44,7 @@ int main(int argc, char* argv[]){
     int marioAnimationIndex=0;
     Uint64 startTicks;
     Uint64 ticksElapsed;
+    const bool *keyboardState = SDL_GetKeyboardState(NULL);
     while (running) {
         startTicks=SDL_GetTicks();
         while(SDL_PollEvent(&event)){
@@ -61,7 +63,7 @@ int main(int argc, char* argv[]){
         }
         }
         SDL_PumpEvents();
-        manageInput(&mario);
+        manageInput(&mario,keyboardState);
             SDL_FRect mario_hitboxF;
             mario_hitboxF.w = mario.w; 
             mario_hitboxF.h = mario.h; 

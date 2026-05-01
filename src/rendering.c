@@ -1,7 +1,8 @@
 #include<SDL3/SDL.h>
 #include <SDL3_image/SDL_image.h>
-#include <../include/game.h>
+#include "../include/game.h"
 #include"../include/constants.h"
+#include "../include/animation.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -33,6 +34,40 @@ void initRenderer(SDL_Renderer *renderer){
 void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);
 }
+
+void getMarioSprite(Player mario,SDL_FRect *marioSprite){
+    int offset=0;
+    switch (mario.animationState)
+    {
+    case IDLE:
+
+    break;
+    case JUMPING:
+    offset=3;
+    break;
+    case RUN1:
+
+    break;
+    case RUN2:
+        offset=1;
+    break;
+    case RUN3:
+
+    break;
+    case SLOWING:
+
+    break;
+    }
+    marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+offset;
+    if(mario.animationState>3){
+        marioSprite->y = baseMarioSprite.y-1;        
+    }
+    /*if(mario.grounded==false){
+        marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+3;//+84;
+        marioSprite->y = marioSprite->y-1;
+    }*/
+}
+
 void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_FRect mario_hitboxF;
     mario_hitboxF.w = mario.w; 
@@ -66,11 +101,17 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
     SDL_RenderRect(renderer,&mario_hitboxF);
-    SDL_FRect currentMarioSprite=baseMarioSprite;
-    if(mario.grounded==false){
-        currentMarioSprite.x = baseMarioSprite.x+(baseMarioSprite.w*5)+3;//+84;
-        currentMarioSprite.y = baseMarioSprite.y-1;
-    }
-    bool err = SDL_RenderTexture(renderer,marioTexture,&currentMarioSprite,&mario_hitboxF);
+    SDL_FRect marioSprite=baseMarioSprite;
+    getMarioSprite(mario,&marioSprite);
+    //if(mario.grounded==false){
+    //    marioSprite.x = baseMarioSprite.x+(baseMarioSprite.w*5)+3;//+84;
+   //     marioSprite.y = baseMarioSprite.y-1;
+   // }
+    SDL_FPoint center={
+        .x=0.0,
+        .y=0.0,
+    };
+    SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
+    //bool err = SDL_RenderTexture(renderer,marioTexture,&marioSprite,&mario_hitboxF);
     //SDL_RenderTextureRotated
 }

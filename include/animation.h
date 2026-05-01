@@ -1,0 +1,16 @@
+#ifndef ANIMATION_H_
+#define ANIMATION_H_
+#include "game.h"
+enum marioAnimation{
+    IDLE,
+    RUN1,
+    RUN2,
+    RUN3,
+    SLOWING,
+    JUMPING,
+    DIENG,
+};
+
+void changeMarioAnimationState(Player *mario);
+
+#endif

@@ -1,12 +1,13 @@
 #include"../include/marioMovement.h"
 #include "../include/game.h"
 #include "../include/constants.h"
+#include "../include/animation.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
-void manageInput(Player *mario){
-    const bool *state = SDL_GetKeyboardState(NULL);
+void manageInput(Player *mario,const bool *state){
+    //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel*4;
@@ -34,15 +35,14 @@ void manageInput(Player *mario){
         jump(mario,framesJumpHeld);
         }
         
-        //SDL_Log("jump");
     }else{
         framesJumpHeld=0;
         canincrease=false;
-        //SDL_Log("no boost");
     }
     gravity(mario);
     acclerate(mario);
     friction(mario);
+    changeMarioAnimationState(mario);
 }
 void acclerate(Player *mario){
     float nextpos = mario->x+mario->xSpeed;
@@ -56,12 +56,10 @@ void acclerate(Player *mario){
 }
 void applyYVelocity(Player *mario){
     float nextpos = mario->y+mario->ySpeed;
-    //if(nextpos>0){
         if(nextpos <=height){
         mario->y+=mario->ySpeed;
         }else{
             mario->y=nextpos;
-            //mario->grounded=true;
         }
     if(mario->y>=height-mario->h){
         mario->y=height-mario->h;
@@ -70,11 +68,6 @@ void applyYVelocity(Player *mario){
     if(mario->ySpeed<0){
     SDL_Log("mario jump speed %f,is grounded %d",mario->ySpeed,mario->grounded);
     }
-    //mario->y+=mario->ySpeed;
-   // }else{
-        //mario->x = (mario->x > 200) ?256-mario->w : 0;
-        //mario->xSpeed = 0;
-    //}
 }
 void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){

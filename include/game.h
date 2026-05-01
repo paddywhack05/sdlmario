@@ -18,13 +18,14 @@ typedef struct
 typedef struct
 {
     int lives;
-    int state;
-    float x;
-    float y;
+    int animationState;
     int w;
     int h;
+    float x;
+    float y;
     float xSpeed;
     float ySpeed;
+    bool mirrored;
     bool isBig;
     bool hasFire;
     bool grounded;
