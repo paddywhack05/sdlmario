@@ -6,14 +6,22 @@ void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
+   int lastinput = -3;
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
+    int inputScancode=0;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel*4;
+        inputScancode = SDL_SCANCODE_D;
     }
     if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel*4;     
+        mario->xSpeed-=subpixel*4;
+        if(inputScancode==SDL_SCANCODE_D){
+            inputScancode=LplusR;
+        }else{
+            inputScancode=SDL_SCANCODE_A;
+        }
     }
     if(state[SDL_SCANCODE_S] == true){
         if(mario->y+2+mario->h <= height){
@@ -42,7 +50,7 @@ void manageInput(Player *mario,const bool *state){
     gravity(mario);
     acclerate(mario);
     friction(mario);
-    changeMarioAnimationState(mario);
+    changeMarioAnimationState(mario,inputScancode);
 }
 void acclerate(Player *mario){
     float nextpos = mario->x+mario->xSpeed;

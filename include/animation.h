@@ -11,6 +11,6 @@ enum marioAnimation{
     DIENG,
 };
 
-void changeMarioAnimationState(Player *mario);
+void changeMarioAnimationState(Player *mario,int input);
 
 #endif
