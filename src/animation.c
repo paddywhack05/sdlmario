@@ -1,7 +1,12 @@
 #include "../include/game.h"
 #include "../include/animation.h"
-void changeMarioAnimationState(Player *mario,int input){
-    int frame=0;
+int runFrame=0;
+void changeMarioAnimationState(Player *mario,int input,bool jumping){
+    if(mario->grounded==false&&jumping==false){
+        //SDL_Log("falling");
+        runFrame=0;
+        return;
+    }
     if(mario->xSpeed!=0){
         if(mario->grounded==true&&mario->xSpeed>0){
         mario->mirrored=false;
@@ -10,27 +15,40 @@ void changeMarioAnimationState(Player *mario,int input){
         mario->mirrored=true;
         }
     }
-    if(mario->grounded==false){
+    if(jumping){
+        runFrame=0;
         mario->animationState=JUMPING;
         return;
     }
-        if(input ==SDL_SCANCODE_D&&mario->xSpeed<0){
+    if((input ==SDL_SCANCODE_D&&mario->xSpeed<0)||(input ==SDL_SCANCODE_A&&mario->xSpeed>0)){
         mario->animationState=SLOWING;
-        return;
-    }
-    if(input ==SDL_SCANCODE_A&&mario->xSpeed>0){
-        mario->animationState=SLOWING;
-        return;
-    }
-    if(mario->xSpeed==0){
-        if(mario->animationState==SLOWING){
-            mario->mirrored = mario->mirrored ? false : true;
-        }
-        mario->animationState=IDLE;
+        runFrame=0;
         return;
     }
     if(mario->xSpeed>0||mario->xSpeed<0){
-        mario->animationState=RUN2;
+        //(mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);
+        runFrame++;
+        SDL_Log("run frame %d",runFrame);
+        if(mario->animationState<4&&mario->animationState){
+            if(runFrame==4){
+            (mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);
+            runFrame=0;
+            }
+        }else{
+            runFrame=0;
+            mario->animationState=RUN1;
+        }
+        //if(runFrame>4){
+        //    runFrame=0;
+        //}
+        //mario->animationState=RUN2;
+        return;
+    }
+    if(mario->xSpeed==0){
+       // if(mario->animationState==SLOWING){
+       //     mario->mirrored = mario->mirrored ? false : true;
+        //}
+        mario->animationState=IDLE;
         return;
     }
 }

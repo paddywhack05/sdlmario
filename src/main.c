@@ -19,7 +19,7 @@ int main(int argc, char* argv[]){
         .lives=3,
         .animationState=0,
         .x=10,
-        .y=height,
+        .y=height-240,
         .w=16,
         .h=16,
         .xSpeed=0,

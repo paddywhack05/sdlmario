@@ -52,7 +52,7 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
         offset=1;
     break;
     case RUN3:
-
+        offset=1;
     break;
     case SLOWING:
 

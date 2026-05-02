@@ -6,6 +6,7 @@ void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
+   bool jumping=false;
    int lastinput = -3;
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
@@ -50,7 +51,12 @@ void manageInput(Player *mario,const bool *state){
     gravity(mario);
     acclerate(mario);
     friction(mario);
-    changeMarioAnimationState(mario,inputScancode);
+   if(mario->grounded==true){
+    jumping=false;
+    //SDL_Log("jump end");
+    //jumping = (mario->grounded) ? false : true;
+   }
+    changeMarioAnimationState(mario,inputScancode,jumping);
 }
 void acclerate(Player *mario){
     float nextpos = mario->x+mario->xSpeed;
@@ -80,10 +86,12 @@ void applyYVelocity(Player *mario){
 void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
         mario->ySpeed-=4;
+        jumping=true;
         //mario->grounded=false;
         //applyYVelocity(mario);
     }else if(mario->grounded==false&&framesHeld>1&&framesHeld<10){
         mario->ySpeed-=0.125;
+        jumping=true;
         //applyYVelocity(mario);
     }
    // speedCheck(mario);
