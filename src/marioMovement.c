@@ -51,7 +51,7 @@ void manageInput(Player *mario,const bool *state){
     gravity(mario);
     acclerate(mario);
     friction(mario);
-   if(mario->grounded==true){
+   if(mario->grounded==true&&framesJumpHeld!=1){
     jumping=false;
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
