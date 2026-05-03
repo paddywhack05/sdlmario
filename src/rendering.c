@@ -10,6 +10,8 @@ SDL_Surface *surface;
 SDL_Texture *texture;
 SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
+SDL_Surface *blockSurface;
+SDL_Texture *blockTexture;
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
@@ -22,6 +24,10 @@ void initRenderer(SDL_Renderer *renderer){
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
+    blockSurface = IMG_Load("../imgs/blocks.png");
+    if(marioSurface ==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
     const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
     SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
     marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
@@ -29,10 +35,16 @@ void initRenderer(SDL_Renderer *renderer){
     if(marioTexture==NULL){
         SDL_Log("%s",SDL_GetError());
     }
-    SDL_DestroySurface(marioSurface);
+    blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
+    SDL_SetTextureScaleMode(blockTexture,SDL_SCALEMODE_PIXELART);
+    if(blockTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    SDL_DestroySurface(blockSurface);
 }
 void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);
+    SDL_DestroyTexture(blockTexture);
 }
 
 void getMarioSprite(Player mario,SDL_FRect *marioSprite){
