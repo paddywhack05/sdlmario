@@ -3,6 +3,7 @@
 #include "../include/game.h"
 #include"../include/constants.h"
 #include "../include/animation.h"
+#include"../include/level.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -12,6 +13,7 @@ SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
 SDL_Surface *blockSurface;
 SDL_Texture *blockTexture;
+    meta_tile**tile_map; //loadmap();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
@@ -19,6 +21,7 @@ void initRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
+    tile_map = loadmap();
     SDL_Log("path is %s",SDL_GetBasePath());
     marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
     if(marioSurface ==NULL){
@@ -79,7 +82,12 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
         marioSprite->y = marioSprite->y-1;
     }*/
 }
-
+SDL_FRect blockSourceRect={
+    .h=16,
+    .w=16,
+    .x=0,
+    .y=16,
+};
 void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_FRect mario_hitboxF;
     mario_hitboxF.w = mario.w; 
@@ -96,18 +104,18 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,bgColor);
     SDL_RenderFillRect(renderer,&bg_frect);
     drawColor(renderer,tileColor);
-
     for(int i = 0;i<30;i++){
         for(int j = 0;j<32;j++){
             //SDL_FRect tile_f;
             SDL_FRect tile_f={
-                .w=8,
-                .h=8,
-                .x=j*8,
-                .y=i*8,
+                .w=16,
+                .h=16,
+                .x=j*16,
+                .y=i*16,
             };
             //SDL_RectToFRect(&tile,&tile_f);
             SDL_RenderRect(renderer,&tile_f);
+            SDL_RenderTexture(renderer,blockTexture,&blockSourceRect,&tile_f);
         }
     }
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
