@@ -13,7 +13,7 @@ SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
 SDL_Surface *blockSurface;
 SDL_Texture *blockTexture;
-    meta_tile**tile_map; //loadmap();
+meta_tile**tile_map; //loadmap();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
