@@ -1,7 +1,7 @@
 #ifndef LEVEL_H_
 #define LEVEL_H_
 #include "game.h"
-#define rows 14
+#define rows 15
 #define cols 211
 typedef struct
 {

@@ -25,8 +25,13 @@ meta_tile** loadmap(){
 for(int i = 0;i<rows;i++){
     for (int j = 0; j < cols; j++)
     {
+        if(j%2==0){
         tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=1;
+        tileMap[i][j].tile_type=2;
+        }else{
+        tileMap[i][j].layer=1;
+        tileMap[i][j].tile_type=0;
+        }
     }
 }
 return tileMap;

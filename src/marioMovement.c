@@ -2,8 +2,10 @@
 #include "../include/game.h"
 #include "../include/constants.h"
 #include "../include/animation.h"
+#include "../include/camera.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
+void positionCheck(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
    bool jumping=false;
@@ -14,6 +16,8 @@ void manageInput(Player *mario,const bool *state){
     int inputScancode=0;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel*4;
+        //updateMapOffSet();
+        //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
     if(state[SDL_SCANCODE_A] == true){
@@ -56,6 +60,9 @@ void manageInput(Player *mario,const bool *state){
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
    }
+    if(mario->x==width/2){
+        cameraPos+=mario->xSpeed;
+    }
     changeMarioAnimationState(mario,inputScancode,jumping);
 }
 void acclerate(Player *mario){
@@ -128,7 +135,13 @@ void speedCheck(Player *mario){
     if(mario->xSpeed<-3.5){
         mario->xSpeed=-3.5;
     }
+    positionCheck(mario);
    // if(mario->ySpeed<-4){
    //     mario->ySpeed = -4;
    // }
+}
+void positionCheck(Player *mario){
+    if(mario->x>width/2){
+        mario->x=width/2;
+    }
 }

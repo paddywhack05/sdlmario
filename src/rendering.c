@@ -4,6 +4,7 @@
 #include"../include/constants.h"
 #include "../include/animation.h"
 #include"../include/level.h"
+#include"../include/camera.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -104,18 +105,27 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,bgColor);
     SDL_RenderFillRect(renderer,&bg_frect);
     drawColor(renderer,tileColor);
-    for(int i = 0;i<30;i++){
-        for(int j = 0;j<32;j++){
+    //updateMapOffSet();
+    //render meta tiles
+    for(int i = 0;i<15;i++){
+        for(int j = 0;j<211;j++){
             //SDL_FRect tile_f;
+            SDL_FRect selectFrect={
+                .w=16,
+                .h=16,
+                .x=(16*tile_map[i][j].tile_type)+(tile_map[i][j].tile_type),
+                .y=16,
+            };
             SDL_FRect tile_f={
                 .w=16,
                 .h=16,
-                .x=j*16,
+                .x=(j*16)-cameraPos,
                 .y=i*16,
             };
+                //updateMapOffSet();
             //SDL_RectToFRect(&tile,&tile_f);
             SDL_RenderRect(renderer,&tile_f);
-            SDL_RenderTexture(renderer,blockTexture,&blockSourceRect,&tile_f);
+            SDL_RenderTexture(renderer,blockTexture,&selectFrect,&tile_f);
         }
     }
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
