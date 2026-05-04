@@ -1,13 +1,12 @@
 #include<SDL3/SDL.h>
-#include "../include/game.h"
+//#include "../include/game.h"
 #include"../include/constants.h"
 #include"../include/level.h"
-#include<stdlib.h>
 void loadcols(meta_tile **tileMap){
 
     for (int i = 0; i < rows; i++)
     {
-        tileMap[i]=calloc(cols,sizeof(meta_tile));
+        tileMap[i]=SDL_calloc(cols,sizeof(meta_tile));
         if(tileMap[i]==NULL){
             SDL_Log("ERR");
             abort();
@@ -16,7 +15,7 @@ void loadcols(meta_tile **tileMap){
 
 }
 meta_tile** loadmap(){
-    meta_tile **tileMap = malloc(sizeof(meta_tile*)*rows);
+    meta_tile **tileMap = SDL_malloc(sizeof(meta_tile*)*rows);
     if(tileMap==NULL){
         SDL_Log("ERR");
         abort();

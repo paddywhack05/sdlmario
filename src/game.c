@@ -1,4 +1,3 @@
-//#include<SDL£>
 #include"../include/game.h"
 #include<SDL3/SDL.h>
 SDL_FRect baseMarioSprite = {

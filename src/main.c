@@ -1,5 +1,3 @@
-#include <stdlib.h>
-#include <stdio.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_image/SDL_image.h>
@@ -7,7 +5,6 @@
 #include"../include/marioMovement.h"
 #include"../include/rendering.h"
 #include"../include/constants.h"
-
 
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
@@ -35,7 +32,7 @@ int main(int argc, char* argv[]){
     //SDL_WINDOW_FULLSCREEN_DESKTOP
     if(renderer==NULL||window==NULL){
         SDL_Log("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
-        return EXIT_FAILURE;
+        return 1;
     }
     initRenderer(renderer);
     bool running=true;
