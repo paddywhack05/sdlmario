@@ -108,21 +108,21 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //updateMapOffSet();
     //render meta tiles
     for(int i = 0;i<15;i++){
-        for(int j = 0;j<211;j++){
+        for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
+            updateMapOffSet();
             SDL_FRect selectFrect={
                 .w=16,
                 .h=16,
-                .x=(16*tile_map[i][j].tile_type)+(tile_map[i][j].tile_type),
+                .x=(16*tile_map[i][j+mapOffSet].tile_type)+(tile_map[i][j+mapOffSet].tile_type),
                 .y=16,
             };
             SDL_FRect tile_f={
                 .w=16,
                 .h=16,
-                .x=(j*16)-cameraPos,
+                .x=(j*16)-SDL_fmod(cameraPos,16.0),
                 .y=i*16,
             };
-                //updateMapOffSet();
             //SDL_RectToFRect(&tile,&tile_f);
             SDL_RenderRect(renderer,&tile_f);
             SDL_RenderTexture(renderer,blockTexture,&selectFrect,&tile_f);

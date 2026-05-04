@@ -16,7 +16,7 @@ void manageInput(Player *mario,const bool *state){
     int inputScancode=0;
     if(state[SDL_SCANCODE_D] == true){
         mario->xSpeed+=subpixel*4;
-        //updateMapOffSet();
+        updateMapOffSet();
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
