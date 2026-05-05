@@ -15,17 +15,22 @@ void positionCheck(Player *mario);
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
+    float speedAdded=0;
     int inputScancode=0;
+    if(mario->grounded){
     if(state[SDL_SCANCODE_LSHIFT] == true){
         runstate=RUNNING;
         runSpeed=3.5;
     }else{
         runSpeed=1.5;
     }
+    }
     if(state[SDL_SCANCODE_D] == true){
         if(mario->xSpeed<0){
+            speedAdded+=subpixel;
             mario->xSpeed+=subpixel;
         }else{
+            speedAdded+=subpixel*2;
             mario->xSpeed+=subpixel*2;
         }
         updateMapOffSet();
@@ -34,8 +39,10 @@ void manageInput(Player *mario,const bool *state){
     }
     if(state[SDL_SCANCODE_A] == true){
         if(mario->xSpeed>0){
+            speedAdded-=subpixel;
             mario->xSpeed-=subpixel;
         }else{
+            speedAdded-=subpixel*2;
             mario->xSpeed-=subpixel*2;
         }
         //mario->xSpeed-=subpixel*3;
@@ -70,7 +77,7 @@ void manageInput(Player *mario,const bool *state){
         canincrease=false;
     }
     gravity(mario);
-    acclerate(mario);
+    acclerate(mario,speedAdded);
     friction(mario);
    if(mario->grounded==true&&framesJumpHeld!=1){
     jumping=false;
@@ -84,15 +91,15 @@ void manageInput(Player *mario,const bool *state){
     }
     changeMarioAnimationState(mario,inputScancode,jumping);
 }
-void acclerate(Player *mario){
+void acclerate(Player *mario,float speedAdded){
     float nextpos = mario->x+mario->xSpeed;
     if(nextpos+mario->w<256&&nextpos>0){
     mario->x+=mario->xSpeed;
     }else{
-        mario->x = (mario->x > 200) ?256-mario->w : 0;
+        mario->x = (mario->x > 239) ?256-mario->w : 0;
         mario->xSpeed = 0;
     }
-    speedCheck(mario);
+    speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
     float nextpos = mario->y+mario->ySpeed;
@@ -147,7 +154,7 @@ void friction(Player *mario){
         mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
     }
 }
-void speedCheck(Player *mario){
+void speedCheck(Player *mario,float speedAdded){
     if(mario->xSpeed>MAXRUNSPEED){
         mario->xSpeed=MAXRUNSPEED;
     }
@@ -155,10 +162,10 @@ void speedCheck(Player *mario){
         mario->xSpeed=-MAXRUNSPEED;
     }
     if(mario->xSpeed>runSpeed){
-        mario->xSpeed = mario->xSpeed-subpixel*2;
+        mario->xSpeed = mario->xSpeed-speedAdded;
     }
     if(mario->xSpeed<-runSpeed){
-        mario->xSpeed = mario->xSpeed+subpixel*2;        
+        mario->xSpeed = mario->xSpeed-speedAdded;        
     }
     positionCheck(mario);
    // if(mario->ySpeed<-4){

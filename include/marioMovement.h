@@ -3,9 +3,9 @@
 #include"game.h"
 #define MAXRUNSPEED 3.5
 void manageInput(Player *mario,const bool *state);
-void acclerate(Player *mario);
+void acclerate(Player *mario,float speedAdded);
 void friction(Player *mario);
-void speedCheck(Player *mario);
+void speedCheck(Player *mario,float speedAdded);
 enum runState{
     WALKING,
     RUNNING,
