@@ -10,18 +10,26 @@ void positionCheck(Player *mario);
    bool canincrease=false;
    bool jumping=false;
    int lastinput = -3;
+   int runstate=WALKING;
+   float maxRunSpeed=1.5;
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
     int inputScancode=0;
+    if(state[SDL_SCANCODE_LSHIFT] == true){
+        runstate=RUNNING;
+        maxRunSpeed=3.5;
+    }else{
+        maxRunSpeed=1.5;
+    }
     if(state[SDL_SCANCODE_D] == true){
-        mario->xSpeed+=subpixel*4;
+        mario->xSpeed+=subpixel*3;
         updateMapOffSet();
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
     if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel*4;
+        mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
             inputScancode=LplusR;
         }else{
@@ -62,6 +70,8 @@ void manageInput(Player *mario,const bool *state){
    }
     if(mario->x==width/2){
         cameraPos+=mario->xSpeed;
+    }else if(mario->x>=width/3&&mario->xSpeed>0){
+        cameraPos+=mario->xSpeed/2;
     }
     changeMarioAnimationState(mario,inputScancode,jumping);
 }
@@ -121,19 +131,19 @@ void gravity(Player *mario){
 
 void friction(Player *mario){
     if(mario->xSpeed>0){
-        mario->xSpeed-=subpixel*2;
+        mario->xSpeed-=subpixel;
         mario->xSpeed = (mario->xSpeed <= 0) ? 0 : mario->xSpeed;
     }else if(mario->xSpeed!=0){
-        mario->xSpeed+=subpixel*2;
+        mario->xSpeed+=subpixel;
         mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
     }
 }
 void speedCheck(Player *mario){
-    if(mario->xSpeed>3.5){
-        mario->xSpeed=3.5;
+    if(mario->xSpeed>maxRunSpeed){
+        mario->xSpeed=maxRunSpeed;
     }
-    if(mario->xSpeed<-3.5){
-        mario->xSpeed=-3.5;
+    if(mario->xSpeed<-maxRunSpeed){
+        mario->xSpeed=-maxRunSpeed;
     }
     positionCheck(mario);
    // if(mario->ySpeed<-4){
