@@ -23,13 +23,22 @@ void manageInput(Player *mario,const bool *state){
         maxRunSpeed=1.5;
     }
     if(state[SDL_SCANCODE_D] == true){
-        mario->xSpeed+=subpixel*3;
+        if(mario->xSpeed<0){
+            mario->xSpeed+=subpixel;
+        }else{
+            mario->xSpeed+=subpixel*2;
+        }
         updateMapOffSet();
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
     if(state[SDL_SCANCODE_A] == true){
-        mario->xSpeed-=subpixel*3;
+        if(mario->xSpeed>0){
+            mario->xSpeed-=subpixel;
+        }else{
+            mario->xSpeed-=subpixel*2;
+        }
+        //mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
             inputScancode=LplusR;
         }else{
