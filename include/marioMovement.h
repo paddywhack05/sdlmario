@@ -1,6 +1,7 @@
 #ifndef MARIOMOVEMENT_H_
 #define MARIOMOVEMENT_H_
 #include"game.h"
+#define MAXRUNSPEED 3.5
 void manageInput(Player *mario,const bool *state);
 void acclerate(Player *mario);
 void friction(Player *mario);

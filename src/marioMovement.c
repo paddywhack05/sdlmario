@@ -11,16 +11,16 @@ void positionCheck(Player *mario);
    bool jumping=false;
    int lastinput = -3;
    int runstate=WALKING;
-   float maxRunSpeed=1.5;
+   float runSpeed=1.5;
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
     int inputScancode=0;
     if(state[SDL_SCANCODE_LSHIFT] == true){
         runstate=RUNNING;
-        maxRunSpeed=3.5;
+        runSpeed=3.5;
     }else{
-        maxRunSpeed=1.5;
+        runSpeed=1.5;
     }
     if(state[SDL_SCANCODE_D] == true){
         if(mario->xSpeed<0){
@@ -135,7 +135,7 @@ void gravity(Player *mario){
     }
     
     applyYVelocity(mario);
-    speedCheck(mario);
+    //speedCheck(mario);
 }
 
 void friction(Player *mario){
@@ -148,11 +148,17 @@ void friction(Player *mario){
     }
 }
 void speedCheck(Player *mario){
-    if(mario->xSpeed>maxRunSpeed){
-        mario->xSpeed=maxRunSpeed;
+    if(mario->xSpeed>MAXRUNSPEED){
+        mario->xSpeed=MAXRUNSPEED;
     }
-    if(mario->xSpeed<-maxRunSpeed){
-        mario->xSpeed=-maxRunSpeed;
+    if(mario->xSpeed<-MAXRUNSPEED){
+        mario->xSpeed=-MAXRUNSPEED;
+    }
+    if(mario->xSpeed>runSpeed){
+        mario->xSpeed = mario->xSpeed-subpixel*2;
+    }
+    if(mario->xSpeed<-runSpeed){
+        mario->xSpeed = mario->xSpeed+subpixel*2;        
     }
     positionCheck(mario);
    // if(mario->ySpeed<-4){
