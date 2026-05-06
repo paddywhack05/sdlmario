@@ -7,9 +7,9 @@ SDL_FRect baseMarioSprite = {
     .h=16,
 };
 SDL_Color bgColor={
-    .r=10,
-    .g=150,
-    .b=10,
+    .r=148,
+    .g=148,
+    .b=255,
     .a=255,
 };
 SDL_Color marioColor={

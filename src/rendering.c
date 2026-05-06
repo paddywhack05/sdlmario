@@ -39,6 +39,9 @@ void initRenderer(SDL_Renderer *renderer){
     if(marioTexture==NULL){
         SDL_Log("%s",SDL_GetError());
     }
+
+    const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
+    SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
     blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
     SDL_SetTextureScaleMode(blockTexture,SDL_SCALEMODE_PIXELART);
     if(blockTexture==NULL){

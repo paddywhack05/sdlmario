@@ -50,7 +50,6 @@ int main(int argc, char* argv[]){
             running = false;
             break;
             case SDL_EVENT_KEY_DOWN:
-            bgColor.b=230;
             if(event.key.key == SDLK_ESCAPE){
             running = false;
             }
