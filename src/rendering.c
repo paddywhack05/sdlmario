@@ -41,7 +41,7 @@ void initRenderer(SDL_Renderer *renderer){
     }
 
     const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
-    SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
+    //SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
     blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
     SDL_SetTextureScaleMode(blockTexture,SDL_SCALEMODE_PIXELART);
     if(blockTexture==NULL){
@@ -122,6 +122,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             };*/
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
             SDL_FRect tile_f={
+                //background bleeds if it is exactly 16 cause floats i guess
                 .w=16,
                 .h=16,
                 .x=(j*16)-SDL_fmod(cameraPos,16.0),
