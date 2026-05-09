@@ -3,7 +3,6 @@
 #include"../include/constants.h"
 #include"../include/level.h"
 void loadcols(meta_tile **tileMap){
-
     for (int i = 0; i < rows; i++)
     {
         tileMap[i]=SDL_calloc(cols,sizeof(meta_tile));
@@ -12,7 +11,6 @@ void loadcols(meta_tile **tileMap){
             abort();
         }
     }
-
 }
 meta_tile** loadmap(){
     meta_tile **tileMap = SDL_malloc(sizeof(meta_tile*)*rows);
@@ -27,9 +25,27 @@ for(int i = 0;i<rows;i++){
         if(j%2==0){
         tileMap[i][j].layer=1;
         tileMap[i][j].tile_type=2;
+
+        tileMap[i][j].tile_frect.w=16;
+        tileMap[i][j].tile_frect.h=16;
+        tileMap[i][j].tile_frect.x=32+2;
+        tileMap[i][j].tile_frect.y=16;
         }else{
         tileMap[i][j].layer=1;
         tileMap[i][j].tile_type=0;
+
+        tileMap[i][j].tile_frect.w=16;
+        tileMap[i][j].tile_frect.h=16;
+        tileMap[i][j].tile_frect.x=0;
+        tileMap[i][j].tile_frect.y=16;
+        }
+        if(i==13&&j==7){
+        tileMap[i][j].layer=1;
+        tileMap[i][j].tile_type=0;
+        tileMap[i][j].tile_frect.w=16;
+        tileMap[i][j].tile_frect.h=16;
+        tileMap[i][j].tile_frect.x=298;
+        tileMap[i][j].tile_frect.y=95;
         }
     }
 }

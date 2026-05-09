@@ -6,7 +6,7 @@ typedef struct
 {
     int tile_type;
     int layer;
-    //SDL_FRect tile_frect;
+    SDL_FRect tile_frect;
 }meta_tile;
 
 meta_tile** loadmap();
