@@ -22,6 +22,7 @@ void manageInput(Player *mario,const bool *state){
         runstate=RUNNING;
         runSpeed=3.5;
     }else{
+        runstate=WALKING;
         runSpeed=1.5;
     }
     }
@@ -89,7 +90,7 @@ void manageInput(Player *mario,const bool *state){
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
     }
-    changeMarioAnimationState(mario,inputScancode,jumping);
+    changeMarioAnimationState(mario,inputScancode,jumping,runstate);
 }
 void acclerate(Player *mario,float speedAdded){
     float nextpos = mario->x+mario->xSpeed;

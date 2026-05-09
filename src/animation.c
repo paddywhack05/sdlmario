@@ -1,7 +1,8 @@
 #include "../include/game.h"
 #include "../include/animation.h"
+#include "../include/marioMovement.h"
 int runFrame=0;
-void changeMarioAnimationState(Player *mario,int input,bool jumping){
+void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
         runFrame=0;
@@ -28,9 +29,10 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping){
     if(mario->xSpeed>0||mario->xSpeed<0){
         //(mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);
         runFrame++;
+        int cycleSpeed = (runState==WALKING) ? 6 : 4;
         SDL_Log("run frame %d",runFrame);
         if(mario->animationState<4&&mario->animationState){
-            if(runFrame==4){
+            if(runFrame>=cycleSpeed){
             (mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);
             runFrame=0;
             }
