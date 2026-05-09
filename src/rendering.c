@@ -114,15 +114,8 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
             updateMapOffSet();
-            /*SDL_FRect selectFrect={
-                .w=16,
-                .h=16,
-                .x=(16*tile_map[i][j+mapOffSet].tile_type)+(tile_map[i][j+mapOffSet].tile_type),
-                .y=16,
-            };*/
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
             SDL_FRect tile_f={
-                //background bleeds if it is exactly 16 cause floats i guess
                 .w=16,
                 .h=16,
                 .x=(j*16)-SDL_fmod(cameraPos,16.0),

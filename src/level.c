@@ -8,7 +8,7 @@ void loadcols(meta_tile **tileMap){
         tileMap[i]=SDL_calloc(cols,sizeof(meta_tile));
         if(tileMap[i]==NULL){
             SDL_Log("ERR");
-            abort();
+            SDL_Quit();
         }
     }
 }
@@ -16,7 +16,7 @@ meta_tile** loadmap(){
     meta_tile **tileMap = SDL_malloc(sizeof(meta_tile*)*rows);
     if(tileMap==NULL){
         SDL_Log("ERR");
-        abort();
+        SDL_Quit();
     }
     loadcols(tileMap);
 for(int i = 0;i<rows;i++){
