@@ -7,6 +7,7 @@ extern SDL_FRect baseMarioSprite;
 extern SDL_Color bgColor;
 extern SDL_Color marioColor;
 extern SDL_Color tileColor;
+extern int frameRule;
 typedef struct
 {
     char name[20];
@@ -37,4 +38,5 @@ typedef struct
 
 }game_t;
 
+void frameRuleTick();
 #endif

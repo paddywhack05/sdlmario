@@ -2,6 +2,8 @@
 #include "../include/animation.h"
 #include "../include/marioMovement.h"
 int runFrame=0;
+int coinFrame=0;
+int coinState=COINDEFAULT;
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
@@ -53,4 +55,36 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         mario->animationState=IDLE;
         return;
     }
+}
+void updateCoinState(){
+    coinFrame++;
+    switch (coinState)
+    {
+    case COINDEFAULT:
+        if(coinFrame == 24){
+            coinState=COINFLASH1;
+            coinFrame=0;
+        }
+        break;
+    case COINFLASH1:
+        if(coinFrame == 8){
+            coinState=COINFLASH2;
+            coinFrame=0;
+        }
+        break;
+    case COINFLASH2:
+        if(coinFrame == 8){
+            coinState=COINDEFAULT;
+            coinFrame=0;
+        }
+        break;            
+    default:
+        break;
+    }
+}
+int getCoinOffset(){
+return (coinState*16)+coinState;
+}
+void updateAnimations(){
+
 }

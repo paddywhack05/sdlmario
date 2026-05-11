@@ -115,6 +115,10 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             //SDL_FRect tile_f;
             updateMapOffSet();
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
+            if(tile_map[i][j+mapOffSet].tile_type==COIN){
+                SDL_Log("COIINN");
+                selectFrect.x+=getCoinOffset();
+            }
             SDL_FRect tile_f={
                 .w=16,
                 .h=16,

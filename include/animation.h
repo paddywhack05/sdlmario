@@ -10,7 +10,14 @@ enum marioAnimation{
     JUMPING,
     DIENG,
 };
-
+enum coinAnimation{
+    COINDEFAULT,
+    COINFLASH1,
+    COINFLASH2,
+};
+void updateAnimations();
+int getCoinOffset();
+void updateCoinState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
 
 #endif

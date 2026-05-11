@@ -1,4 +1,5 @@
 #include"../include/game.h"
+#include"../include/animation.h"
 #include<SDL3/SDL.h>
 SDL_FRect baseMarioSprite = {
     .x=4,
@@ -24,3 +25,15 @@ SDL_Color tileColor={
     .b=0,
     .a=255,
 };
+int frameRule=0;
+void frameRuleTick(){
+    frameRule = (frameRule==20) ? 0 : frameRule+1;
+    if(!frameRule){
+        updateAnimations();
+        frameRule++;
+    }else if(frameRule-1==20){
+        frameRule=0;
+    }else{
+        frameRule++;
+    }
+}

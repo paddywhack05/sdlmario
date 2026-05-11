@@ -24,7 +24,7 @@ for(int i = 0;i<rows;i++){
     {
         if(j%2==0){
         tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=2;
+        tileMap[i][j].tile_type=1;
 
         tileMap[i][j].tile_frect.w=16;
         tileMap[i][j].tile_frect.h=16;
@@ -41,7 +41,7 @@ for(int i = 0;i<rows;i++){
         }
         if(i==13&&j==7){
         tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=0;
+        tileMap[i][j].tile_type=COIN;
         tileMap[i][j].tile_frect.w=16;
         tileMap[i][j].tile_frect.h=16;
         tileMap[i][j].tile_frect.x=298;

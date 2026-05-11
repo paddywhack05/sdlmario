@@ -2,6 +2,11 @@
 #define LEVEL_H_
 #define rows 15
 #define cols 211
+enum tileTypes{
+    GROUNDBLOCK,
+    BRICKBLOCK,
+    COIN,
+};
 typedef struct
 {
     int tile_type;

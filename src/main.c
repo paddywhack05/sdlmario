@@ -59,6 +59,8 @@ int main(int argc, char* argv[]){
         }
         }
         SDL_PumpEvents();
+        frameRuleTick();
+        updateCoinState();
         manageInput(&mario,keyboardState);
             SDL_FRect mario_hitboxF;
             mario_hitboxF.w = mario.w; 
