@@ -5,6 +5,7 @@
 #include"../include/marioMovement.h"
 #include"../include/rendering.h"
 #include"../include/constants.h"
+#include"../include/animation.h"
 
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;

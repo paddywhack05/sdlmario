@@ -56,6 +56,8 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         return;
     }
 }
+//12321
+bool reversed=false;
 void updateCoinState(){
     coinFrame++;
     switch (coinState)
@@ -68,13 +70,21 @@ void updateCoinState(){
         break;
     case COINFLASH1:
         if(coinFrame == 8){
-            coinState=COINFLASH2;
+            /*if(reversed){
+               coinState=COINDEFAULT;
+               reversed = false;
+            }else{
+                coinState=COINFLASH2;
+            }*/
+            coinState = (reversed) ? COINDEFAULT : COINFLASH2;
+            reversed = (reversed) ? false : reversed; 
             coinFrame=0;
         }
         break;
     case COINFLASH2:
         if(coinFrame == 8){
-            coinState=COINDEFAULT;
+            coinState=COINFLASH1;
+            reversed = (reversed) ? false : true;
             coinFrame=0;
         }
         break;            
