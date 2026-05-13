@@ -77,7 +77,7 @@ void updateCoinState(){
                 coinState=COINFLASH2;
             }*/
             coinState = (reversed) ? COINDEFAULT : COINFLASH2;
-            reversed = (reversed) ? false : reversed; 
+            reversed=false;
             coinFrame=0;
         }
         break;
