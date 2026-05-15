@@ -74,11 +74,11 @@ int main(int argc, char* argv[]){
                 .x=0,
                 .y=0,
             };
-
             SDL_SetRenderDrawColor(renderer,0,0,0,255);
             SDL_RenderClear(renderer);
             renderGame(renderer,mario);
             SDL_RenderPresent(renderer);
+            SDL_UpdateWindowSurface(window);
             ticksElapsed=SDL_GetTicks()-startTicks;
             //delays if frame is done before rendering
             if(DELAY > ticksElapsed){

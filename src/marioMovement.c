@@ -20,7 +20,7 @@ void manageInput(Player *mario,const bool *state){
     if(mario->grounded){
     if(state[SDL_SCANCODE_LSHIFT] == true){
         runstate=RUNNING;
-        runSpeed=3.5;
+        runSpeed=2.5;
     }else{
         runstate=WALKING;
         runSpeed=1.5;
@@ -119,11 +119,11 @@ void applyYVelocity(Player *mario){
 }
 void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
-        mario->ySpeed-=4;
+        mario->ySpeed-=3;
         jumping=true;
         //mario->grounded=false;
         //applyYVelocity(mario);
-    }else if(mario->grounded==false&&framesHeld>1&&framesHeld<10){
+    }else if(mario->grounded==false&&framesHeld>1&&framesHeld<20){
         mario->ySpeed-=0.125;
         jumping=true;
         //applyYVelocity(mario);

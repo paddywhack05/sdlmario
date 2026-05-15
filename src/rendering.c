@@ -20,6 +20,7 @@ bool drawColor(SDL_Renderer *renderer,SDL_Color color){
 }
 void initRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    SDL_SetRenderVSync(renderer, 1); 
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
     tile_map = loadmap();
@@ -28,7 +29,7 @@ void initRenderer(SDL_Renderer *renderer){
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
-    blockSurface = IMG_Load("../imgs/blocks.png");
+    blockSurface = IMG_Load("../imgs/oldblocks.png");
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
@@ -110,10 +111,11 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,tileColor);
     //updateMapOffSet();
     //render meta tiles
+        updateMapOffSet();
+        double tilediff=SDL_round(SDL_fmod(cameraPos,16.0));
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
-            updateMapOffSet();
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
             if(tile_map[i][j+mapOffSet].tile_type==COIN){
                 SDL_Log("COIINN");
@@ -122,7 +124,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             SDL_FRect tile_f={
                 .w=16,
                 .h=16,
-                .x=(j*16)-SDL_fmod(cameraPos,16.0),
+                .x=(j*16)-tilediff,//SDL_fmod(cameraPos,16.0),
                 .y=i*16,
             };
             //SDL_RectToFRect(&tile,&tile_f);
