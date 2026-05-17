@@ -14,7 +14,8 @@ typedef struct
     SDL_FRect tile_frect;
 }meta_tile;
 
-meta_tile** loadmap();
+void loadmap();
+extern meta_tile** tileMap;
 
 
 #endif

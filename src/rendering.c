@@ -23,7 +23,8 @@ void initRenderer(SDL_Renderer *renderer){
     SDL_SetRenderVSync(renderer, 1); 
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
-    tile_map = loadmap();
+    loadmap();
+    tile_map = tileMap;
     SDL_Log("path is %s",SDL_GetBasePath());
     marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
     if(marioSurface ==NULL){

@@ -2,6 +2,7 @@
 //#include "../include/game.h"
 #include"../include/constants.h"
 #include"../include/level.h"
+meta_tile** tileMap;
 void loadcols(meta_tile **tileMap){
     for (int i = 0; i < rows; i++)
     {
@@ -12,42 +13,43 @@ void loadcols(meta_tile **tileMap){
         }
     }
 }
-meta_tile** loadmap(){
-    meta_tile **tileMap = SDL_malloc(sizeof(meta_tile*)*rows);
-    if(tileMap==NULL){
+void loadmap(){
+    meta_tile **newMap = SDL_malloc(sizeof(meta_tile*)*rows);
+    if(newMap==NULL){
         SDL_Log("ERR");
         SDL_Quit();
     }
-    loadcols(tileMap);
+    loadcols(newMap);
 for(int i = 0;i<rows;i++){
     for (int j = 0; j < cols; j++)
     {
         if(j%2==0){
-        tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=1;
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=1;
 
-        tileMap[i][j].tile_frect.w=16;
-        tileMap[i][j].tile_frect.h=16;
-        tileMap[i][j].tile_frect.x=32+2;
-        tileMap[i][j].tile_frect.y=16;
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=32+2;
+        newMap[i][j].tile_frect.y=16;
         }else{
-        tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=0;
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=0;
 
-        tileMap[i][j].tile_frect.w=16;
-        tileMap[i][j].tile_frect.h=16;
-        tileMap[i][j].tile_frect.x=0;
-        tileMap[i][j].tile_frect.y=16;
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=0;
+        newMap[i][j].tile_frect.y=16;
         }
         if(i==13&&j==7){
-        tileMap[i][j].layer=1;
-        tileMap[i][j].tile_type=COIN;
-        tileMap[i][j].tile_frect.w=16;
-        tileMap[i][j].tile_frect.h=16;
-        tileMap[i][j].tile_frect.x=298;
-        tileMap[i][j].tile_frect.y=95;
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=COIN;
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=298;
+        newMap[i][j].tile_frect.y=95;
         }
     }
 }
-return tileMap;
+tileMap = newMap;
+//return tileMap;
 }
