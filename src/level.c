@@ -23,7 +23,16 @@ void loadmap(){
 for(int i = 0;i<rows;i++){
     for (int j = 0; j < cols; j++)
     {
-        if(j%2==0){
+        if(i >= height / 16 - 2){
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=0;
+
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=0;
+        newMap[i][j].tile_frect.y=16;
+        }
+        /*if(j%2==0){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=1;
 
@@ -39,7 +48,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.h=16;
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
-        }
+        }*/
         if(i==13&&j==7){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
