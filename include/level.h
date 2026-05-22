@@ -11,6 +11,7 @@ typedef struct
 {
     int tile_type;
     int layer;
+    bool isFloor;
     SDL_FRect tile_frect;
 }meta_tile;
 

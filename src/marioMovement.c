@@ -3,6 +3,7 @@
 #include "../include/constants.h"
 #include "../include/animation.h"
 #include "../include/camera.h"
+#include "../include/collision.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
 void positionCheck(Player *mario);
@@ -77,6 +78,11 @@ void manageInput(Player *mario,const bool *state){
         framesJumpHeld=0;
         canincrease=false;
     }
+        if(mario->x==width/2){
+        cameraPos+=mario->xSpeed;
+    }else if(mario->x>=width/3&&mario->xSpeed>0){
+        cameraPos+=mario->xSpeed/2;
+    }
     gravity(mario);
     acclerate(mario,speedAdded);
     friction(mario);
@@ -85,11 +91,11 @@ void manageInput(Player *mario,const bool *state){
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
    }
-    if(mario->x==width/2){
+    /*if(mario->x==width/2){
         cameraPos+=mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
-    }
+    }*/
     changeMarioAnimationState(mario,inputScancode,jumping,runstate);
 }
 void acclerate(Player *mario,float speedAdded){
@@ -103,6 +109,7 @@ void acclerate(Player *mario,float speedAdded){
     speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
+    SDL_Log("apply");
     float nextpos = mario->y+mario->ySpeed;
         if(nextpos <=height){
         mario->y+=mario->ySpeed;
@@ -114,14 +121,14 @@ void applyYVelocity(Player *mario){
         mario->grounded=true;
     }
     if(mario->ySpeed<0){
-    SDL_Log("mario jump speed %f,is grounded %d",mario->ySpeed,mario->grounded);
+    SDL_Log("mario jump speed %f,is grounded %d,x pos %f",mario->ySpeed,mario->grounded,mario->x);
     }
 }
 void jump(Player *mario,int framesHeld){
     if(mario->grounded==true&&framesHeld==1){
         mario->ySpeed-=3;
         jumping=true;
-        //mario->grounded=false;
+        mario->grounded=false;
         //applyYVelocity(mario);
     }else if(mario->grounded==false&&framesHeld>1&&framesHeld<20){
         mario->ySpeed-=0.125;
@@ -136,13 +143,17 @@ void gravity(Player *mario){
         //mario->y=height-mario->h;
         mario->grounded=false;
     }
+    if (!(framesJumpHeld==1)){
+    groundCheck(mario);
+    }
+
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
-    }else if(mario->ySpeed>0.25){
-        mario->ySpeed=0.25;
+    }else if(mario->ySpeed>0.0){
+        mario->ySpeed=0;
     }
+        applyYVelocity(mario);
     
-    applyYVelocity(mario);
     //speedCheck(mario);
 }
 
