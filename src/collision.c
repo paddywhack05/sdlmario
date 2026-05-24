@@ -28,7 +28,7 @@ bool groundCheck(Player *mario){
         }
         }
     }*/
-   float padding=-SDL_round(SDL_fmod(cameraPos,16.0));
+   float padding=0;//-SDL_round(SDL_fmod(cameraPos,16.0));
     if(tileMap[marioTileY][marioTileX].isFloor){
         SDL_Log("checking 0");
         if(realMarioX >= ((marioTileX)*16)+padding && realMarioX >= (((marioTileX)*16)+16)+padding){

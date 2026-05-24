@@ -114,6 +114,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //render meta tiles
         updateMapOffSet();
         double tilediff=SDL_round(SDL_fmod(cameraPos,16.0));
+        SDL_Log("tileddiff %lf",tilediff);
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
