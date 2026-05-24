@@ -32,7 +32,7 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         //(mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);
         runFrame++;
         int cycleSpeed = (runState==WALKING) ? 6 : 4;
-        SDL_Log("run frame %d",runFrame);
+        //SDL_Log("run frame %d",runFrame);
         if(mario->animationState<4&&mario->animationState){
             if(runFrame>=cycleSpeed){
             (mario->animationState < 3) ? (mario->animationState++) : (mario->animationState=1);

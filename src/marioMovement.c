@@ -81,7 +81,7 @@ void manageInput(Player *mario,const bool *state){
         if(mario->x==width/2){
         cameraPos+=mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
-        cameraPos+=mario->xSpeed/2;
+        //cameraPos+=mario->xSpeed/2;
     }
     gravity(mario);
     acclerate(mario,speedAdded);
@@ -109,7 +109,7 @@ void acclerate(Player *mario,float speedAdded){
     speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
-    SDL_Log("apply");
+    SDL_Log("apply camera pos:%f",cameraPos);
     float nextpos = mario->y+mario->ySpeed;
         if(nextpos <=height){
         mario->y+=mario->ySpeed;
