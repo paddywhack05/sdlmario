@@ -91,11 +91,11 @@ void manageInput(Player *mario,const bool *state){
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
    }
-    /*if(mario->x==width/2){
+    if(mario->x==width/2){
         cameraPos+=mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
-    }*/
+    }
     changeMarioAnimationState(mario,inputScancode,jumping,runstate);
 }
 void acclerate(Player *mario,float speedAdded){
