@@ -12,13 +12,16 @@ bool groundCheck(Player *mario){
     //}
     int marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet; //-//(int)SDL_round(SDL_fmod(cameraPos,16.0));
     int marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
-    float realMarioX = (mario->x+cameraPos)+16;//+SDL_round(SDL_fmod(cameraPos,16.0))
+    float realMarioX = (mario->x+cameraPos);//+SDL_round(SDL_fmod(cameraPos,16.0))
     if(mario->y/16.0-(marioTileY*16) < 5){
         //SDL_Log("mario y %f",mario->y);
     }
-    /*for(int i = -2;i<3;i++){
+    if(marioTileY<0||marioTileY>14 ||marioTileX<0){
+        return false;
+    }
+    for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
-        if(realMarioX >= (marioTileX+i)*16 && realMarioX >= (((marioTileX+i)*16)+16)){
+        if(realMarioX >= (marioTileX+i)*16 && realMarioX <= (((marioTileX+i)*16)+16) || realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)){
             SDL_Log("cooliding with da floor");
         
         mario->y=(marioTileY*16)-mario->h;
@@ -27,7 +30,7 @@ bool groundCheck(Player *mario){
         return true;
         }
         }
-    }*/
+    }
    float padding=0;//-SDL_round(SDL_fmod(cameraPos,16.0));
    /*    if(tileMap[marioTileY][marioTileX].isFloor){
         SDL_Log("checking 0");
@@ -40,10 +43,7 @@ bool groundCheck(Player *mario){
         return true;
         }
     }*/
-    if(marioTileY<0||marioTileY>14 ||marioTileX<0){
-        return false;
-    }
-    if(tileMap[marioTileY][marioTileX].isFloor){
+    /*if(tileMap[marioTileY][marioTileX].isFloor){
         SDL_Log("checking 0");
         if(realMarioX >= ((marioTileX)*16) && realMarioX >= (((marioTileX)*16)+16) - padding){
             SDL_Log("cooliding with da floor");
@@ -97,6 +97,6 @@ bool groundCheck(Player *mario){
         mario->grounded=true;
         return true;
         }
-    }
+    }*/
     return false;
 }
