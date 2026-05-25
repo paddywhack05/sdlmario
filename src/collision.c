@@ -8,7 +8,7 @@
     int marioTileX = 0;
     int marioTileY = 0;
     float realMarioX = 0;
-void checkMarioPos(Player *mario,int i){
+void checkMarioFloorPos(Player *mario,int i){
         if(realMarioX >= (marioTileX+i)*16 && realMarioX <= (((marioTileX+i)*16)+16) || realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)){
             if(mario->y+mario->h < 5+(marioTileY*16)){
 
@@ -37,7 +37,7 @@ bool groundCheck(Player *mario){
     }
     for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
-            checkMarioPos(mario,i);
+            checkMarioFloorPos(mario,i);
         }
     }
     return false;
