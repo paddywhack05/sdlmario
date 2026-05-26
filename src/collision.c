@@ -22,10 +22,6 @@ void checkMarioFloorPos(Player *mario,int i){
         }
 }
 bool groundCheck(Player *mario){
-    updateMapOffSet();
-    //if(mario->y / 16.0){
-
-    //}
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);

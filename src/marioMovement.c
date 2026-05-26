@@ -35,7 +35,6 @@ void manageInput(Player *mario,const bool *state){
             speedAdded+=subpixel*2;
             mario->xSpeed+=subpixel*2;
         }
-        updateMapOffSet();
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
@@ -83,6 +82,7 @@ void manageInput(Player *mario,const bool *state){
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         //cameraPos+=mario->xSpeed/2;
     }
+    updateMapOffSet();
     gravity(mario);
     acclerate(mario,speedAdded);
     friction(mario);
@@ -96,6 +96,7 @@ void manageInput(Player *mario,const bool *state){
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
     }
+    updateMapOffSet();
     changeMarioAnimationState(mario,inputScancode,jumping,runstate);
 }
 void acclerate(Player *mario,float speedAdded){

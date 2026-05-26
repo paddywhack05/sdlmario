@@ -112,7 +112,6 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,tileColor);
     //updateMapOffSet();
     //render meta tiles
-        updateMapOffSet();
         double tilediff=SDL_round(SDL_fmod(cameraPos,16.0));
         SDL_Log("tileddiff %lf",tilediff);
     for(int i = 0;i<15;i++){
