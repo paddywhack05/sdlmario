@@ -107,10 +107,10 @@ void acclerate(Player *mario,float speedAdded){
         mario->x = (mario->x > 239) ?256-mario->w : 0;
         mario->xSpeed = 0;
     }
+    bumpCheck(mario);
     speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
-    SDL_Log("apply camera pos:%f",cameraPos);
     float nextpos = mario->y+mario->ySpeed;
         if(nextpos <=height){
         mario->y+=mario->ySpeed;

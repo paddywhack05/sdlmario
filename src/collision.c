@@ -25,7 +25,7 @@ bool groundCheck(Player *mario){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);
-    if(mario->y/16.0-(marioTileY*16) < 5){
+    if(mario->y/16.0-(marioTileY*16) > 15){
         SDL_Log("mario died");
     }
     if(marioTileY<0||marioTileY>14 ||marioTileX<0){
@@ -37,4 +37,27 @@ bool groundCheck(Player *mario){
         }
     }
     return false;
+}
+
+bool bumpCheck(Player *mario){
+    marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
+    marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
+    realMarioX = (mario->x+cameraPos);
+    for (int i = -1; i < 2; i++){
+        for(int j = -1; j<2; j++){
+            int mtx = marioTileX+j;
+            int mty =marioTileY+i;
+            if(mtx<0||mty<0||mty>=15){
+                continue;
+            }
+            if(tileMap[mty][mtx].isFloor){
+                if(realMarioX > mtx*16 && realMarioX < (mtx *16) + 16 || realMarioX+16 > mtx*16 && realMarioX + 16 < (mtx*16)+16){
+                    if(mario->y >= mty*16 && mario->y < mty*16 + 16||mario->y + mario->h > mty*16 && mario->y + mario->h < mty*16 + 16){
+                        SDL_Log("inside block");
+                    }
+                }
+            }
+        }
+    }
+    
 }

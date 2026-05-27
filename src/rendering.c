@@ -113,13 +113,11 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //updateMapOffSet();
     //render meta tiles
         double tilediff=SDL_round(SDL_fmod(cameraPos,16.0));
-        SDL_Log("tileddiff %lf",tilediff);
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
             if(tile_map[i][j+mapOffSet].tile_type==COIN){
-                //SDL_Log("COIINN");
                 selectFrect.x+=getCoinOffset();
             }
             SDL_FRect tile_f={
