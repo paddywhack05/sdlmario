@@ -44,7 +44,7 @@ bool bumpCheck(Player *mario){
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);
     for (int i = -1; i < 2; i++){
-        for(int j = -1; j<2; j++){
+        for(int j = -2; j<3; j++){
             int mtx = marioTileX+j;
             int mty =marioTileY+i;
             if(mtx<0||mty<0||mty>=15){
