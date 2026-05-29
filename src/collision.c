@@ -12,7 +12,7 @@ void checkMarioFloorPos(Player *mario,int i){
         if(realMarioX >= (marioTileX+i)*16 && realMarioX <= (((marioTileX+i)*16)+16) || realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)){
             if(mario->y+mario->h < 5+(marioTileY*16)){
 
-            SDL_Log("cooliding with da floor");
+            //SDL_Log("cooliding with da floor");
         
             mario->y=(marioTileY*16)-mario->h;
             //mario->ySpeed=0;
@@ -60,10 +60,12 @@ bool bumpCheck(Player *mario){
                         SDL_Log("inside block");
                         if(mario->xSpeed>0){
                             mario->xSpeed=0;
-                            mario->xSpeed-=subpixel*3;
+                            mario->x-=subpixel*6;
                         }else if(mario->xSpeed!=0){
                             mario->xSpeed=0;
-                            mario->xSpeed+=subpixel*6;
+                            mario->x+=subpixel*6;
+                        }else{
+                            mario->x-=subpixel*6;
                         }
                     }
                 }
