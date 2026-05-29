@@ -15,7 +15,7 @@ void checkMarioFloorPos(Player *mario,int i){
             SDL_Log("cooliding with da floor");
         
             mario->y=(marioTileY*16)-mario->h;
-            mario->ySpeed=0;
+            //mario->ySpeed=0;
             mario->grounded=true;
             return;
             }
