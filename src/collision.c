@@ -45,19 +45,34 @@ bool bumpCheck(Player *mario){
     realMarioX = (mario->x+cameraPos);
     for (int i = -1; i < 2; i++){
         for(int j = -2; j<3; j++){
+            //mario tile
             int mtx = marioTileX+j;
             int mty =marioTileY+i;
             if(mtx<0||mty<0||mty>=15){
                 continue;
             }
+            //mario tile pixels
+            int mpx = mtx*16;
+            int mpy = mty*16;
             if(tileMap[mty][mtx].isFloor){
-                if(realMarioX > mtx*16 && realMarioX < (mtx *16) + 16 || realMarioX+16 > mtx*16 && realMarioX + 16 < (mtx*16)+16){
-                    if(mario->y >= mty*16 && mario->y < mty*16 + 16||mario->y + mario->h > mty*16 && mario->y + mario->h < mty*16 + 16){
+                if(realMarioX > mpx && realMarioX < mpx + 16 || realMarioX+16 > mpx && realMarioX + 16 < mpx+16){
+                    if(mario->y >= mpy && mario->y < mpy + 16||mario->y + mario->h > mpy && mario->y + mario->h < mpy + 16){
                         SDL_Log("inside block");
+                        if(mario->xSpeed>0){
+                            mario->xSpeed=0;
+                            mario->xSpeed-=subpixel*3;
+                        }else if(mario->xSpeed!=0){
+                            mario->xSpeed=0;
+                            mario->xSpeed+=subpixel*6;
+                        }
                     }
                 }
             }
         }
     }
     
+}
+void collisionCheck(Player *mario){
+    groundCheck(mario);
+    bumpCheck(mario);
 }

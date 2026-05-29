@@ -107,7 +107,9 @@ void acclerate(Player *mario,float speedAdded){
         mario->x = (mario->x > 239) ?256-mario->w : 0;
         mario->xSpeed = 0;
     }
-    bumpCheck(mario);
+    collisionCheck(mario);
+    //groundCheck(mario);
+    //bumpCheck(mario);
     speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
