@@ -4,4 +4,5 @@
 void collisionCheck(Player *mario);
 bool groundCheck(Player *mario);
 bool bumpCheck(Player *mario);
+bool headHitCheck(Player *mario);
 #endif

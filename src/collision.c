@@ -38,8 +38,35 @@ bool groundCheck(Player *mario){
     }
     return false;
 }
-
+bool headHitCheck(Player *mario){
+    marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
+    marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0)-1;
+    realMarioX = (mario->x+cameraPos);
+    if(mario->y/16.0-(marioTileY*16) > 15){
+        SDL_Log("mario died");
+    }
+    if(marioTileY<0||marioTileY>14 ||marioTileX<0){
+        return false;
+    }
+    for(int i = -2;i<3;i++){
+        if(tileMap[marioTileY][marioTileX+i].isFloor){
+            if(realMarioX >= (marioTileX+i)*16 && realMarioX <= (((marioTileX+i)*16)+16) || realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)){
+            if(mario->y > (marioTileY*16)){
+                
+            SDL_Log("head hit");
+        
+            mario->y=(marioTileY*16)+16;
+            mario->ySpeed=0;
+            //mario->grounded=true;
+            return true;
+            }
+            }
+        }
+    }
+    return false;
+}
 bool bumpCheck(Player *mario){
+    headHitCheck(mario);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);

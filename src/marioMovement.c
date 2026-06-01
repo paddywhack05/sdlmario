@@ -149,14 +149,14 @@ void gravity(Player *mario){
     if (!(framesJumpHeld==1)){
     groundCheck(mario);
     }
-
+    headHitCheck(mario);
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
     }else if(mario->ySpeed>0.0){
         mario->ySpeed=0;
     }
         applyYVelocity(mario);
-    
+    //SDL_Log("%f",mario->y);
     //speedCheck(mario);
 }
 

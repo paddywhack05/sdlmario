@@ -8,7 +8,7 @@
 #include"../include/animation.h"
 
 const int targetFps = 60;
-const int DELAY = 1000 / targetFps;
+const int DELAY = 5000 / targetFps;
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -84,7 +84,7 @@ int main(int argc, char* argv[]){
             if(DELAY > ticksElapsed){
             SDL_Delay(DELAY-ticksElapsed);
             }else{
-                SDL_Log("frame stutter");
+                //SDL_Log("frame stutter");
             }
     }
     SDL_DestroyWindow(window);
