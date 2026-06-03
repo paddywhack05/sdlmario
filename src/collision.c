@@ -51,7 +51,7 @@ bool headHitCheck(Player *mario){
     for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             if(realMarioX >= (marioTileX+i)*16 && realMarioX <= (((marioTileX+i)*16)+16) || realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)){
-            if(mario->y > (marioTileY*16)){
+            if(mario->y > (marioTileY*16)+12){
                 
             SDL_Log("head hit");
         
