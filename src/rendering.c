@@ -100,6 +100,11 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     mario_hitboxF.h = mario.h; 
     mario_hitboxF.x = mario.x;
     mario_hitboxF.y = mario.y; 
+    //for enemy collision
+    mario.marioEnemyHitbox.w = mario.w-4;
+    mario.marioEnemyHitbox.h = mario.h-4;
+    mario.marioEnemyHitbox.x = mario.x+2;
+    mario.marioEnemyHitbox.y = mario.y+2;
     SDL_FRect bg_frect={
         .w=width,
         .h=height,
@@ -135,6 +140,8 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
     SDL_RenderRect(renderer,&mario_hitboxF);
+    drawColor(renderer,greenColor);
+    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
     SDL_FRect marioSprite=baseMarioSprite;
     getMarioSprite(mario,&marioSprite);
     //if(mario.grounded==false){

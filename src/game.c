@@ -19,6 +19,12 @@ SDL_Color marioColor={
     .b=10,
     .a=255,
 };
+SDL_Color greenColor={
+    .r=0,
+    .g=255,
+    .b=0,
+    .a=255,
+};
 SDL_Color tileColor={
     .r=0,
     .g=0,

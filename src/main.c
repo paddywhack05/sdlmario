@@ -63,11 +63,11 @@ int main(int argc, char* argv[]){
         frameRuleTick();
         updateCoinState();
         manageInput(&mario,keyboardState);
-            SDL_FRect mario_hitboxF;
-            mario_hitboxF.w = mario.w; 
-            mario_hitboxF.h = mario.h; 
-            mario_hitboxF.x = mario.x;
-            mario_hitboxF.y = mario.y; 
+                //for enemy collision
+            mario.marioEnemyHitbox.w = mario.w-4;
+            mario.marioEnemyHitbox.h = mario.h-4;
+            mario.marioEnemyHitbox.x = mario.x-4;
+            mario.marioEnemyHitbox.y = mario.y-4;
             SDL_FRect bg_frect={
                 .w=width,
                 .h=height,

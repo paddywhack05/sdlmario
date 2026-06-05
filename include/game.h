@@ -7,6 +7,7 @@ extern SDL_FRect baseMarioSprite;
 extern SDL_Color bgColor;
 extern SDL_Color marioColor;
 extern SDL_Color tileColor;
+extern SDL_Color greenColor;
 extern int frameRule;
 typedef struct
 {
@@ -18,6 +19,7 @@ typedef struct
 }Enemy;
 typedef struct
 {
+    SDL_FRect marioEnemyHitbox;
     int lives;
     int animationState;
     int w;
