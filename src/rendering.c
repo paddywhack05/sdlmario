@@ -101,10 +101,10 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     mario_hitboxF.x = mario.x;
     mario_hitboxF.y = mario.y; 
     //for enemy collision
-    mario.marioEnemyHitbox.w = mario.w-4;
+    mario.marioEnemyHitbox.w = mario.w-6;
     mario.marioEnemyHitbox.h = mario.h-4;
-    mario.marioEnemyHitbox.x = mario.x+2;
-    mario.marioEnemyHitbox.y = mario.y+2;
+    mario.marioEnemyHitbox.x = mario.x+3;
+    mario.marioEnemyHitbox.y = mario.y+4;
     SDL_FRect bg_frect={
         .w=width,
         .h=height,
@@ -140,8 +140,6 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
     SDL_RenderRect(renderer,&mario_hitboxF);
-    drawColor(renderer,greenColor);
-    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
     SDL_FRect marioSprite=baseMarioSprite;
     getMarioSprite(mario,&marioSprite);
     //if(mario.grounded==false){
@@ -153,6 +151,8 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         .y=0.0,
     };
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
+    drawColor(renderer,greenColor);
+    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
     //bool err = SDL_RenderTexture(renderer,marioTexture,&marioSprite,&mario_hitboxF);
     //SDL_RenderTextureRotated
 }
