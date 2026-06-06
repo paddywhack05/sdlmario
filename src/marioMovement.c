@@ -77,11 +77,12 @@ void manageInput(Player *mario,const bool *state){
         framesJumpHeld=0;
         canincrease=false;
     }
-        if(mario->x==width/2){
+    /*    if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;
+        mario->x -= mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         //cameraPos+=mario->xSpeed/2;
-    }
+    }*/
     updateMapOffSet();
     gravity(mario);
     acclerate(mario,speedAdded);
@@ -91,10 +92,12 @@ void manageInput(Player *mario,const bool *state){
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
    }
-    if(mario->x==width/2){
+    if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;
+        //mario->x -= mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
+        //mario->x -= mario->xSpeed/2;
     }
     updateMapOffSet();
     changeMarioAnimationState(mario,inputScancode,jumping,runstate);

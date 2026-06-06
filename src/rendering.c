@@ -81,7 +81,7 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
     }
     marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+offset;
     if(mario.animationState>3){
-        marioSprite->y = baseMarioSprite.y-1;        
+        marioSprite->y = baseMarioSprite.y;        
     }
     /*if(mario.grounded==false){
         marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+3;//+84;
@@ -102,9 +102,9 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     mario_hitboxF.y = mario.y; 
     //for enemy collision
     mario.marioEnemyHitbox.w = mario.w-6;
-    mario.marioEnemyHitbox.h = mario.h-4;
+    mario.marioEnemyHitbox.h = mario.h-3;
     mario.marioEnemyHitbox.x = mario.x+3;
-    mario.marioEnemyHitbox.y = mario.y+4;
+    mario.marioEnemyHitbox.y = mario.y+2;
     SDL_FRect bg_frect={
         .w=width,
         .h=height,
