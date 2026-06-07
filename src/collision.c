@@ -14,7 +14,7 @@ void checkMarioFloorPos(Player *mario,int i){
 
             //SDL_Log("cooliding with da floor");
         
-            mario->y=(marioTileY*16)-mario->h;
+            mario->y=(marioTileY*16)-mario->h+1;
             //mario->ySpeed=0;
             mario->grounded=true;
             return;
@@ -80,7 +80,7 @@ bool bumpCheck(Player *mario){
             }
             //mario tile pixels
             int mpx = mtx*16;
-            int mpy = mty*16;
+            int mpy = (mty*16)+1;
             if(tileMap[mty][mtx].isFloor){
                 if(realMarioX > mpx && realMarioX < mpx + 16 || realMarioX+16 > mpx && realMarioX + 16 < mpx+16){
                     if(mario->y >= mpy && mario->y < mpy + 16||mario->y + mario->h > mpy && mario->y + mario->h < mpy + 16){

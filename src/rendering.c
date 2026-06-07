@@ -81,7 +81,7 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
     }
     marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+offset;
     if(mario.animationState>3){
-        marioSprite->y = baseMarioSprite.y;        
+        marioSprite->y = baseMarioSprite.y-1;        
     }
     /*if(mario.grounded==false){
         marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+3;//+84;
@@ -153,6 +153,4 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);
     SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
-    //bool err = SDL_RenderTexture(renderer,marioTexture,&marioSprite,&mario_hitboxF);
-    //SDL_RenderTextureRotated
 }
