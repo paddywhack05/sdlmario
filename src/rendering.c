@@ -67,16 +67,16 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
     offset=3;
     break;
     case RUN1:
-
+    offset=-1;
     break;
     case RUN2:
-        offset=1;
+        offset=2;
     break;
     case RUN3:
-        offset=1;
+        offset=2;
     break;
     case SLOWING:
-
+        offset=1;
     break;
     }
     marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+offset;
@@ -118,7 +118,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,tileColor);
     //updateMapOffSet();
     //render meta tiles
-        double tilediff=SDL_round(SDL_fmod(cameraPos,16.0));
+        double tilediff=(SDL_fmod(cameraPos,16.0));
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
@@ -154,30 +154,29 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);
     //SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
-
     SDL_FPoint headPoint={
-        .x=mario.x+9,
-        .y=mario.y +1,
+        .x=(mario.x+(mario.w/2)),
+        .y=(mario.y +1),
     };
     SDL_FPoint leftShoulderPoint={
-        .x=mario.x+1,
-        .y=mario.y+(mario.h/2)-1,
+        .x=(mario.x+2),
+        .y=(mario.y+(mario.h/2)-1),
     };
     SDL_FPoint rightShoulderPoint={
-        .x=mario.x+mario.w-4,
-        .y=mario.y+(mario.h/2)-1,
+        .x=(mario.x+mario.w-3),
+        .y=(mario.y+(mario.h/2)-1),
     };
     SDL_FPoint leftLegPoint={
-        .x=mario.x+3,
-        .y=mario.y+mario.h-1,
+        .x=(mario.x+3),
+        .y=(mario.y+mario.h-1),
     };
     SDL_FPoint rightLegPoint={
-        .x=mario.x+mario.w-4,
-        .y=mario.y+mario.h-1,
+        .x=(mario.x+mario.w-4),
+        .y=(mario.y+mario.h-1),
     }; 
-    SDL_RenderPoint(renderer,(float)headPoint.x,(float)headPoint.y);
-    SDL_RenderPoint(renderer,(float)leftShoulderPoint.x,(float)leftShoulderPoint.y);
-    SDL_RenderPoint(renderer,(float)rightShoulderPoint.x,(float)rightShoulderPoint.y);
-    SDL_RenderPoint(renderer,(float)leftLegPoint.x,(float)leftLegPoint.y);
-    SDL_RenderPoint(renderer,(float)rightLegPoint.x,(float)rightLegPoint.y);
+    SDL_RenderPoint(renderer,headPoint.x,headPoint.y);
+    SDL_RenderPoint(renderer,leftShoulderPoint.x,leftShoulderPoint.y);
+    SDL_RenderPoint(renderer,rightShoulderPoint.x,rightShoulderPoint.y);
+    SDL_RenderPoint(renderer,leftLegPoint.x,leftLegPoint.y);
+    SDL_RenderPoint(renderer,rightLegPoint.x,rightLegPoint.y);
 }
