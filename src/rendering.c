@@ -105,13 +105,14 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     mario.marioEnemyHitbox.h = mario.h-3;
     mario.marioEnemyHitbox.x = mario.x+3;
     mario.marioEnemyHitbox.y = mario.y+2;
+
     SDL_FRect bg_frect={
         .w=width,
         .h=height,
         .x=0,
         .y=0,
     };
-
+    //SDL_RenderPoint();
     drawColor(renderer,bgColor);
     SDL_RenderFillRect(renderer,&bg_frect);
     drawColor(renderer,tileColor);
@@ -139,7 +140,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     }
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
-    SDL_RenderRect(renderer,&mario_hitboxF);
+    //SDL_RenderRect(renderer,&mario_hitboxF);
     SDL_FRect marioSprite=baseMarioSprite;
     getMarioSprite(mario,&marioSprite);
     //if(mario.grounded==false){
@@ -152,5 +153,31 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     };
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);
-    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
+    //SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
+
+    SDL_FPoint headPoint={
+        .x=mario.x+9,
+        .y=mario.y +1,
+    };
+    SDL_FPoint leftShoulderPoint={
+        .x=mario.x+1,
+        .y=mario.y+(mario.h/2)-1,
+    };
+    SDL_FPoint rightShoulderPoint={
+        .x=mario.x+mario.w-4,
+        .y=mario.y+(mario.h/2)-1,
+    };
+    SDL_FPoint leftLegPoint={
+        .x=mario.x+3,
+        .y=mario.y+mario.h-1,
+    };
+    SDL_FPoint rightLegPoint={
+        .x=mario.x+mario.w-4,
+        .y=mario.y+mario.h-1,
+    }; 
+    SDL_RenderPoint(renderer,(float)headPoint.x,(float)headPoint.y);
+    SDL_RenderPoint(renderer,(float)leftShoulderPoint.x,(float)leftShoulderPoint.y);
+    SDL_RenderPoint(renderer,(float)rightShoulderPoint.x,(float)rightShoulderPoint.y);
+    SDL_RenderPoint(renderer,(float)leftLegPoint.x,(float)leftLegPoint.y);
+    SDL_RenderPoint(renderer,(float)rightLegPoint.x,(float)rightLegPoint.y);
 }
