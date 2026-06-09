@@ -135,7 +135,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             //SDL_RectToFRect(&tile,&tile_f);
             //SDL_RenderRect(renderer,&tile_f);
             SDL_RenderTexture(renderer,blockTexture,&selectFrect,&tile_f);
-            SDL_RenderRect(renderer,&tile_f);
+            //SDL_RenderRect(renderer,&tile_f);
         }
     }
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
