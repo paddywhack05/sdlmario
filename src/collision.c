@@ -90,6 +90,24 @@ bool headHitCheck(Player *mario){
     }
     return false;
 }
+void pushOut(Player *mario,int direction){
+    SDL_Log("inside block");
+    if(direction==0){
+        mario->x+=(subpixel*12);
+
+    }else if(direction==1){
+        mario->x-=subpixel*12;
+    }
+    /*if(mario->xSpeed>0){
+        mario->xSpeed=0;
+        mario->x-=subpixel*6;
+    }else if(mario->xSpeed!=0){
+        mario->xSpeed=0;
+        mario->x+=subpixel*6;
+    }else{
+        mario->x-=subpixel*6;
+    }*/
+}
 bool bumpCheck(Player *mario){
     headHitCheck(mario);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
@@ -108,9 +126,11 @@ bool bumpCheck(Player *mario){
             int mpx = mtx*16;
             int mpy = (mty*16)+1;
             if(tileMap[mty][mtx].isFloor){
-                if(leftShoulderPoint.x > mpx && leftShoulderPoint.x < mpx + 16 || rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16){
-                    if(leftShoulderPoint.y >= mpy && leftShoulderPoint.y < mpy + 16||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
-                        SDL_Log("inside block");
+                if(leftShoulderPoint.x > mpx && leftShoulderPoint.x < mpx + 16 /*|| rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16*/){
+                    if(leftShoulderPoint.y >= mpy && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
+                        mario->xSpeed=0;
+                        pushOut(mario,0);
+                       /* SDL_Log("inside block");
                         if(mario->xSpeed>0){
                             mario->xSpeed=0;
                             mario->x-=subpixel*6;
@@ -119,8 +139,15 @@ bool bumpCheck(Player *mario){
                             mario->x+=subpixel*6;
                         }else{
                             mario->x-=subpixel*6;
-                        }
+                        }*/
                     }
+                }
+                if(rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16){
+                    if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
+                        mario->xSpeed=0;
+                        pushOut(mario,1);
+                    }
+
                 }
             }
         }
