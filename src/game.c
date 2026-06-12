@@ -31,6 +31,7 @@ SDL_Color tileColor={
     .b=0,
     .a=255,
 };
+
 int frameRule=0;
 void frameRuleTick(){
     frameRule = (frameRule==20) ? 0 : frameRule+1;
@@ -41,5 +42,14 @@ void frameRuleTick(){
         frameRule=0;
     }else{
         frameRule++;
+    }
+}
+int levelTime=400;
+int timerFrame=0;
+void timerTick(){
+    timerFrame++;
+    if(timerFrame==24){
+        timerFrame=0;
+        levelTime--;
     }
 }

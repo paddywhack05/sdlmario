@@ -95,6 +95,9 @@ void updateCoinState(){
 int getCoinOffset(){
 return (coinState*16)+coinState;
 }
+int getCoinState(){
+    return coinState;
+}
 void updateAnimations(){
 
 }

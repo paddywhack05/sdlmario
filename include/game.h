@@ -9,6 +9,7 @@ extern SDL_Color marioColor;
 extern SDL_Color tileColor;
 extern SDL_Color greenColor;
 extern int frameRule;
+extern int levelTime;
 typedef struct
 {
     char name[20];
@@ -24,6 +25,8 @@ typedef struct
     int animationState;
     int w;
     int h;
+    int score;
+    int coins;
     float x;
     float y;
     float xSpeed;
@@ -41,4 +44,5 @@ typedef struct
 }game_t;
 
 void frameRuleTick();
+void timerTick();
 #endif

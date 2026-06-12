@@ -17,6 +17,7 @@ enum coinAnimation{
 };
 void updateAnimations();
 int getCoinOffset();
+int getCoinState();
 void updateCoinState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
 

@@ -2,6 +2,7 @@
 #include <SDL3_image/SDL_image.h>
 #include <ctype.h>
 #include"../include/game.h"
+#include"../include/animation.h"
 #include "../include/rendering.h"
 #include "../include/ui.h"
 
@@ -80,7 +81,7 @@ for (int i = 0;i<40;i++){
         xPadding-=(16*8)+16;
     }else if(i>31){
         yPadding+=18;
-        xPadding-=32;
+        xPadding-=(32*8)+32;
     }
     CharSelectFrects[i].x=(float)xPadding;
     CharSelectFrects[i].y=(float)yPadding;
@@ -90,5 +91,39 @@ for (int i = 0;i<40;i++){
 int MarioIndexArray[5];/* = {M,A,R,I,O};*/
 stringToSelectFrectIndexes(MarioIndexArray,"mario",5);
 renderText(renderer,CharSelectFrects,MarioIndexArray,5,24,16);
-
+int WorldIndexArray[5]={W,O,R,L,D};
+renderText(renderer,CharSelectFrects,WorldIndexArray,5,144,16);
+int TimeIndexArray[4]={T,I,M,E};
+renderText(renderer,CharSelectFrects,TimeIndexArray,4,200,16);
+int TimeNumIndexArray[3]={0};
+int time = levelTime;
+for(int tI=2;tI>-1;tI--){
+    TimeNumIndexArray[tI] = time%10;
+    time/=10;
+}
+renderText(renderer,CharSelectFrects,TimeNumIndexArray,3,208,24);
+int coinState = getCoinState();
+SDL_FRect coinSrcFrect={
+    .x=264+(coinState*8)+(coinState*2),
+    .y=76,
+    .w=8,
+    .h=8,
+};
+SDL_FRect coinDestFrect={
+    .x=88,
+    .y=24,
+    .w=8,
+    .h=8,
+};
+int CoinNumIndex[3];
+int coins=mario->coins;
+for(int i=2;i>0;i--){
+    CoinNumIndex[i] = coins%10;
+    coins/=10;
+}
+CoinNumIndex[0]=COINx;
+    SDL_RenderRect(renderer,&coinDestFrect);
+    SDL_RenderTexture(renderer,miscTexture,&coinSrcFrect,&coinDestFrect);
+    renderText(renderer,CharSelectFrects,CoinNumIndex,3,96,24);
+timerTick();
 }

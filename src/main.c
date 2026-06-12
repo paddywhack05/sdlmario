@@ -8,7 +8,7 @@
 #include"../include/animation.h"
 
 const int targetFps = 60;
-const int DELAY = 5000 / targetFps;
+const int DELAY = 1000 / targetFps;
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -20,6 +20,8 @@ int main(int argc, char* argv[]){
         .y=height-240,
         .w=16,
         .h=16,
+        .score = 0,
+        .coins = 22,
         .xSpeed=0,
         .ySpeed=0,
         .mirrored=false,
