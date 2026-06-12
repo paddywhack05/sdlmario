@@ -40,7 +40,19 @@ void stringToSelectFrectIndexes(int *selectIndexArray,char *string,int size){
         //selectIndexArray[i] = '0' - RealChar;
     }
 }
-
+void renderText(SDL_Renderer *renderer,SDL_FRect *CharSelectFrects,int *IndexArray,int size,int x, int y){
+    SDL_FRect DestFrect={
+        .x=x,
+        .y=y,
+        .w=8,
+        .h=8,
+    };
+    for(int i=0;i<size;i++){
+        SDL_RenderRect(renderer,&DestFrect);
+        SDL_RenderTexture(renderer,miscTexture,&CharSelectFrects[IndexArray[i]],&DestFrect);
+        DestFrect.x+=8;
+    }
+}
 void InitUI(SDL_Renderer *renderer){
         SDL_Log("ssssss");
     miscSurface = IMG_Load("../imgs/misc-9.png");
@@ -57,13 +69,6 @@ void InitUI(SDL_Renderer *renderer){
 void renderUI(SDL_Renderer *renderer,Player *mario){
 //x=264
 //y=8
-SDL_FRect test={
-    .x=8,
-    .y=8,
-    .w=8,
-    .h=8,
-};
-    SDL_RenderRect(renderer,&test);
 SDL_FRect CharSelectFrects[41];
 for (int i = 0;i<40;i++){
         //SDL_Log("aaaaa");
@@ -81,21 +86,9 @@ for (int i = 0;i<40;i++){
     CharSelectFrects[i].y=(float)yPadding;
     CharSelectFrects[i].w=8;
     CharSelectFrects[i].h=8;
-}
-SDL_FRect marioDestFrects[5];
-for(int j=0;j<5;j++){
-int xPadding = 24+(j*8);
-int yPadding = 16;
-marioDestFrects[j].x=(float)xPadding;
-marioDestFrects[j].y=(float)yPadding;
-marioDestFrects[j].w=8;
-marioDestFrects[j].h=8;
-}
+} 
 int MarioIndexArray[5];/* = {M,A,R,I,O};*/
 stringToSelectFrectIndexes(MarioIndexArray,"mario",5);
-for(int marioIndex=0;marioIndex<5;marioIndex++){
-    SDL_RenderRect(renderer,&marioDestFrects[marioIndex]);
-    SDL_RenderTexture(renderer,miscTexture,&CharSelectFrects[MarioIndexArray[marioIndex]],&marioDestFrects[marioIndex]);
-}
+renderText(renderer,CharSelectFrects,MarioIndexArray,5,24,16);
 
 }
