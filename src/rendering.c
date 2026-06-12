@@ -5,6 +5,7 @@
 #include "../include/animation.h"
 #include"../include/level.h"
 #include"../include/camera.h"
+#include"../include/ui.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -41,7 +42,7 @@ void initRenderer(SDL_Renderer *renderer){
     if(marioTexture==NULL){
         SDL_Log("%s",SDL_GetError());
     }
-
+    SDL_DestroySurface(marioSurface);
     const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
     //SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
     blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
@@ -50,6 +51,7 @@ void initRenderer(SDL_Renderer *renderer){
         SDL_Log("%s",SDL_GetError());
     }
     SDL_DestroySurface(blockSurface);
+    InitUI(renderer);
 }
 void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);
@@ -179,4 +181,5 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_RenderPoint(renderer,rightShoulderPoint.x,rightShoulderPoint.y);
     SDL_RenderPoint(renderer,leftLegPoint.x,leftLegPoint.y);
     SDL_RenderPoint(renderer,rightLegPoint.x,rightLegPoint.y);
+    renderUI(renderer,&mario);
 }
