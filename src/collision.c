@@ -154,7 +154,36 @@ bool bumpCheck(Player *mario){
     }
     
 }
+void checkCoin(Player *mario){
+    float realMarioX = (mario->x+cameraPos);
+    marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
+    marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
+        for (int i = -1; i < 2; i++){
+        for(int j = -2; j<3; j++){
+            int mtx = marioTileX+j;
+            int mty =marioTileY+i;
+            int mpx = mtx*16;
+            int mpy = (mty*16);
+            if(mtx<0||mty<0||mty>=15){
+                continue;
+            }
+            if(tileMap[mty][mtx].tile_type==COIN){
+                if(realMarioX > mpx && realMarioX < mpx + 16 || realMarioX+16 > mpx && realMarioX + 16 < mpx+16){
+                    if(mario->y >= mpy && mario->y < mpy + 16||mario->y + mario->h > mpy && mario->y + mario->h < mpy + 16){
+                        SDL_Log("inside block");
+                        mario->coins++;
+                        (void *)&tileMap[mty][mtx];
+                        memset((void *)&tileMap[mty][mtx],0,sizeof(meta_tile));
+                        //tileMap[mty][mtx];
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}
 void collisionCheck(Player *mario){
     groundCheck(mario);
     bumpCheck(mario);
+    checkCoin(mario);
 }

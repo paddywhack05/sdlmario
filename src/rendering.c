@@ -135,7 +135,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 .y=i*16,
             };
             //SDL_RectToFRect(&tile,&tile_f);
-            //SDL_RenderRect(renderer,&tile_f);
+            SDL_RenderRect(renderer,&tile_f);
             SDL_RenderTexture(renderer,blockTexture,&selectFrect,&tile_f);
             //SDL_RenderRect(renderer,&tile_f);
         }
@@ -155,7 +155,10 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     };
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);
-    //SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
+    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
+        drawColor(renderer,marioColor);
+    SDL_RenderRect(renderer,&mario_hitboxF);
+        drawColor(renderer,greenColor);
     SDL_FPoint headPoint={
         .x=(mario.x+(mario.w/2)),
         .y=(mario.y +1),
