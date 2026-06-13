@@ -158,6 +158,15 @@ void checkCoin(Player *mario){
     float realMarioX = (mario->x+cameraPos);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
+    mario->marioEnemyHitbox.w = mario->w-6;
+    mario->marioEnemyHitbox.h = mario->h-3;
+    mario->marioEnemyHitbox.x = mario->x+3;
+    mario->marioEnemyHitbox.y = mario->y+2;
+
+    float marioWidth = mario->marioEnemyHitbox.w;
+    float marioHeight =mario->marioEnemyHitbox.h;
+    float marioY = mario->marioEnemyHitbox.y;
+    float marioX=mario->marioEnemyHitbox.x + cameraPos;
         for (int i = -1; i < 2; i++){
         for(int j = -2; j<3; j++){
             int mtx = marioTileX+j;
@@ -167,9 +176,10 @@ void checkCoin(Player *mario){
             if(mtx<0||mty<0||mty>=15){
                 continue;
             }
+            mario->marioEnemyHitbox;
             if(tileMap[mty][mtx].tile_type==COIN){
-                if(realMarioX > mpx && realMarioX < mpx + 16 || realMarioX+16 > mpx && realMarioX + 16 < mpx+16){
-                    if(mario->y >= mpy && mario->y < mpy + 16||mario->y + mario->h > mpy && mario->y + mario->h < mpy + 16){
+                if(marioX > mpx && marioX < mpx + 16 || marioX+marioWidth > mpx && marioX + marioWidth < mpx+16){
+                    if(marioY >= mpy && marioY < mpy + 16||marioY + marioWidth > mpy && marioY + marioWidth < mpy + 16){
                         SDL_Log("inside block");
                         mario->coins++;
                         (void *)&tileMap[mty][mtx];
