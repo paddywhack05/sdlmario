@@ -6,6 +6,7 @@ enum tileTypes{
     GROUNDBLOCK,
     BRICKBLOCK,
     COIN,
+    QUESTIONBLOCK,
 };
 typedef struct
 {

@@ -11,14 +11,14 @@ enum marioAnimation{
     DIENG,
 };
 enum coinAnimation{
-    COINDEFAULT,
-    COINFLASH1,
-    COINFLASH2,
+    FLASHDEFAULT,
+    FLASH1,
+    FLASH2,
 };
 void updateAnimations();
-int getCoinOffset();
-int getCoinState();
-void updateCoinState();
+int getFlashOffset();
+int getFlashState();
+void updateFlashState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
 
 #endif

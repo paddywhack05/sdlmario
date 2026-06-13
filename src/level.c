@@ -80,10 +80,21 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
         }*/
+        if(i==9&&j==25||i==9&&j==27){
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=QUESTIONBLOCK;
+        newMap[i][j].isFloor=true;
+
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=298;
+        newMap[i][j].tile_frect.y=78;
+        }
+
         if(i==13&&j==7||i==13&&j==8){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
-        newMap[i][j].isFloor=false;
+        newMap[i][j].isFloor=true;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;

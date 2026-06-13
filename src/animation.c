@@ -2,8 +2,8 @@
 #include "../include/animation.h"
 #include "../include/marioMovement.h"
 int runFrame=0;
-int coinFrame=0;
-int coinState=COINDEFAULT;
+int flashFrame=0;
+int flashState=FLASHDEFAULT;
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
@@ -58,45 +58,45 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
 }
 //12321
 bool reversed=false;
-void updateCoinState(){
-    coinFrame++;
-    switch (coinState)
+void updateFlashState(){
+    flashFrame++;
+    switch (flashState)
     {
-    case COINDEFAULT:
-        if(coinFrame == 24){
-            coinState=COINFLASH1;
-            coinFrame=0;
+    case FLASHDEFAULT:
+        if(flashFrame == 24){
+            flashState=FLASH1;
+            flashFrame=0;
         }
         break;
-    case COINFLASH1:
-        if(coinFrame == 8){
+    case FLASH1:
+        if(flashFrame == 8){
             /*if(reversed){
-               coinState=COINDEFAULT;
+               flashState=flashDEFAULT;
                reversed = false;
             }else{
-                coinState=COINFLASH2;
+                flashState=flashFLASH2;
             }*/
-            coinState = (reversed) ? COINDEFAULT : COINFLASH2;
+            flashState = (reversed) ? FLASHDEFAULT : FLASH2;
             reversed=false;
-            coinFrame=0;
+            flashFrame=0;
         }
         break;
-    case COINFLASH2:
-        if(coinFrame == 8){
-            coinState=COINFLASH1;
+    case FLASH2:
+        if(flashFrame == 8){
+            flashState=FLASH1;
             reversed = (reversed) ? false : true;
-            coinFrame=0;
+            flashFrame=0;
         }
         break;            
     default:
         break;
     }
 }
-int getCoinOffset(){
-return (coinState*16)+coinState;
+int getFlashOffset(){
+return (flashState*16)+flashState;
 }
-int getCoinState(){
-    return coinState;
+int getFlashState(){
+    return flashState;
 }
 void updateAnimations(){
 

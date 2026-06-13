@@ -63,7 +63,7 @@ int main(int argc, char* argv[]){
         }
         SDL_PumpEvents();
         frameRuleTick();
-        updateCoinState();
+        updateFlashState();
         manageInput(&mario,keyboardState);
                 //for enemy collision
             mario.marioEnemyHitbox.w = mario.w-4;

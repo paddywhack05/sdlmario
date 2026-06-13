@@ -110,7 +110,7 @@ for(int tI=2;tI>-1;tI--){
     time/=10;
 }
 renderText(renderer,CharSelectFrects,TimeNumIndexArray,3,208,24);
-int coinState = getCoinState();
+int coinState = getFlashState();
 SDL_FRect coinSrcFrect={
     .x=264+(coinState*8)+(coinState*2),
     .y=76,
