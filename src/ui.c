@@ -91,6 +91,14 @@ for (int i = 0;i<40;i++){
 int MarioIndexArray[5];/* = {M,A,R,I,O};*/
 stringToSelectFrectIndexes(MarioIndexArray,"mario",5);
 renderText(renderer,CharSelectFrects,MarioIndexArray,5,24,16);
+
+int scoreIndexArray[6];
+int score = mario->score;
+for(int i=5;i>-1;i--){
+    scoreIndexArray[i] = score%10;
+    score/=10;
+}
+renderText(renderer,CharSelectFrects,scoreIndexArray,6,24,24);
 int WorldIndexArray[5]={W,O,R,L,D};
 renderText(renderer,CharSelectFrects,WorldIndexArray,5,144,16);
 int TimeIndexArray[4]={T,I,M,E};

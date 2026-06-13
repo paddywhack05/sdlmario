@@ -47,9 +47,11 @@ void frameRuleTick(){
 int levelTime=400;
 int timerFrame=0;
 void timerTick(){
-    timerFrame++;
+    if(levelTime){
+        timerFrame++;
     if(timerFrame==24){
         timerFrame=0;
         levelTime--;
+    }
     }
 }

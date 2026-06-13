@@ -20,7 +20,7 @@ int main(int argc, char* argv[]){
         .y=height-240,
         .w=16,
         .h=16,
-        .score = 0,
+        .score = 8032,
         .coins = 22,
         .xSpeed=0,
         .ySpeed=0,
