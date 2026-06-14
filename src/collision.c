@@ -44,6 +44,14 @@ void checkMarioFloorPos(Player *mario,int i){
             }
         }
 }
+
+void hitBlock(Player *mario, meta_tile* tile_hit){
+    if(tile_hit->tile_type==QUESTIONBLOCK){
+        tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+        tile_hit->tile_frect.x=349;
+        tile_hit->tile_frect.y=78;
+    }
+}
 bool groundCheck(Player *mario){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
@@ -77,7 +85,7 @@ bool headHitCheck(Player *mario){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             if(headPoint.x >= (marioTileX+i)*16 && headPoint.x <= (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
             if(headPoint.y > (marioTileY*16)+12){
-                
+            hitBlock(mario,&tileMap[marioTileY][marioTileX+i]);
             SDL_Log("head hit");
         
             mario->y=(marioTileY*16)+16;
