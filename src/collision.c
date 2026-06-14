@@ -101,10 +101,10 @@ bool headHitCheck(Player *mario){
 void pushOut(Player *mario,int direction){
     SDL_Log("inside block");
     if(direction==0){
-        mario->x+=(subpixel*12);
+        mario->x+=(subpixel*16);
 
     }else if(direction==1){
-        mario->x-=subpixel*12;
+        mario->x-=subpixel*16;
     }
     /*if(mario->xSpeed>0){
         mario->xSpeed=0;

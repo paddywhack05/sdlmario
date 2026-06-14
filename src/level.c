@@ -94,7 +94,7 @@ for(int i = 0;i<rows;i++){
         if(i==13&&j==7||i==13&&j==8){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
-        newMap[i][j].isFloor=true;
+        newMap[i][j].isFloor=false;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
