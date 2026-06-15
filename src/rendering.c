@@ -140,6 +140,16 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             //SDL_RenderRect(renderer,&tile_f);
         }
     }
+
+    if(gameState.bouncingBlock.tile!=NULL){
+            SDL_Log("rendering a block");
+        SDL_FRect dstFrect;
+        dstFrect.h=16;
+        dstFrect.w=16;
+        dstFrect.x=(float)gameState.bouncingBlock.x-cameraPos;
+        dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
+        SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
+    }
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
     //SDL_RenderRect(renderer,&mario_hitboxF);

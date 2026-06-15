@@ -104,7 +104,7 @@ renderText(renderer,CharSelectFrects,WorldIndexArray,5,144,16);
 int TimeIndexArray[4]={T,I,M,E};
 renderText(renderer,CharSelectFrects,TimeIndexArray,4,200,16);
 int TimeNumIndexArray[3]={0};
-int time = levelTime;
+int time = gameState.timer;
 for(int tI=2;tI>-1;tI--){
     TimeNumIndexArray[tI] = time%10;
     time/=10;

@@ -3,6 +3,7 @@
 #include "../include/constants.h"
 #include "../include/camera.h"
 #include "../include/level.h"
+#include "../include/animation.h"
 #include "../include/collision.h"
 #include <SDL3/SDL.h>
     int marioTileX = 0;
@@ -45,11 +46,12 @@ void checkMarioFloorPos(Player *mario,int i){
         }
 }
 
-void hitBlock(Player *mario, meta_tile* tile_hit){
+void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
     if(tile_hit->tile_type==QUESTIONBLOCK){
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;
         tile_hit->tile_frect.y=78;
+        AddBlockBounce(tile_hit,y,x);
     }
 }
 bool groundCheck(Player *mario){
@@ -85,7 +87,7 @@ bool headHitCheck(Player *mario){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             if(headPoint.x >= (marioTileX+i)*16 && headPoint.x <= (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
             if(headPoint.y > (marioTileY*16)+12){
-            hitBlock(mario,&tileMap[marioTileY][marioTileX+i]);
+            hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16);
             SDL_Log("head hit");
         
             mario->y=(marioTileY*16)+16;

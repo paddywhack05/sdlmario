@@ -38,6 +38,7 @@ int main(int argc, char* argv[]){
         return 1;
     }
     initRenderer(renderer);
+    InitGameState();
     bool running=true;
     SDL_Keycode currentKeysDown[8]={0};
     int frameCounter=0;
@@ -64,7 +65,9 @@ int main(int argc, char* argv[]){
         SDL_PumpEvents();
         frameRuleTick();
         updateFlashState();
+        updateAnimations();
         manageInput(&mario,keyboardState);
+        updateAnimations();
                 //for enemy collision
             mario.marioEnemyHitbox.w = mario.w-4;
             mario.marioEnemyHitbox.h = mario.h-4;

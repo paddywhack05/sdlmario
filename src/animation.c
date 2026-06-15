@@ -98,6 +98,30 @@ return (flashState*16)+flashState;
 int getFlashState(){
     return flashState;
 }
-void updateAnimations(){
 
+void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
+    SDL_Log("adding a block");
+    if(gameState.bouncingBlock.tile!=NULL){
+        return;
+    }    SDL_Log("adding a got past null check");
+    gameState.bouncingBlock.x = x;
+    gameState.bouncingBlock.y = y;
+    gameState.bouncingBlock.tile=bouncyBlock;
+    gameState.bouncingBlock.selectFRectBox = bouncyBlock->tile_frect;
+
+
+}
+void animateTheBlock(){
+        SDL_Log("animatingg a block");
+    gameState.bouncingBlock.frames++;
+    gameState.bouncingBlock.yOffset=-10;
+    //gameState.bouncingBlock.y = gameState.bouncingBlock.y + gameState.bouncingBlock.yOffset;
+    if(gameState.bouncingBlock.frames==60){
+        memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
+    }
+}
+void updateAnimations(){
+    if(gameState.bouncingBlock.tile!=NULL){
+       animateTheBlock();
+    }
 }

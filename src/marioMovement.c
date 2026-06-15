@@ -129,7 +129,7 @@ void applyYVelocity(Player *mario){
         mario->grounded=true;
     }
     if(mario->ySpeed<0){
-    SDL_Log("mario jump speed %f,is grounded %d,x pos %f",mario->ySpeed,mario->grounded,mario->x);
+    //SDL_Log("mario jump speed %f,is grounded %d,x pos %f",mario->ySpeed,mario->grounded,mario->x);
     }
 }
 void jump(Player *mario,int framesHeld){

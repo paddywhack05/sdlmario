@@ -31,6 +31,12 @@ SDL_Color tileColor={
     .b=0,
     .a=255,
 };
+game_t gameState;
+void InitGameState(){
+    gameState.timer=400;
+    memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
+    memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
+}
 
 int frameRule=0;
 void frameRuleTick(){
@@ -44,14 +50,13 @@ void frameRuleTick(){
         frameRule++;
     }
 }
-int levelTime=400;
 int timerFrame=0;
 void timerTick(){
-    if(levelTime){
+    if(gameState.timer){
         timerFrame++;
     if(timerFrame==24){
         timerFrame=0;
-        levelTime--;
+        gameState.timer--;
     }
     }
 }
