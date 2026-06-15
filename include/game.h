@@ -32,7 +32,8 @@ typedef struct
     int x;
     int yOffset;
     SDL_FRect selectFRectBox;
-    meta_tile *tile;
+    meta_tile *tile_pointer;
+    meta_tile copyTile;
 }BouncyBlock;
 
 typedef struct

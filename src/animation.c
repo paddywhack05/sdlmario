@@ -101,27 +101,44 @@ int getFlashState(){
 
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
     SDL_Log("adding a block");
-    if(gameState.bouncingBlock.tile!=NULL){
+    if(gameState.bouncingBlock.tile_pointer!=NULL){
         return;
     }    SDL_Log("adding a got past null check");
     gameState.bouncingBlock.x = x;
     gameState.bouncingBlock.y = y;
-    gameState.bouncingBlock.tile=bouncyBlock;
+    gameState.bouncingBlock.tile_pointer=bouncyBlock;
     gameState.bouncingBlock.selectFRectBox = bouncyBlock->tile_frect;
-
+    gameState.bouncingBlock.frames=0;
+    gameState.bouncingBlock.copyTile = *bouncyBlock;
+    memcpy(&gameState.bouncingBlock.copyTile,bouncyBlock,sizeof(meta_tile));
+    memset((void *)bouncyBlock,0,sizeof(meta_tile));
 
 }
 void animateTheBlock(){
+
         SDL_Log("animatingg a block");
     gameState.bouncingBlock.frames++;
-    gameState.bouncingBlock.yOffset=-10;
+    if(gameState.bouncingBlock.frames==1||gameState.bouncingBlock.frames==4||gameState.bouncingBlock.frames==6){
+        gameState.bouncingBlock.yOffset-=1;
+    }
+    if(gameState.bouncingBlock.frames==2||gameState.bouncingBlock.frames==3){
+        gameState.bouncingBlock.yOffset-=2;
+    }
+    if(gameState.bouncingBlock.frames>=9&&gameState.bouncingBlock.frames<=12){
+        gameState.bouncingBlock.yOffset+=1;
+    }
+    if(gameState.bouncingBlock.frames==13||gameState.bouncingBlock.frames==14){
+        gameState.bouncingBlock.yOffset+=2;
+    }
+    //gameState.bouncingBlock.yOffset=-10;
     //gameState.bouncingBlock.y = gameState.bouncingBlock.y + gameState.bouncingBlock.yOffset;
-    if(gameState.bouncingBlock.frames==60){
+    if(gameState.bouncingBlock.frames==15){
+        memcpy(gameState.bouncingBlock.tile_pointer,&gameState.bouncingBlock.copyTile,sizeof(meta_tile));
         memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     }
 }
 void updateAnimations(){
-    if(gameState.bouncingBlock.tile!=NULL){
+    if(gameState.bouncingBlock.tile_pointer!=NULL){
        animateTheBlock();
     }
 }

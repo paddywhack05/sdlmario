@@ -141,7 +141,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         }
     }
 
-    if(gameState.bouncingBlock.tile!=NULL){
+    if(gameState.bouncingBlock.tile_pointer!=NULL){
             SDL_Log("rendering a block");
         SDL_FRect dstFrect;
         dstFrect.h=16;
