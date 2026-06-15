@@ -47,7 +47,10 @@ void checkMarioFloorPos(Player *mario,int i){
 }
 
 void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
-    if(tile_hit->tile_type==QUESTIONBLOCK){
+    if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK){
+        if(tile_hit->tile_type==COINQUESTIONBLOCK){
+            incrementCoins(mario);
+        }
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;
         tile_hit->tile_frect.y=78;
@@ -90,7 +93,10 @@ bool headHitCheck(Player *mario){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             if(headPoint.x >= (marioTileX+i)*16 && headPoint.x <= (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
             if(headPoint.y > (marioTileY*16)+12){
-            hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16);
+            if(tileMap[marioTileY][marioTileX+i].interactable){
+                hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16); 
+            }
+            //hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16);
             SDL_Log("head hit");
         
             mario->y=(marioTileY*16)+16;
@@ -194,7 +200,8 @@ void checkCoin(Player *mario){
                 if(marioX > mpx && marioX < mpx + 16 || marioX+marioWidth > mpx && marioX + marioWidth < mpx+16){
                     if(marioY >= mpy && marioY < mpy + 16||marioY + marioWidth > mpy && marioY + marioWidth < mpy + 16){
                         SDL_Log("inside block");
-                        mario->coins++;
+                        //mario->coins++;
+                        incrementCoins(mario);
                         (void *)&tileMap[mty][mtx];
                         memset((void *)&tileMap[mty][mtx],0,sizeof(meta_tile));
                         //tileMap[mty][mtx];

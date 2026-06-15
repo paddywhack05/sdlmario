@@ -99,11 +99,18 @@ int getFlashState(){
     return flashState;
 }
 
+void spriteChange(){
+    
+}
+
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
     SDL_Log("adding a block");
     if(gameState.bouncingBlock.tile_pointer!=NULL){
         return;
     }    SDL_Log("adding a got past null check");
+    if(bouncyBlock->tile_type==COINQUESTIONBLOCK){
+
+    }
     gameState.bouncingBlock.x = x;
     gameState.bouncingBlock.y = y;
     gameState.bouncingBlock.tile_pointer=bouncyBlock;

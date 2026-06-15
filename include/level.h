@@ -7,6 +7,7 @@ enum tileTypes{
     BRICKBLOCK,
     COIN,
     QUESTIONBLOCK,
+    COINQUESTIONBLOCK,
     EMPTYQUESTIONBLOCK,
 };
 typedef struct
@@ -14,6 +15,7 @@ typedef struct
     int tile_type;
     int layer;
     bool isFloor;
+    bool interactable;
     SDL_FRect tile_frect;
 }meta_tile;
 

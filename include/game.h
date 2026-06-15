@@ -35,6 +35,16 @@ typedef struct
     meta_tile *tile_pointer;
     meta_tile copyTile;
 }BouncyBlock;
+typedef struct
+{
+    int state;
+    int frames;
+    int x;
+    int y;
+    int w;
+    int h;
+    SDL_FRect selectFrect;
+}tempSprite;
 
 typedef struct
 {
@@ -65,4 +75,5 @@ extern game_t gameState;
 void frameRuleTick();
 void timerTick();
 void InitGameState();
+void incrementCoins(Player *mario);
 #endif

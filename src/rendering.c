@@ -6,6 +6,7 @@
 #include"../include/level.h"
 #include"../include/camera.h"
 #include"../include/ui.h"
+#include "../include/renderSprites.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -125,7 +126,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
-            if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK){
+            if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();
             }
             SDL_FRect tile_f={
@@ -141,7 +142,9 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         }
     }
 
-    if(gameState.bouncingBlock.tile_pointer!=NULL){
+
+    RenderSprites(renderer);
+    /*if(gameState.bouncingBlock.tile_pointer!=NULL){
             SDL_Log("rendering a block");
         SDL_FRect dstFrect;
         dstFrect.h=16;
@@ -149,7 +152,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         dstFrect.x=(float)gameState.bouncingBlock.x-cameraPos;
         dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
         SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
-    }
+    }*/
     //SDL_SetRenderDrawColor(renderer,bgColor.r,bgColor.g,bgColor.b,bgColor.a);
     drawColor(renderer,marioColor);
     //SDL_RenderRect(renderer,&mario_hitboxF);

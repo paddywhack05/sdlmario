@@ -27,6 +27,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=false;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -37,6 +38,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=false;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -47,6 +49,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=false;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -55,8 +58,9 @@ for(int i = 0;i<rows;i++){
         }
         if(i == height / 16 - 3 &&j==12){
         newMap[i][j].layer=1;
-        newMap[i][j].tile_type=0;
+        newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=false;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -85,6 +89,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=BRICKBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=true;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -93,8 +98,9 @@ for(int i = 0;i<rows;i++){
        }
         if(i==9&&j==25||i==9&&j==27){
         newMap[i][j].layer=1;
-        newMap[i][j].tile_type=QUESTIONBLOCK;
+        newMap[i][j].tile_type=COINQUESTIONBLOCK;
         newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=true;
 
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
@@ -106,7 +112,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
         newMap[i][j].isFloor=false;
-
+        newMap[i][j].interactable=false;
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
         newMap[i][j].tile_frect.x=298;
@@ -116,7 +122,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
         newMap[i][j].isFloor=false;
-
+        newMap[i][j].interactable=false;
         newMap[i][j].tile_frect.w=16;
         newMap[i][j].tile_frect.h=16;
         newMap[i][j].tile_frect.x=298;

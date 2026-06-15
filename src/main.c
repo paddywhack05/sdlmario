@@ -21,7 +21,7 @@ int main(int argc, char* argv[]){
         .w=16,
         .h=16,
         .score = 8032,
-        .coins = 22,
+        .coins = 97,
         .xSpeed=0,
         .ySpeed=0,
         .mirrored=false,

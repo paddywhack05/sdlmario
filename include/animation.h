@@ -15,6 +15,12 @@ enum coinAnimation{
     FLASH1,
     FLASH2,
 };
+enum spriteAnimation{
+    SPRITEDEFAULT,
+    SPRITE1,
+    SPRITE2,
+    SPRITE3,
+};
 void updateAnimations();
 int getFlashOffset();
 int getFlashState();
