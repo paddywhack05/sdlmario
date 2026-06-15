@@ -101,6 +101,8 @@ for(int i=5;i>-1;i--){
 renderText(renderer,CharSelectFrects,scoreIndexArray,6,24,24);
 int WorldIndexArray[5]={W,O,R,L,D};
 renderText(renderer,CharSelectFrects,WorldIndexArray,5,144,16);
+int levelIndexArray[3]={gameState.world,DASH,gameState.level};
+renderText(renderer,CharSelectFrects,levelIndexArray,3,152,24);
 int TimeIndexArray[4]={T,I,M,E};
 renderText(renderer,CharSelectFrects,TimeIndexArray,4,200,16);
 int TimeNumIndexArray[3]={0};

@@ -34,8 +34,13 @@ SDL_Color tileColor={
 game_t gameState;
 void InitGameState(){
     gameState.timer=400;
+    gameState.world=1;
+    gameState.level=1;
+    gameState.currentEnemyIndex=0;
+    gameState.currentSpriteIndex=0;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
+    memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*5);
 }
 void incrementCoins(Player *mario){
     if(mario->coins<99){

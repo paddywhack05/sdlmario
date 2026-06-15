@@ -53,6 +53,7 @@ void initRenderer(SDL_Renderer *renderer){
     }
     SDL_DestroySurface(blockSurface);
     InitUI(renderer);
+    InitSprites(renderer);
 }
 void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);

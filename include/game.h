@@ -67,7 +67,12 @@ typedef struct
 typedef struct
 {
     int timer;
+    int world;
+    int level;
+    int currentEnemyIndex;
+    int currentSpriteIndex;
     Enemy enemyList[5];
+    tempSprite tempSprites[3];
     BouncyBlock bouncingBlock;
 
 }game_t;

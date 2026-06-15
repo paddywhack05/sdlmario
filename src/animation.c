@@ -98,9 +98,46 @@ return (flashState*16)+flashState;
 int getFlashState(){
     return flashState;
 }
+int spriteState=SPRITEDEFAULT;
+int spriteFrame=0;
+void updateSpriteState(){
+    if(spriteFrame>1){
+    /*    if(spriteState==SPRITE3){
+            spriteState=SPRITEDEFAULT;
+        }else{
+            spriteState++;
+        }*/
+        spriteFrame=0;  
+        spriteState = (spriteState+1>SPRITE3) ? SPRITEDEFAULT : spriteState+1;
+    }else{
+        spriteFrame++;
+    }
+    //SDL_Log("spriteState %d sprite index %d",spriteState,gameState.currentSpriteIndex);
+}
 
-void spriteChange(){
+
+void getSpriteState(){
     
+}
+
+void addCoinAnimation(int y,int x){
+    gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.w=8;
+    gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.h=16;
+    gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.x=180+(spriteState*8)+spriteState*2;
+    gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.y=36;
+    gameState.tempSprites[gameState.currentSpriteIndex].w=8;
+    gameState.tempSprites[gameState.currentSpriteIndex].h=16;
+    gameState.tempSprites[gameState.currentSpriteIndex].x = x;
+    gameState.tempSprites[gameState.currentSpriteIndex].y = y;
+    if(gameState.currentSpriteIndex!=2){
+        gameState.currentSpriteIndex++;
+    }
+}
+
+void bounceCoin(){
+    for(int i =0;i<gameState.currentSpriteIndex;i++){
+        gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
+    }
 }
 
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
@@ -147,5 +184,10 @@ void animateTheBlock(){
 void updateAnimations(){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
        animateTheBlock();
+    }
+    updateSpriteState();
+    if(gameState.currentSpriteIndex>0){
+        //SDL_Log("bouncing coin");
+        bounceCoin();
     }
 }

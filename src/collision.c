@@ -50,6 +50,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
     if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK){
         if(tile_hit->tile_type==COINQUESTIONBLOCK){
             incrementCoins(mario);
+            addCoinAnimation(y,x);
         }
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;

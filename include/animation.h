@@ -27,5 +27,6 @@ int getFlashState();
 void updateFlashState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x);
+void addCoinAnimation(int x,int y);
 
 #endif
