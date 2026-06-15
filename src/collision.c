@@ -53,6 +53,9 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
         tile_hit->tile_frect.y=78;
         AddBlockBounce(tile_hit,y,x);
     }
+    if(tile_hit->tile_type==BRICKBLOCK){
+        AddBlockBounce(tile_hit,y,x);
+    }
 }
 bool groundCheck(Player *mario){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;

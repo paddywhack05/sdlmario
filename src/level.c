@@ -25,7 +25,7 @@ for(int i = 0;i<rows;i++){
     {
         if(i == height / 16 - 2){
         newMap[i][j].layer=1;
-        newMap[i][j].tile_type=0;
+        newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
 
         newMap[i][j].tile_frect.w=16;
@@ -35,7 +35,7 @@ for(int i = 0;i<rows;i++){
         }
         if(i == height / 16 - 4 &&j>20 && j<25){
         newMap[i][j].layer=1;
-        newMap[i][j].tile_type=0;
+        newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
 
         newMap[i][j].tile_frect.w=16;
@@ -45,7 +45,7 @@ for(int i = 0;i<rows;i++){
         }
         if(i == height / 16 - 4 &&j==35 || i == height / 16 - 4 &&j==37 || i == height / 16 - 4 &&j==40 || i == height / 16 - 4 &&j==41){
         newMap[i][j].layer=1;
-        newMap[i][j].tile_type=0;
+        newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;
 
         newMap[i][j].tile_frect.w=16;
@@ -80,6 +80,17 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
         }*/
+       if(i == 8&&j>30&&j<40){
+        
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=BRICKBLOCK;
+        newMap[i][j].isFloor=true;
+
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=34;
+        newMap[i][j].tile_frect.y=16;
+       }
         if(i==9&&j==25||i==9&&j==27){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=QUESTIONBLOCK;

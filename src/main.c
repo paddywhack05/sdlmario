@@ -8,7 +8,7 @@
 #include"../include/animation.h"
 
 const int targetFps = 60;
-const int DELAY = 5000 / targetFps;
+const int DELAY = 1000 / targetFps;
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -65,7 +65,6 @@ int main(int argc, char* argv[]){
         SDL_PumpEvents();
         frameRuleTick();
         updateFlashState();
-        updateAnimations();
         manageInput(&mario,keyboardState);
         updateAnimations();
                 //for enemy collision
