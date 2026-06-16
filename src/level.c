@@ -107,7 +107,17 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=298;
         newMap[i][j].tile_frect.y=78;
         }
+        if(i==9&&j==26||i==9&&j==28||i==9&&j==29){
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=COINQUESTIONBLOCK;
+        newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=true;
 
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=298;
+        newMap[i][j].tile_frect.y=78;
+        }
         if(i==13&&j==7||i==13&&j==8){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;

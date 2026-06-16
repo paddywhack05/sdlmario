@@ -121,6 +121,9 @@ void getSpriteState(){
 }
 
 void addCoinAnimation(int y,int x){
+    if(gameState.currentSpriteIndex==3){
+        return;
+    }
     gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.w=8;
     gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.h=16;
     gameState.tempSprites[gameState.currentSpriteIndex].selectFrect.x=180+(spriteState*8)+spriteState*2;
@@ -129,14 +132,30 @@ void addCoinAnimation(int y,int x){
     gameState.tempSprites[gameState.currentSpriteIndex].h=16;
     gameState.tempSprites[gameState.currentSpriteIndex].x = x;
     gameState.tempSprites[gameState.currentSpriteIndex].y = y;
-    if(gameState.currentSpriteIndex!=2){
+    if(gameState.currentSpriteIndex<3){
         gameState.currentSpriteIndex++;
     }
 }
-
+void fillTempSpriteGaps(int removedIndex){
+    if(removedIndex==gameState.currentSpriteIndex-1||gameState.currentSpriteIndex-1==0){
+        return;
+    }
+    for(int i = removedIndex+1;i<gameState.currentSpriteIndex;i++){
+        //gameState.tempSprites[i-1]=gameState.tempSprites[i];
+        memcpy(&gameState.tempSprites[i-1],&gameState.tempSprites[i],sizeof(tempSprite));
+        memset(&gameState.tempSprites[i],0,sizeof(tempSprite));
+    }
+}
 void bounceCoin(){
-    for(int i =0;i<gameState.currentSpriteIndex;i++){
+    for(int i = 0;i<gameState.currentSpriteIndex;i++){
         gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
+        gameState.tempSprites[i].y-=1;
+        gameState.tempSprites[i].frames++;
+        if(gameState.tempSprites[i].frames==200){
+        memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
+        fillTempSpriteGaps(i);
+        gameState.currentSpriteIndex--;
+        }
     }
 }
 

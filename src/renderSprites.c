@@ -25,19 +25,6 @@ void InitSprites(SDL_Renderer *renderer){
         SDL_Log("ssssss");
 }
 void RenderSprites(SDL_Renderer *renderer){
-    SDL_FRect destination={
-        .x=30,
-        .y=10,
-        .w=16,
-        .h=16,
-    };
-    SDL_FRect source ={
-        .x=0,
-        .y=8,
-        .w=16,
-        .h=16,
-    };
-    SDL_RenderTexture(renderer,spriteTexture,&source,&destination);
     if(gameState.bouncingBlock.tile_pointer!=NULL){
             SDL_Log("rendering a block");
         SDL_FRect dstFrect;
@@ -56,7 +43,6 @@ void RenderSprites(SDL_Renderer *renderer){
             destFrect.x=(float)(gameState.tempSprites[i].x)-cameraPos;
             destFrect.y=(float)(gameState.tempSprites[i].y);
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
-            SDL_Log("%s",SDL_GetError());
         }
     }
 }
