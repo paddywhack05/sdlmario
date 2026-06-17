@@ -151,9 +151,16 @@ void fillTempSpriteGaps(int removedIndex){
 void bounceCoin(){
     for(int i = 0;i<gameState.currentSpriteIndex;i++){
         gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
-        gameState.tempSprites[i].y-=1;
+        if(gameState.tempSprites[i].frames<=8){
+            gameState.tempSprites[i].y-=4;
+        }
+        else if(gameState.tempSprites[i].frames<=12){
+            
+        }else if(gameState.tempSprites[i].frames<=18){
+            gameState.tempSprites[i].y+=4;
+        }
         gameState.tempSprites[i].frames++;
-        if(gameState.tempSprites[i].frames==20){
+        if(gameState.tempSprites[i].frames==18){
         memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
         fillTempSpriteGaps(i);
         gameState.currentSpriteIndex--;
