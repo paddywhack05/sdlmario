@@ -125,6 +125,14 @@ void addCoinAnimation(int y,int x){
     if(gameState.currentSpriteIndex==3){
         index=0;
         //return;
+        int highestFrame=0;
+        for(int i=0;i<3;i++){
+            if(gameState.tempSprites[i].frames>highestFrame){
+                highestFrame=gameState.tempSprites[i].frames;
+                index=i;
+            }
+    }
+        memset(&gameState.tempSprites[index],0,sizeof(tempSprite));
     }
     gameState.tempSprites[index].selectFrect.w=8;
     gameState.tempSprites[index].selectFrect.h=16;
