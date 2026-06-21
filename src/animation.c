@@ -158,20 +158,37 @@ void fillTempSpriteGaps(int removedIndex){
 }
 void bounceCoin(){
     for(int i = 0;i<gameState.currentSpriteIndex;i++){
-        gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
-        if(gameState.tempSprites[i].frames<=8){
-            gameState.tempSprites[i].y-=4;
+        if(gameState.tempSprites[0].frames<33){
+            gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
         }
-        else if(gameState.tempSprites[i].frames<=12){
+        //gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
+        if(gameState.tempSprites[i].frames<=16){
+            gameState.tempSprites[i].y-=3.5;//56 apex 3.5
+        }
+        else if(gameState.tempSprites[i].frames<=18){
             
-        }else if(gameState.tempSprites[i].frames<=18){
-            gameState.tempSprites[i].y+=4;
+        }else if(gameState.tempSprites[i].frames<=32){
+            gameState.tempSprites[i].y+=3.5;
         }
         gameState.tempSprites[i].frames++;
-        if(gameState.tempSprites[i].frames==18){
-        memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
-        fillTempSpriteGaps(i);
-        gameState.currentSpriteIndex--;
+        if(gameState.tempSprites[i].frames>32){
+            //46
+            //76
+            if(gameState.tempSprites[i].frames==33){
+            gameState.tempSprites[i].selectFrect.w=16;
+            gameState.tempSprites[i].selectFrect.h=8;
+            gameState.tempSprites[i].selectFrect.x=234;
+            }else{
+                gameState.tempSprites[i].y-=0.5;
+            }
+
+
+            if(gameState.tempSprites[i].frames>=76){
+                memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
+                fillTempSpriteGaps(i);
+                gameState.currentSpriteIndex--;
+            }
+            gameState.tempSprites[i].frames++;
         }
     }
 }

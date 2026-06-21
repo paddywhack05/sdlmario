@@ -51,6 +51,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
         if(tile_hit->tile_type==COINQUESTIONBLOCK){
             incrementCoins(mario);
             addCoinAnimation(y-16,x+4);
+            mario->score+=200;
         }
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;

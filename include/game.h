@@ -39,8 +39,8 @@ typedef struct
 {
     int state;
     int frames;
-    int x;
-    int y;
+    float x;
+    float y;
     int w;
     int h;
     SDL_FRect selectFrect;
