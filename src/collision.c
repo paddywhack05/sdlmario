@@ -100,7 +100,7 @@ bool headHitCheck(Player *mario){
             }
             //hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16);
             SDL_Log("head hit");
-        
+            cancelJump();
             mario->y=(marioTileY*16)+16;
             mario->ySpeed=0;
             //mario->grounded=true;

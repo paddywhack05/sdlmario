@@ -145,7 +145,10 @@ void jump(Player *mario,int framesHeld){
     }
    // speedCheck(mario);
 }
-
+void cancelJump(){
+    canincrease=false;
+    jumping=false;
+}
 void gravity(Player *mario){
     if(!(mario->y>=height-mario->h)){
         //mario->y=height-mario->h;

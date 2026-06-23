@@ -6,11 +6,11 @@ void manageInput(Player *mario,const bool *state);
 void acclerate(Player *mario,float speedAdded);
 void friction(Player *mario);
 void speedCheck(Player *mario,float speedAdded);
+void cancelJump();
 enum runState{
     WALKING,
     RUNNING,
     SPRINTING,
 };
-
 
 #endif
