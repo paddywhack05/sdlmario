@@ -14,6 +14,7 @@ extern int levelTime;
 typedef struct
 {
     char name[20];
+    int id;
     int health;
     int state;
     int frames;
