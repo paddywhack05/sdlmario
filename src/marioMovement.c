@@ -10,6 +10,7 @@ void positionCheck(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
    bool jumping=false;
+   bool jumpExpired=false;
    int lastinput = -3;
    int runstate=WALKING;
    float runSpeed=1.5;
@@ -64,18 +65,21 @@ void manageInput(Player *mario,const bool *state){
         }
     }
     if(state[SDL_SCANCODE_SPACE] == true){
-        if(mario->grounded==true&&framesJumpHeld==0){
-        framesJumpHeld++;
-        jump(mario,framesJumpHeld);
-        canincrease=true;
-        }else if(canincrease){
-        framesJumpHeld++;
-        jump(mario,framesJumpHeld);
+        if(!jumpExpired){
+            if(mario->grounded==true&&framesJumpHeld==0){
+            framesJumpHeld++;
+            jump(mario,framesJumpHeld);
+            canincrease=true;
+            }else if(canincrease){
+            framesJumpHeld++;
+            jump(mario,framesJumpHeld);
+            }
         }
         
     }else{
         framesJumpHeld=0;
         canincrease=false;
+        jumpExpired=false;
     }
     /*    if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;
@@ -150,6 +154,7 @@ void cancelJump(){
     jumping=false;
     framesJumpHeld=0;
     canincrease=false;
+    jumpExpired=true;
 }
 void gravity(Player *mario){
     if(!(mario->y>=height-mario->h)){
