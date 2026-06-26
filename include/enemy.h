@@ -2,5 +2,5 @@
 #define ENEMY_H_
 #include "../include/enemy.h"
 #include "../include/game.h"
-void addEnemy(Enemy enemy);
+void addEnemy(int xIndex, int yIndex);
 #endif

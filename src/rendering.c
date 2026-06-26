@@ -8,6 +8,7 @@
 #include"../include/ui.h"
 #include "../include/renderSprites.h"
 #include "../include/textures.h"
+#include "../include/enemy.h"
 //const int width = 256;
 //const int height = 240;
 
@@ -102,6 +103,11 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
+            //!this is bad
+            if(tileMap[i][j+mapOffSet].tile_type==GOOMBASPAWNER){
+                addEnemy(i,j+mapOffSet);
+                continue;
+            }
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
             if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();

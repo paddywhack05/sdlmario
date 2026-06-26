@@ -10,4 +10,6 @@ extern SDL_Texture *spriteTexture;
 extern SDL_Texture *marioTexture;
 
 extern SDL_Texture *blockTexture;
+
+extern SDL_Texture * enemyTexture;
 #endif

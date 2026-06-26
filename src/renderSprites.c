@@ -16,7 +16,7 @@ void RenderSprites(SDL_Renderer *renderer){
             destFrect.w=(float)gameState.enemyList[i].w;
             destFrect.x=(float)(gameState.enemyList[i].x)-cameraPos;
             destFrect.y=(float)(gameState.enemyList[i].y);
-            SDL_RenderTexture(renderer,spriteTexture,&gameState.enemyList[i].selectFrect,&destFrect);
+            SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
     }
     if(gameState.bouncingBlock.tile_pointer!=NULL){

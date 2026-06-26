@@ -67,7 +67,7 @@ int main(int argc, char* argv[]){
         updateFlashState();
         manageInput(&mario,keyboardState);
         updateAnimations();
-        SDL_Log("sprite index %d",gameState.currentSpriteIndex);
+        //SDL_Log("sprite index %d",gameState.currentSpriteIndex);
                 //for enemy collision
             mario.marioEnemyHitbox.w = mario.w-4;
             mario.marioEnemyHitbox.h = mario.h-4;

@@ -18,10 +18,10 @@ typedef struct
     int health;
     int state;
     int frames;
-    int x;
-    int y;
-    int w;
-    int h;
+    float x;
+    float y;
+    float w;
+    float h;
     SDL_FRect selectFrect;
     SDL_FRect hitBox;
 }Enemy;

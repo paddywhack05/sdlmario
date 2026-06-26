@@ -10,6 +10,8 @@ SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
 SDL_Surface *blockSurface;
 SDL_Texture *blockTexture;
+SDL_Surface *enemySurface;
+SDL_Texture *enemyTexture;
 void initTextures(SDL_Renderer *renderer){
     //UI stuff
 
@@ -39,6 +41,21 @@ void initTextures(SDL_Renderer *renderer){
     }
     SDL_DestroySurface(spriteSurface);
 
+
+     enemySurface = IMG_Load("../imgs/enemies-4.png");
+    if(enemySurface ==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    const SDL_PixelFormatDetails *enemySurfaceFormat = SDL_GetPixelFormatDetails(enemySurface->format);
+    
+    //SDL_SetSurfaceColorKey(enemySurface,true,SDL_MapRGB(enemySurfaceFormat,NULL,0,41,140));
+    enemyTexture = SDL_CreateTextureFromSurface(renderer, enemySurface);
+    SDL_SetTextureScaleMode(enemyTexture,SDL_SCALEMODE_PIXELART);
+        if(enemyTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    SDL_DestroySurface(enemySurface);
+    
     //Rendering stuff mario and tilemap
 
         marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
