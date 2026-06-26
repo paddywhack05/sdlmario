@@ -6,25 +6,19 @@
 #include"../include/camera.h"
 #include"../include/rendering.h"
 #include "../include/renderSprites.h"
-SDL_Surface *spriteSurface;
-SDL_Texture *spriteTexture;
-void InitSprites(SDL_Renderer *renderer){
- spriteSurface = IMG_Load("../imgs/items-objects-2.png");
- SDL_Log("init sprites");
-    if(spriteSurface ==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }    //SDL_Log("ssssss");
-    const SDL_PixelFormatDetails *spriteSurfaceFormat = SDL_GetPixelFormatDetails(spriteSurface->format);
-    //SDL_SetSurfaceColorKey(spriteSurface,true,SDL_MapRGB(spriteSurfaceFormat,NULL,0,41,140));
-    spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
-    SDL_SetTextureScaleMode(spriteTexture,SDL_SCALEMODE_PIXELART);
-        if(spriteTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    SDL_DestroySurface(spriteSurface);
-        SDL_Log("ssssss");
-}
+#include "../include/textures.h"
+
 void RenderSprites(SDL_Renderer *renderer){
+    if(gameState.currentEnemyIndex>0){
+        for(int i = 0; i<gameState.currentEnemyIndex;i++){
+            SDL_FRect destFrect;
+            destFrect.h=(float)gameState.enemyList[i].h;
+            destFrect.w=(float)gameState.enemyList[i].w;
+            destFrect.x=(float)(gameState.enemyList[i].x)-cameraPos;
+            destFrect.y=(float)(gameState.enemyList[i].y);
+            SDL_RenderTexture(renderer,spriteTexture,&gameState.enemyList[i].selectFrect,&destFrect);
+        }
+    }
     if(gameState.bouncingBlock.tile_pointer!=NULL){
             SDL_Log("rendering a block");
         SDL_FRect dstFrect;

@@ -7,15 +7,16 @@
 #include"../include/camera.h"
 #include"../include/ui.h"
 #include "../include/renderSprites.h"
+#include "../include/textures.h"
 //const int width = 256;
 //const int height = 240;
 
-SDL_Surface *surface;
+/*SDL_Surface *surface;
 SDL_Texture *texture;
 SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
 SDL_Surface *blockSurface;
-SDL_Texture *blockTexture;
+SDL_Texture *blockTexture;*/
 meta_tile**tile_map; //loadmap();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
@@ -28,32 +29,7 @@ void initRenderer(SDL_Renderer *renderer){
     loadmap();
     tile_map = tileMap;
     SDL_Log("path is %s",SDL_GetBasePath());
-    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
-    if(marioSurface ==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    blockSurface = IMG_Load("../imgs/oldblocks.png");
-    if(marioSurface ==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
-    SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
-    marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
-    SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
-    if(marioTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    SDL_DestroySurface(marioSurface);
-    const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
-    //SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
-    blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
-    SDL_SetTextureScaleMode(blockTexture,SDL_SCALEMODE_PIXELART);
-    if(blockTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    SDL_DestroySurface(blockSurface);
-    InitUI(renderer);
-    InitSprites(renderer);
+    initTextures(renderer);
 }
 void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);

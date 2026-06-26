@@ -22,6 +22,7 @@ typedef struct
     int y;
     int w;
     int h;
+    SDL_FRect selectFrect;
     SDL_FRect hitBox;
 }Enemy;
 
