@@ -16,7 +16,12 @@ void RenderSprites(SDL_Renderer *renderer){
             destFrect.w=(float)gameState.enemyList[i].w;
             destFrect.x=(float)(gameState.enemyList[i].x)-cameraPos;
             destFrect.y=(float)(gameState.enemyList[i].y);
-            SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
+            SDL_FPoint center={
+                .x=0.0,
+                .y=0.0,
+            };
+            SDL_RenderTextureRotated(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect,0.0,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            //SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
     }
     if(gameState.bouncingBlock.tile_pointer!=NULL){

@@ -114,7 +114,15 @@ void updateSpriteState(){
     }
     //SDL_Log("spriteState %d sprite index %d",spriteState,gameState.currentSpriteIndex);
 }
-
+void updateGoomba(){
+    for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].frames==8){
+            gameState.enemyList[i].mirrored = (gameState.enemyList[i].mirrored) ? false : true;
+            gameState.enemyList[i].frames=0;
+        }
+        gameState.enemyList[i].frames++;
+    }
+}
 
 void getSpriteState(){
     
@@ -239,6 +247,7 @@ void updateAnimations(){
        animateTheBlock();
     }
     updateSpriteState();
+    updateGoomba();
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("bouncing coin");
         bounceCoin();

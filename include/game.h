@@ -18,6 +18,7 @@ typedef struct
     int health;
     int state;
     int frames;
+    bool mirrored;
     float x;
     float y;
     float w;
