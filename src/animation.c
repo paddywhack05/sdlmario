@@ -114,14 +114,19 @@ void updateSpriteState(){
     }
     //SDL_Log("spriteState %d sprite index %d",spriteState,gameState.currentSpriteIndex);
 }
+int goombaUpdate=0;
+bool mirrored=false;
 void updateGoomba(){
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
-        if(gameState.enemyList[i].frames==8){
-            gameState.enemyList[i].mirrored = (gameState.enemyList[i].mirrored) ? false : true;
-            gameState.enemyList[i].frames=0;
+    if(goombaUpdate==8){
+        mirrored = (mirrored) ? false : true;
+        for(int i=0;i<gameState.currentEnemyIndex;i++){
+
+            gameState.enemyList[i].mirrored = mirrored;
+            
         }
-        gameState.enemyList[i].frames++;
+        goombaUpdate=0;
     }
+    goombaUpdate++;
 }
 
 void getSpriteState(){
