@@ -122,6 +122,10 @@ void acclerate(Player *mario,float speedAdded){
     //speedCheck(mario,speedAdded);
 }
 void applyYVelocity(Player *mario){
+    if(mario->ySpeed > MAXFALLSPEED){
+        mario->ySpeed = MAXFALLSPEED;
+    }
+
     float nextpos = mario->y+mario->ySpeed;
         if(nextpos <=height){
         mario->y+=mario->ySpeed;
