@@ -6,6 +6,7 @@
 #include"../include/rendering.h"
 #include"../include/constants.h"
 #include"../include/animation.h"
+#include "../include/collision.h"
 
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
@@ -66,6 +67,7 @@ int main(int argc, char* argv[]){
         frameRuleTick();
         updateFlashState();
         manageInput(&mario,keyboardState);
+        collisionCheck(&mario);
         updateAnimations();
         //SDL_Log("sprite index %d",gameState.currentSpriteIndex);
                 //for enemy collision
