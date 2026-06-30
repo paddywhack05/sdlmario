@@ -5,6 +5,7 @@
 #include "../include/level.h"
 #include "../include/animation.h"
 #include "../include/collision.h"
+#include "../include/enemy.h"
 #include <SDL3/SDL.h>
     int marioTileX = 0;
     int marioTileY = 0;
@@ -199,8 +200,8 @@ void checkCoin(Player *mario){
             }
             mario->marioEnemyHitbox;
             if(tileMap[mty][mtx].tile_type==COIN){
-                if(marioX > mpx && marioX < mpx + 16 || marioX+marioWidth > mpx && marioX + marioWidth < mpx+16){
-                    if(marioY >= mpy && marioY < mpy + 16||marioY + marioWidth > mpy && marioY + marioWidth < mpy + 16){
+                if(marioX < mpx + 16 && marioX + marioWidth > mpx){
+                    if(marioY < mpy + 16 && marioY + marioHeight > mpy){
                         SDL_Log("inside block");
                         //mario->coins++;
                         incrementCoins(mario);
@@ -214,8 +215,36 @@ void checkCoin(Player *mario){
         }
     }
 }
+void checkEnemyCollision(Player *mario){
+    mario->marioEnemyHitbox.w = mario->w-6;
+    mario->marioEnemyHitbox.h = mario->h-3;
+    mario->marioEnemyHitbox.x = mario->x+3;
+    mario->marioEnemyHitbox.y = mario->y+2;
+    for(int i =0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].state==DEAD){
+            continue;
+        }
+        SDL_FRect mHitbox = mario->marioEnemyHitbox;
+        mHitbox.x+=cameraPos;
+
+        SDL_FRect eHitbox = gameState.enemyList[i].hitBox;
+        //also usable SDL_HasRectIntersectionFloat();
+        if(mHitbox.x < eHitbox.x + eHitbox.w && mHitbox.x + mHitbox.w > eHitbox.x){
+            if(mHitbox.y < eHitbox.y + eHitbox.h && mHitbox.y + mHitbox.h > eHitbox.y){
+                SDL_Log("Intersection");
+                if(mario->grounded){
+                    SDL_Log("mario died");
+                }else if(mario->ySpeed>0){
+                    stompGoomba(i);
+                }
+            }
+        }
+    }
+}
+
 void collisionCheck(Player *mario){
     groundCheck(mario);
     bumpCheck(mario);
     checkCoin(mario);
+    checkEnemyCollision(mario);
 }

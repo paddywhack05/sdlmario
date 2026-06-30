@@ -11,6 +11,8 @@
 void RenderSprites(SDL_Renderer *renderer){
     if(gameState.currentEnemyIndex>0){
         for(int i = 0; i<gameState.currentEnemyIndex;i++){
+            SDL_FRect hitbox = gameState.enemyList[i].hitBox;
+            hitbox.x-=cameraPos;
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.enemyList[i].h;
             destFrect.w=(float)gameState.enemyList[i].w;
@@ -21,6 +23,8 @@ void RenderSprites(SDL_Renderer *renderer){
                 .y=0.0,
             };
             SDL_RenderTextureRotated(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect,0.0,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            drawColor(renderer,greenColor);
+            SDL_RenderRect(renderer,&hitbox);
             //SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
     }

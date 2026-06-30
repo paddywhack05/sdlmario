@@ -1,6 +1,7 @@
 #include "../include/game.h"
 #include "../include/animation.h"
 #include "../include/marioMovement.h"
+#include "../include/enemy.h"
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
@@ -119,11 +120,19 @@ bool mirrored=false;
 void updateGoomba(){
     if(goombaUpdate==8){
         mirrored = (mirrored) ? false : true;
-        for(int i=0;i<gameState.currentEnemyIndex;i++){
-
+    }
+    for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(goombaUpdate==8){
             gameState.enemyList[i].mirrored = mirrored;
-            
         }
+        if(gameState.enemyList[i].state==DEAD){
+            gameState.enemyList[i].frames++;
+            if(gameState.enemyList[i].frames>=42){
+                DestroyEnemy(i);
+            }
+        }
+    }
+    if(goombaUpdate==8){
         goombaUpdate=0;
     }
     goombaUpdate++;
@@ -200,6 +209,7 @@ void bounceCoin(){
                 memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
                 fillTempSpriteGaps(i);
                 gameState.currentSpriteIndex--;
+                continue;
             }
             gameState.tempSprites[i].frames++;
         }

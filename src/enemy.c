@@ -11,9 +11,35 @@ void addEnemy(int yIndex, int xIndex){
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
         .w=tileMap[yIndex][xIndex].tile_frect.w,
         .h=tileMap[yIndex][xIndex].tile_frect.h,
+
+        .hitBox.h=10,
+        .hitBox.w=12,
+        .hitBox.x=(float)(xIndex*16)+2,
+        .hitBox.y=(float)(yIndex*16)+4,
     };
     memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
     memset((void *)&tileMap[yIndex][xIndex],0,sizeof(meta_tile));
     gameState.currentEnemyIndex++;
 
+}
+void stompGoomba(int index){
+    //42
+    gameState.enemyList[index].frames=0;
+    gameState.enemyList[index].state=DEAD;
+    gameState.enemyList[index].selectFrect.x=32;
+}
+void fillEnemyGaps(int removedIndex){
+    if(removedIndex==gameState.currentEnemyIndex-1||gameState.currentEnemyIndex-1==0){
+        return;
+    }
+    for(int i = removedIndex+1;i<gameState.currentEnemyIndex;i++){
+        //gameState.tempSprites[i-1]=gameState.tempSprites[i];
+        memcpy(&gameState.enemyList[i-1],&gameState.enemyList[i],sizeof(Enemy));
+        memset(&gameState.enemyList[i],0,sizeof(Enemy));
+    }
+}
+void DestroyEnemy(int index){
+        memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
+        fillEnemyGaps(index);
+        gameState.currentEnemyIndex--;
 }
