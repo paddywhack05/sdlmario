@@ -6,7 +6,12 @@ enum enemyState{
     ALIVE,
     DEAD
 };
+enum enemyDirection{
+    Enemy_Left=-1,
+    Enemy_Right=1,
+};
 void addEnemy(int xIndex, int yIndex);
 void stompGoomba(int i);
 void DestroyEnemy(int index);
+void enemyAI();
 #endif

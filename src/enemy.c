@@ -11,6 +11,7 @@ void addEnemy(int yIndex, int xIndex){
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
         .w=tileMap[yIndex][xIndex].tile_frect.w,
         .h=tileMap[yIndex][xIndex].tile_frect.h,
+        .direction=Enemy_Left,
 
         .hitBox.h=10,
         .hitBox.w=12,
@@ -42,4 +43,19 @@ void DestroyEnemy(int index){
         memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
         fillEnemyGaps(index);
         gameState.currentEnemyIndex--;
+}
+
+void moveEnemy(){
+    for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
+            gameState.enemyList[i].x+=gameState.enemyList[i].direction;
+            gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
+            gameState.enemyList[i].frames=0;
+        }else{
+            gameState.enemyList[i].frames++;
+        }
+    }
+}
+void enemyAI(){
+    moveEnemy();
 }
