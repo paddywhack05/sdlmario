@@ -68,6 +68,15 @@ void enemyCollision(Enemy *enemy){
             }
         }
     }
+    for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(enemy==&gameState.enemyList[i]) continue;
+        if(enemy->hitBox.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && enemy->hitBox.x + enemy->hitBox.w > gameState.enemyList[i].hitBox.x){
+            if(enemy->hitBox.y < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && enemy->hitBox.y + enemy->hitBox.h > gameState.enemyList[i].hitBox.y){
+                enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+                return;
+            }
+        }
+    }
 }
 
 void moveEnemy(){
