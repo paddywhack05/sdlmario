@@ -235,7 +235,7 @@ void checkEnemyCollision(Player *mario){
                 if(mario->grounded){
                     SDL_Log("mario died");
                 }else if(mario->ySpeed>0){
-                    stompGoomba(i);
+                    stompGoomba(mario,i);
                 }
             }
         }

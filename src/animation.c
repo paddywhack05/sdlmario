@@ -2,6 +2,7 @@
 #include "../include/animation.h"
 #include "../include/marioMovement.h"
 #include "../include/enemy.h"
+#include "../include/camera.h"
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
@@ -178,6 +179,7 @@ void fillTempSpriteGaps(int removedIndex){
         memset(&gameState.tempSprites[i],0,sizeof(tempSprite));
     }
 }
+float oldCam=0;
 void bounceCoin(){
     for(int i = 0;i<gameState.currentSpriteIndex;i++){
         if(gameState.tempSprites[0].frames<33){
@@ -197,10 +199,13 @@ void bounceCoin(){
             //46
             //76
             if(gameState.tempSprites[i].frames==33){
+            oldCam=cameraPos;
             gameState.tempSprites[i].selectFrect.w=16;
             gameState.tempSprites[i].selectFrect.h=8;
             gameState.tempSprites[i].selectFrect.x=234;
             }else{
+                gameState.tempSprites[i].x+=cameraPos-oldCam;
+                oldCam=cameraPos;
                 gameState.tempSprites[i].y-=0.5;
             }
 

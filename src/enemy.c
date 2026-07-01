@@ -23,8 +23,9 @@ void addEnemy(int yIndex, int xIndex){
     gameState.currentEnemyIndex++;
 
 }
-void stompGoomba(int index){
+void stompGoomba(Player *mario,int index){
     //42
+    mario->ySpeed = -4;
     gameState.enemyList[index].frames=0;
     gameState.enemyList[index].state=DEAD;
     gameState.enemyList[index].selectFrect.x=32;

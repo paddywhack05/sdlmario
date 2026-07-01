@@ -11,7 +11,7 @@ enum enemyDirection{
     Enemy_Right=1,
 };
 void addEnemy(int xIndex, int yIndex);
-void stompGoomba(int i);
+void stompGoomba(Player *mario,int i);
 void DestroyEnemy(int index);
 void enemyAI();
 #endif
