@@ -1,5 +1,6 @@
 #include "../include/enemy.h"
 #include "../include/game.h"
+#include "../include/camera.h"
 void addEnemy(int yIndex, int xIndex){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
     if(gameState.currentEnemyIndex>4){
@@ -46,9 +47,34 @@ void DestroyEnemy(int index){
         gameState.currentEnemyIndex--;
 }
 
+void enemyCollision(Enemy *enemy){
+    //enemy;
+    enemy->x;
+    enemy->y;
+    int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
+    int enemyTileY = (int)SDL_floor((enemy->y) / 16.0);
+    //int etx = enemyTileX*16;
+    //int ety = enemyTileY*16;
+    for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
+
+        if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
+        int etx = (enemyTileX+i)*16;
+        int ety = (enemyTileY)*16;
+
+        if(enemy->x < etx + 16 && enemy->x + enemy->w > etx){
+            if(enemy->y < ety + 16 && enemy->y + enemy->h > ety){
+                enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+                return;
+            }
+        }
+    }
+}
+
 void moveEnemy(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
+        //enemyCollision(&gameState.enemyList[i]);
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
+            enemyCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             gameState.enemyList[i].frames=0;
