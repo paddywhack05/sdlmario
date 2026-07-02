@@ -119,7 +119,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 .y=i*16,
             };
             //SDL_RectToFRect(&tile,&tile_f);
-            SDL_RenderRect(renderer,&tile_f);
+            //SDL_RenderRect(renderer,&tile_f);
             SDL_RenderTexture(renderer,blockTexture,&selectFrect,&tile_f);
             //SDL_RenderRect(renderer,&tile_f);
         }

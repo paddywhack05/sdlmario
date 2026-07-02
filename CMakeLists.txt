@@ -25,5 +25,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE include)
 #add imgs to build
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR}/Debug)
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR})
+file(COPY img_cache DESTINATION ${CMAKE_BINARY_DIR}/Debug)
+file(COPY img_cache DESTINATION ${CMAKE_BINARY_DIR})
 # Link to the actual SDL3 library.
 target_link_libraries(mario PRIVATE SDL3_image::SDL3_image SDL3::SDL3)
