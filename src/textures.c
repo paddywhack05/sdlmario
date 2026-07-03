@@ -1,5 +1,6 @@
 #include<SDL3/SDL.h>
 #include<SDL3_image/SDL_image.h>
+#include <SDL3/SDL_thread.h>
 #include"../include/textures.h"
 
 SDL_Surface *miscSurface;
@@ -14,7 +15,7 @@ SDL_Surface *enemySurface;
 SDL_Texture *enemyTexture;
 
 //work in prog
-void ChangeColor(SDL_Surface *surface,SDL_PixelFormatDetails *surfaceFormat,SDL_Color *colorsToReplace,int numColors,SDL_Color chromaColor){
+void ChangeColor(SDL_Surface *surface,const SDL_PixelFormatDetails *surfaceFormat,SDL_Color *colorsToReplace,int numColors,SDL_Color chromaColor){
         if(SDL_MUSTLOCK(surface)){
     SDL_LockSurface(surface);
     }
@@ -26,20 +27,20 @@ void ChangeColor(SDL_Surface *surface,SDL_PixelFormatDetails *surfaceFormat,SDL_
     Uint8* pPixel = surface->pixels;
     for(size_t i = 0;i<size;i+=surfaceFormat->bytes_per_pixel){
 
-        SDL_Log("r %d,g %d,b %d",pPixel[i],pPixel[i+1],pPixel[i+2]);
+        //SDL_Log("r %d,g %d,b %d",pPixel[i],pPixel[i+1],pPixel[i+2]);
         for(int j=0;j<numColors;j++)
         if(pPixel[i]==colorsToReplace[j].r&&pPixel[i+1]==colorsToReplace[j].g&&pPixel[i+2]==colorsToReplace[j].b){
-                pPixel[i]=0;
-                pPixel[i+1]=41,
-                pPixel[i+2]=140;
+                pPixel[i]=chromaColor.r;
+                pPixel[i+1]=chromaColor.g,
+                pPixel[i+2]=chromaColor.b;
         }
     }
     surface->pixels;
-    SDL_Log("%d",surfaceFormat->bytes_per_pixel);
+    //SDL_Log("%d",surfaceFormat->bytes_per_pixel);
     SDL_UnlockSurface(surface);
 }
-void initTextures(SDL_Renderer *renderer){
-    //UI stuff
+
+static int SDLCALL initMisc(void *ptr){
 
     miscSurface = IMG_Load("../imgs/misc-9.png");
     if(miscSurface ==NULL){
@@ -52,12 +53,12 @@ void initTextures(SDL_Renderer *renderer){
     //SDL_Save
     //SDL_LockSurface();
     //this is very shit and probably broken something todo with pitch if the there is padding probably remember this if textures lower down are badly keyed
-    size_t size = (miscSurface->w*miscSurface->h*miscSurfaceFormat->bytes_per_pixel)/10;//divided by 10 cause i dont use most of the texture and i dont want to write the hard code
+    size_t size = (miscSurface->w*miscSurface->h*miscSurfaceFormat->bytes_per_pixel);//multi thread kinda fixed //divided by 10 cause i dont use most of the texture and i dont want to write the hard code
     //this should be done multithreaded cause damn ts is slow
     Uint8* pPixel = miscSurface->pixels;
     for(size_t i = 0;i<size;i+=miscSurfaceFormat->bytes_per_pixel){
 
-        SDL_Log("r %d,g %d,b %d",pPixel[i],pPixel[i+1],pPixel[i+2]);
+        //SDL_Log("r %d,g %d,b %d",pPixel[i],pPixel[i+1],pPixel[i+2]);
         //pPixel[i]==146&&pPixel[i+1]==144&&pPixel[i+2]==255
         //Pixel[i]==148&&pPixel[i+1]==148&&pPixel[i+2]==255
         if(pPixel[i]!=255&&pPixel[i+1]!=255&&pPixel[i+2]==255){
@@ -66,32 +67,35 @@ void initTextures(SDL_Renderer *renderer){
                 pPixel[i+2]=140;
         }
     }
-    miscSurface->pixels;
+
     SDL_Log("%d",miscSurfaceFormat->bytes_per_pixel);
     SDL_UnlockSurface(miscSurface);
     SDL_SetSurfaceColorKey(miscSurface,true,SDL_MapRGB(miscSurfaceFormat,NULL,0,41,140));
-    miscTexture = SDL_CreateTextureFromSurface(renderer, miscSurface);
-    SDL_SetTextureScaleMode(miscTexture,SDL_SCALEMODE_PIXELART);
+
     SDL_SavePNG(miscSurface,"../img_cache/misc_9.png");
-    SDL_DestroySurface(miscSurface);
 
-    //Sprite stuff
-
+}
+static int SDLCALL initSprite(void *ptr){
      spriteSurface = IMG_Load("../imgs/items-objects-2.png");
     if(spriteSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
     const SDL_PixelFormatDetails *spriteSurfaceFormat = SDL_GetPixelFormatDetails(spriteSurface->format);
-    
-    //SDL_SetSurfaceColorKey(spriteSurface,true,SDL_MapRGB(spriteSurfaceFormat,NULL,0,41,140));
-    spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
-    SDL_SetTextureScaleMode(spriteTexture,SDL_SCALEMODE_PIXELART);
-        if(spriteTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    SDL_DestroySurface(spriteSurface);
-
-
+    SDL_Color SpriteReplaceColors={
+        .r=146,
+        .g=144,
+        .b=255,
+    };
+    SDL_Color SpriteChromaColor={
+        .r=0,
+        .g=41,
+        .b=140,
+    };
+    ChangeColor(spriteSurface,spriteSurfaceFormat,&SpriteReplaceColors,1,SpriteChromaColor);
+    SDL_SetSurfaceColorKey(spriteSurface,true,SDL_MapRGB(spriteSurfaceFormat,NULL,0,41,140));
+    SDL_SavePNG(spriteSurface,"../img_cache/items-objects-2.png");
+}
+static int SDLCALL initEnemy(void *ptr){
      enemySurface = IMG_Load("../imgs/enemies-4.png");
     if(enemySurface ==NULL){
         SDL_Log("%s",SDL_GetError());
@@ -99,33 +103,45 @@ void initTextures(SDL_Renderer *renderer){
     const SDL_PixelFormatDetails *enemySurfaceFormat = SDL_GetPixelFormatDetails(enemySurface->format);
     
     //SDL_SetSurfaceColorKey(enemySurface,true,SDL_MapRGB(enemySurfaceFormat,NULL,0,41,140));
-    enemyTexture = SDL_CreateTextureFromSurface(renderer, enemySurface);
-    SDL_SetTextureScaleMode(enemyTexture,SDL_SCALEMODE_PIXELART);
-        if(enemyTexture==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    SDL_DestroySurface(enemySurface);
-    
-    //Rendering stuff mario and tilemap
-
-        marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
-    if(marioSurface ==NULL){
-        SDL_Log("%s",SDL_GetError());
-    }
-    blockSurface = IMG_Load("../imgs/oldblocks.png");
+}
+static int SDLCALL initMario(void *ptr){
+    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
     const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
     SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
+}
+static int SDLCALL initBlocks(void *ptr){
+    blockSurface = IMG_Load("../imgs/oldblocks.png");
+    if(blockSurface ==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
+    SDL_Color SpriteReplaceColors={
+        .r=148,
+        .g=148,
+        .b=255,
+    };
+    SDL_Color SpriteChromaColor={
+        .r=0,
+        .g=41,
+        .b=140,
+    };
+    ChangeColor(blockSurface,blockSurfaceFormat,&SpriteReplaceColors,1,SpriteChromaColor);
+    SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
+
+}
+
+void makeTextures(SDL_Renderer *renderer){
+    //mario texture
     marioTexture = SDL_CreateTextureFromSurface(renderer, marioSurface);
     SDL_SetTextureScaleMode(marioTexture,SDL_SCALEMODE_PIXELART);
     if(marioTexture==NULL){
         SDL_Log("%s",SDL_GetError());
     }
     SDL_DestroySurface(marioSurface);
-    const SDL_PixelFormatDetails *blockSurfaceFormat = SDL_GetPixelFormatDetails(blockSurface->format);
-    SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
+   //block texture
     blockTexture = SDL_CreateTextureFromSurface(renderer, blockSurface);
     SDL_SetTextureScaleMode(blockTexture,SDL_SCALEMODE_PIXELART);
     if(blockTexture==NULL){
@@ -133,4 +149,55 @@ void initTextures(SDL_Renderer *renderer){
     }
     SDL_DestroySurface(blockSurface);
 
+    //enemy stuff
+    enemyTexture = SDL_CreateTextureFromSurface(renderer, enemySurface);
+    SDL_SetTextureScaleMode(enemyTexture,SDL_SCALEMODE_PIXELART);
+        if(enemyTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    SDL_DestroySurface(enemySurface);
+
+    //sprite stuff
+    spriteTexture = SDL_CreateTextureFromSurface(renderer, spriteSurface);
+    SDL_SetTextureScaleMode(spriteTexture,SDL_SCALEMODE_PIXELART);
+        if(spriteTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    SDL_DestroySurface(spriteSurface);
+
+    //misc stuff
+    miscTexture = SDL_CreateTextureFromSurface(renderer, miscSurface);
+    SDL_SetTextureScaleMode(miscTexture,SDL_SCALEMODE_PIXELART);
+    SDL_DestroySurface(miscSurface);
+}
+
+void initTextures(SDL_Renderer *renderer){
+    
+    SDL_Thread *miscThread=SDL_CreateThread(initMisc,"miscThread",NULL);
+    SDL_Log("misc thread loaded");
+    //UI stuff
+    //initMisc(renderer);
+    //Sprite stuff
+    SDL_Thread *spriteThread=SDL_CreateThread(initSprite,"spriteThread",NULL);
+    SDL_Log("sprite thread loaded");
+    //initSprite(renderer);
+ 
+    //enemy stuff
+    SDL_Thread *enemyThread=SDL_CreateThread(initEnemy,"enemyThread",NULL);
+    SDL_Log("enemy thread loaded");
+    //initEnemy(renderer);
+ 
+    //Rendering stuff mario and tilemap
+    SDL_Thread *marioThread=SDL_CreateThread(initMario,"marioThread",NULL);
+    SDL_Log("mario thread loaded");
+   // initMario(renderer);
+    SDL_Thread *blockThread=SDL_CreateThread(initBlocks,"blockThread",NULL);
+    SDL_Log("block thread loaded");
+    //initBlocks(renderer);
+    SDL_WaitThread(miscThread,NULL);
+    SDL_WaitThread(spriteThread,NULL);
+    SDL_WaitThread(enemyThread,NULL);
+    SDL_WaitThread(marioThread,NULL);
+    SDL_WaitThread(blockThread,NULL);
+    makeTextures(renderer);
 }
