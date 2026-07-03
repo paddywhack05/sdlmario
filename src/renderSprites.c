@@ -12,11 +12,11 @@ void RenderSprites(SDL_Renderer *renderer){
     if(gameState.currentEnemyIndex>0){
         for(int i = 0; i<gameState.currentEnemyIndex;i++){
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
-            hitbox.x-=cameraPos;
+            hitbox.x-=RcameraPos;
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.enemyList[i].h;
             destFrect.w=(float)gameState.enemyList[i].w;
-            destFrect.x=(float)(gameState.enemyList[i].x)-cameraPos;
+            destFrect.x=(float)(gameState.enemyList[i].x)-RcameraPos;
             destFrect.y=(float)(gameState.enemyList[i].y);
             SDL_FPoint center={
                 .x=0.0,
@@ -33,7 +33,7 @@ void RenderSprites(SDL_Renderer *renderer){
         SDL_FRect dstFrect;
         dstFrect.h=16;
         dstFrect.w=16;
-        dstFrect.x=(float)gameState.bouncingBlock.x-cameraPos;
+        dstFrect.x=(float)gameState.bouncingBlock.x-RcameraPos;
         dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
         SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
     }
@@ -43,7 +43,7 @@ void RenderSprites(SDL_Renderer *renderer){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.tempSprites[i].selectFrect.h;
             destFrect.w=(float)gameState.tempSprites[i].selectFrect.w;
-            destFrect.x=(float)(gameState.tempSprites[i].x)-cameraPos;
+            destFrect.x=(float)(gameState.tempSprites[i].x)-RcameraPos;
             destFrect.y=(float)(gameState.tempSprites[i].y);
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
         }

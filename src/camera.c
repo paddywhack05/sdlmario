@@ -3,6 +3,7 @@
 #include "../include/constants.h"
 SDL_FRect viewport;
 float cameraPos = 0;
+float RcameraPos=0;
 int mapOffSet = 0;
 void updateMapOffSet(){
     mapOffSet=cameraPos/16;

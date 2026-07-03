@@ -99,7 +99,9 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     drawColor(renderer,tileColor);
     //updateMapOffSet();
     //render meta tiles
-        double tilediff=(SDL_fmod(cameraPos,16.0));
+    
+        //double tilediff=SDL_floor(SDL_fmod(cameraPos,16.0));
+        int tilediff=(int)RcameraPos%16;
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;

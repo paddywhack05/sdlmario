@@ -98,9 +98,11 @@ void manageInput(Player *mario,const bool *state){
    }
     if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;
+        RcameraPos=SDL_floor(cameraPos);
         mario->x -= mario->xSpeed;
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed/2;
+        RcameraPos=SDL_floor(cameraPos);
         mario->x -= mario->xSpeed/2;
     }
     speedCheck(mario,speedAdded);
