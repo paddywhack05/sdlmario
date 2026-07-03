@@ -84,7 +84,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
         }*/
-       if(i == 8&&j>30&&j<40){
+       if(i == 7&&j>30&&j<40){
         
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=BRICKBLOCK;
@@ -96,7 +96,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=34;
         newMap[i][j].tile_frect.y=16;
        }
-        if(i==9&&j==25||i==9&&j==27){
+        if(i==8&&j==25||i==8&&j==27){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COINQUESTIONBLOCK;
         newMap[i][j].isFloor=true;
@@ -107,7 +107,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=298;
         newMap[i][j].tile_frect.y=78;
         }
-        if(i==9&&j==26||i==9&&j==28||i==9&&j==29){
+        if(i==8&&j==26||i==8&&j==28||i==8&&j==29){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COINQUESTIONBLOCK;
         newMap[i][j].isFloor=true;
@@ -118,7 +118,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=298;
         newMap[i][j].tile_frect.y=78;
         }
-        if(i==13&&j==7||i==13&&j==8){
+        if(i==12&&j==7||i==12&&j==8){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
         newMap[i][j].isFloor=false;
@@ -128,7 +128,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=298;
         newMap[i][j].tile_frect.y=95;
         }
-        if(i==12&&j==14||i==12&&j==15){
+        if(i==11&&j==14||i==11&&j==15){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=COIN;
         newMap[i][j].isFloor=false;

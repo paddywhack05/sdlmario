@@ -18,13 +18,22 @@ SDL_Surface *marioSurface;
 SDL_Texture *marioTexture;
 SDL_Surface *blockSurface;
 SDL_Texture *blockTexture;*/
+SDL_FRect FRectToFlooredFRect(SDL_FRect Frect){
+    SDL_FRect returnFRect={
+        .x=SDL_floor(Frect.x),
+        .y=SDL_floor(Frect.y),
+        .w=SDL_floor(Frect.w),
+        .h=SDL_floor(Frect.h),
+    };
+    return returnFRect;
+}
 meta_tile**tile_map; //loadmap();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
 void initRenderer(SDL_Renderer *renderer){
-    SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
-    SDL_SetRenderVSync(renderer, 1); 
+    //SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    //SDL_SetRenderVSync(renderer, 1); 
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
     loadmap();
@@ -76,16 +85,19 @@ SDL_FRect blockSourceRect={
     .y=16,
 };
 void renderGame(SDL_Renderer *renderer,Player mario){
+    
     SDL_FRect mario_hitboxF;
     mario_hitboxF.w = mario.w; 
     mario_hitboxF.h = mario.h; 
     mario_hitboxF.x = mario.x;
-    mario_hitboxF.y = mario.y; 
+    mario_hitboxF.y = mario.y;
+
+    mario_hitboxF = FRectToFlooredFRect(mario_hitboxF);
     //for enemy collision
-    mario.marioEnemyHitbox.w = mario.w-6;
-    mario.marioEnemyHitbox.h = mario.h-3;
-    mario.marioEnemyHitbox.x = mario.x+3;
-    mario.marioEnemyHitbox.y = mario.y+2;
+    mario.marioEnemyHitbox.w = mario_hitboxF.w-6;
+    mario.marioEnemyHitbox.h = mario_hitboxF.h-3;
+    mario.marioEnemyHitbox.x = mario_hitboxF.x+3;
+    mario.marioEnemyHitbox.y = mario_hitboxF.y+2;
 
     SDL_FRect bg_frect={
         .w=width,
@@ -158,29 +170,31 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     SDL_RenderRect(renderer,&mario_hitboxF);
         drawColor(renderer,greenColor);
     SDL_FPoint headPoint={
-        .x=(mario.x+(mario.w/2)),
-        .y=(mario.y +1),
+        .x=mario_hitboxF.x+(mario_hitboxF.w/2),
+        .y=mario_hitboxF.y +1,
     };
     SDL_FPoint leftShoulderPoint={
-        .x=(mario.x+2),
-        .y=(mario.y+(mario.h/2)-1),
+        .x=(mario_hitboxF.x+2),
+        .y=(mario_hitboxF.y+(mario_hitboxF.h/2)-1),
     };
     SDL_FPoint rightShoulderPoint={
-        .x=(mario.x+mario.w-3),
-        .y=(mario.y+(mario.h/2)-1),
+        .x=(mario_hitboxF.x+mario_hitboxF.w-3),
+        .y=(mario_hitboxF.y+(mario_hitboxF.h/2)-1),
     };
     SDL_FPoint leftLegPoint={
-        .x=(mario.x+3),
-        .y=(mario.y+mario.h-1),
+        .x=(mario_hitboxF.x+3),
+        .y=(mario_hitboxF.y+mario_hitboxF.h-1),
     };
     SDL_FPoint rightLegPoint={
-        .x=(mario.x+mario.w-4),
-        .y=(mario.y+mario.h-1),
+        .x=(mario_hitboxF.x+mario_hitboxF.w-4),
+        .y=(mario_hitboxF.y+mario_hitboxF.h-1),
     }; 
     SDL_RenderPoint(renderer,headPoint.x,headPoint.y);
     SDL_RenderPoint(renderer,leftShoulderPoint.x,leftShoulderPoint.y);
     SDL_RenderPoint(renderer,rightShoulderPoint.x,rightShoulderPoint.y);
     SDL_RenderPoint(renderer,leftLegPoint.x,leftLegPoint.y);
     SDL_RenderPoint(renderer,rightLegPoint.x,rightLegPoint.y);
+    //no green border
+    drawColor(renderer,tileColor);
     renderUI(renderer,&mario);
 }

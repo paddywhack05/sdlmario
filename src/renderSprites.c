@@ -18,6 +18,7 @@ void RenderSprites(SDL_Renderer *renderer){
             destFrect.w=(float)gameState.enemyList[i].w;
             destFrect.x=(float)(gameState.enemyList[i].x)-RcameraPos;
             destFrect.y=(float)(gameState.enemyList[i].y);
+            destFrect=FRectToFlooredFRect(destFrect);
             SDL_FPoint center={
                 .x=0.0,
                 .y=0.0,
@@ -35,6 +36,7 @@ void RenderSprites(SDL_Renderer *renderer){
         dstFrect.w=16;
         dstFrect.x=(float)gameState.bouncingBlock.x-RcameraPos;
         dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
+        dstFrect=FRectToFlooredFRect(dstFrect);
         SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
     }
     if(gameState.currentSpriteIndex>0){
@@ -43,8 +45,10 @@ void RenderSprites(SDL_Renderer *renderer){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.tempSprites[i].selectFrect.h;
             destFrect.w=(float)gameState.tempSprites[i].selectFrect.w;
-            destFrect.x=(float)(gameState.tempSprites[i].x)-RcameraPos;
+            //if you use Rcamera Pos here it looks weird
+            destFrect.x=(float)(gameState.tempSprites[i].x)-cameraPos;
             destFrect.y=(float)(gameState.tempSprites[i].y);
+            destFrect=FRectToFlooredFRect(destFrect);
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
         }
     }

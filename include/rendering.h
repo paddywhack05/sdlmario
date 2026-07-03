@@ -4,6 +4,7 @@
 #include"game.h"
 extern SDL_Texture *blockTexture;
 bool drawColor(SDL_Renderer *renderer,SDL_Color color);
+SDL_FRect FRectToFlooredFRect(SDL_FRect Frect);
 void initRenderer(SDL_Renderer *renderer);
 void renderGame(SDL_Renderer *renderer,Player mario);
 void endRenderer(SDL_Renderer *renderer);

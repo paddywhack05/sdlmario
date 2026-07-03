@@ -38,6 +38,9 @@ int main(int argc, char* argv[]){
         SDL_Log("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
         return 1;
     }
+    SDL_Texture *windowTexture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_RGBA8888,SDL_TEXTUREACCESS_TARGET,width,height);
+    SDL_SetRenderTarget(renderer,windowTexture);
+    SDL_SetTextureScaleMode(windowTexture,SDL_SCALEMODE_PIXELART);
     initRenderer(renderer);
     InitGameState();
     bool running=true;
@@ -82,11 +85,16 @@ int main(int argc, char* argv[]){
                 .x=0,
                 .y=0,
             };
-            SDL_SetRenderDrawColor(renderer,0,0,0,255);
-            SDL_RenderClear(renderer);
+            //SDL_RenderClear(renderer);
             renderGame(renderer,mario);
+            SDL_SetRenderTarget(renderer,NULL);
+            SDL_RenderClear(renderer);
+            SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+            SDL_SetRenderVSync(renderer, 1); 
+            SDL_RenderTexture(renderer,windowTexture,NULL,NULL);
             SDL_RenderPresent(renderer);
             SDL_UpdateWindowSurface(window);
+            SDL_SetRenderTarget(renderer,windowTexture);
             ticksElapsed=SDL_GetTicks()-startTicks;
             //delays if frame is done before rendering
             if(DELAY > ticksElapsed){
