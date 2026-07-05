@@ -127,16 +127,11 @@ void applyYVelocity(Player *mario){
     if(mario->ySpeed > MAXFALLSPEED){
         mario->ySpeed = MAXFALLSPEED;
     }
-
-    float nextpos = mario->y+mario->ySpeed;
-        if(nextpos <=height){
         mario->y+=mario->ySpeed;
-        }else{
-            mario->y=nextpos;
-        }
-    if(mario->y>=height-mario->h){
-        mario->y=height-mario->h;
-        mario->grounded=true;
+    if(mario->y>=height+mario->h){
+        //mario->y=height-mario->h;
+        //mario->grounded=true;
+        SDL_Log("mario dead from falling");
     }
     if(mario->ySpeed<0){
     //SDL_Log("mario jump speed %f,is grounded %d,x pos %f",mario->ySpeed,mario->grounded,mario->x);
@@ -163,14 +158,8 @@ void cancelJump(){
     jumpExpired=true;
 }
 void gravity(Player *mario){
-    if(!(mario->y>=height-mario->h)){
-        //mario->y=height-mario->h;
-        mario->grounded=false;
-    }
-    if (!(framesJumpHeld==1)){
-    groundCheck(mario);
-    }
-    headHitCheck(mario);
+    SDL_Log("Gravity %f",mario->ySpeed);
+    //headHitCheck(mario);
     if(mario->grounded==false){
         mario->ySpeed+=0.125;
     }else if(mario->ySpeed>0.0){

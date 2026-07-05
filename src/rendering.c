@@ -68,6 +68,9 @@ void getMarioSprite(Player mario,SDL_FRect *marioSprite){
     case SLOWING:
         offset=1;
     break;
+    case DIENG:
+    offset=7;
+    break;
     }
     marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+offset;
     if(mario.animationState>3){

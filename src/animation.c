@@ -58,6 +58,13 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         return;
     }
 }
+
+void marioDeathAnimation(Player *mario){
+    mario->animationState=DIENG;
+    //mario->ySpeed=4;
+    //mario->y+=mario->ySpeed;
+}
+
 //12321
 bool reversed=false;
 void updateFlashState(){

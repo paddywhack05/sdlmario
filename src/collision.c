@@ -43,6 +43,9 @@ void checkMarioFloorPos(Player *mario,int i){
             mario->y=(marioTileY*16)-mario->h+1;
             //mario->ySpeed=0;
             mario->grounded=true;
+            if(mario->ySpeed>0){
+                mario->ySpeed=0;
+            }
             return;
             }
         }
@@ -75,6 +78,7 @@ bool groundCheck(Player *mario){
         return false;
     }
     setPoints(mario);
+    mario->grounded=false;
     for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             checkMarioFloorPos(mario,i);

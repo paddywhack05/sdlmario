@@ -75,9 +75,13 @@ int main(int argc, char* argv[]){
         SDL_PumpEvents();
         frameRuleTick();
         updateFlashState();
+        if(!gameState.gamePause){
+        //collisionCheck(&mario);
         manageInput(&mario,keyboardState);
-        enemyAI();
         collisionCheck(&mario);
+        enemyAI();
+        //collisionCheck(&mario);
+        }
         updateAnimations();
         //SDL_Log("sprite index %d",gameState.currentSpriteIndex);
                 //for enemy collision
