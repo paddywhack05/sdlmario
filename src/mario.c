@@ -29,3 +29,28 @@ void incrementCoins(Player *mario){
         mario->lives++;
     }
 }
+void marioPowerUp(Player *mario){
+    if(!mario->isBig){
+        mario->isBig=true;
+        mario->w=16;
+        mario->h=32;
+        return;
+    }
+    if(mario->isBig){
+        mario->hasFire=true;
+        return;
+    }
+}
+void makeMarioHitbox(Player *mario){
+    if(!mario->isBig){
+        mario->marioEnemyHitbox.w = mario->w-6;
+        mario->marioEnemyHitbox.h = mario->h-3;
+        mario->marioEnemyHitbox.x = mario->x+3;
+        mario->marioEnemyHitbox.y = mario->y+2;
+    }else{
+        mario->marioEnemyHitbox.x=mario->x+2;
+        mario->marioEnemyHitbox.y=mario->y+8;
+        mario->marioEnemyHitbox.w=12;
+        mario->marioEnemyHitbox.h=24;
+    }
+}

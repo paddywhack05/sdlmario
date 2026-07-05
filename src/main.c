@@ -8,6 +8,7 @@
 #include"../include/animation.h"
 #include "../include/collision.h"
 #include "../include/enemy.h"
+#include "../include/mario.h"
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
 int main(int argc, char* argv[]){
@@ -52,6 +53,7 @@ int main(int argc, char* argv[]){
     Uint64 startTicks;
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
+    marioPowerUp(&mario);
     while (running) {
         startTicks=SDL_GetTicks();
         while(SDL_PollEvent(&event)){

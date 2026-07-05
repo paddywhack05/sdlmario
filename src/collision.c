@@ -88,7 +88,11 @@ bool groundCheck(Player *mario){
 }
 bool headHitCheck(Player *mario){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
-    marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0)-1;
+    if(!mario->isBig){
+        marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0)-1;
+    }else{
+        marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0)-2;
+    }
     realMarioX = (mario->x+cameraPos);
     if(mario->y/16.0-(marioTileY*16) > 15){
         SDL_Log("mario died");
@@ -185,10 +189,10 @@ void checkCoin(Player *mario){
     float realMarioX = (mario->x+cameraPos);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
-    mario->marioEnemyHitbox.w = mario->w-6;
+    /*mario->marioEnemyHitbox.w = mario->w-6;
     mario->marioEnemyHitbox.h = mario->h-3;
     mario->marioEnemyHitbox.x = mario->x+3;
-    mario->marioEnemyHitbox.y = mario->y+2;
+    mario->marioEnemyHitbox.y = mario->y+2;*/
 
     float marioWidth = mario->marioEnemyHitbox.w;
     float marioHeight =mario->marioEnemyHitbox.h;
@@ -221,10 +225,11 @@ void checkCoin(Player *mario){
     }
 }
 void checkEnemyCollision(Player *mario){
-    mario->marioEnemyHitbox.w = mario->w-6;
+    /*mario->marioEnemyHitbox.w = mario->w-6;
     mario->marioEnemyHitbox.h = mario->h-3;
     mario->marioEnemyHitbox.x = mario->x+3;
-    mario->marioEnemyHitbox.y = mario->y+2;
+    mario->marioEnemyHitbox.y = mario->y+2;*/
+
     for(int i =0;i<gameState.currentEnemyIndex;i++){
         if(gameState.enemyList[i].state==DEAD){
             continue;
@@ -251,6 +256,9 @@ void checkEnemyCollision(Player *mario){
 void collisionCheck(Player *mario){
     groundCheck(mario);
     bumpCheck(mario);
+
+    makeMarioHitbox(mario);
+
     checkCoin(mario);
     checkEnemyCollision(mario);
 }
