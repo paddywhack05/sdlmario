@@ -27,6 +27,8 @@ int main(int argc, char* argv[]){
         .ySpeed=0,
         .mirrored=false,
         .isBig=false,
+        .invincible=0,
+        .hasStar=false,
         .hasFire=false,
         .grounded=false,
     };
@@ -60,12 +62,16 @@ int main(int argc, char* argv[]){
             case SDL_EVENT_KEY_DOWN:
             if(event.key.key == SDLK_ESCAPE){
             running = false;
+            }else if(event.key.key == SDLK_RETURN){
+                gameState.playerPause=!gameState.playerPause;
+                SDL_Log("PLAYER PAUSED");
             }
             break;
             case SDL_EVENT_KEY_UP:
             break;
         }
         }
+        if(gameState.playerPause) continue;
         SDL_PumpEvents();
         frameRuleTick();
         updateFlashState();

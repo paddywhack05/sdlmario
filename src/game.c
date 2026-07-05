@@ -42,14 +42,7 @@ void InitGameState(){
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
 }
-void incrementCoins(Player *mario){
-    if(mario->coins<99){
-        mario->coins++;
-    }else{
-        mario->coins=0;
-        mario->lives++;
-    }
-}
+
 int frameRule=0;
 void frameRuleTick(){
     frameRule = (frameRule==20) ? 0 : frameRule+1;

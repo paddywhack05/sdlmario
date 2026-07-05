@@ -1,0 +1,9 @@
+#ifndef MARIO_H_
+#define MARIO_H_
+#include"game.h"
+
+void marioLoseLife(Player *mario);
+void marioDamage(Player *mario,int enemyIndex);
+void incrementCoins(Player *mario);
+
+#endif

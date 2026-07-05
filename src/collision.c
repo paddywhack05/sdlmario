@@ -6,6 +6,7 @@
 #include "../include/animation.h"
 #include "../include/collision.h"
 #include "../include/enemy.h"
+#include "../include/mario.h"
 #include <SDL3/SDL.h>
     int marioTileX = 0;
     int marioTileY = 0;
@@ -234,6 +235,7 @@ void checkEnemyCollision(Player *mario){
                 SDL_Log("Intersection");
                 if(mario->grounded){
                     SDL_Log("mario died");
+                    marioDamage(mario,i);
                 }else if(mario->ySpeed>0){
                     stompGoomba(mario,i);
                 }

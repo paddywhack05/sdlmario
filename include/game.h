@@ -67,10 +67,14 @@ typedef struct
     bool mirrored;
     bool isBig;
     bool hasFire;
+    int invincible;
+    bool hasStar;
     bool grounded;
 }Player;
 typedef struct
 {
+    bool playerPause;
+    bool gamePause;
     int timer;
     int world;
     int level;
@@ -85,5 +89,6 @@ extern game_t gameState;
 void frameRuleTick();
 void timerTick();
 void InitGameState();
-void incrementCoins(Player *mario);
+//void incrementCoins(Player *mario);
+//void marioDamage(Player *mario);
 #endif
