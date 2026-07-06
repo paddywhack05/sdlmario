@@ -11,30 +11,16 @@
     int marioTileX = 0;
     int marioTileY = 0;
     float realMarioX = 0;
-    SDL_FPoint headPoint;
-    SDL_FPoint leftShoulderPoint;
-    SDL_FPoint rightShoulderPoint;
-    SDL_FPoint leftLegPoint;
-    SDL_FPoint rightLegPoint;
-
-void setPoints(Player *mario){
-    headPoint.x=(mario->x+(mario->w/2))+cameraPos;
-    headPoint.y=(mario->y +1);
-
-    leftShoulderPoint.x=(mario->x+2)+cameraPos;
-    leftShoulderPoint.y=(mario->y+(mario->h/2)-1);
-
-    rightShoulderPoint.x=(mario->x+mario->w-3)+cameraPos;
-    rightShoulderPoint.y=(mario->y+(mario->h/2)-1);
-
-    leftLegPoint.x=(mario->x+3)+cameraPos;
-    leftLegPoint.y=(mario->y+mario->h-1);
-
-    rightLegPoint.x=(mario->x+mario->w-4)+cameraPos;
-    rightLegPoint.y=(mario->y+mario->h-1);
+    SDL_FPoint pointArray[7];
+int setPoints(Player *mario){
+    int size = getMarioPoints(mario,pointArray);
+    for(int i = 0;i<size;i++){
+        pointArray[i].x+=cameraPos;
+    }
+    return size;
 }
 
-void checkMarioFloorPos(Player *mario,int i){
+void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
         if(leftLegPoint.x >= (marioTileX+i)*16 && leftLegPoint.x <= (((marioTileX+i)*16)+16) || rightLegPoint.x >= (marioTileX+i)*16 && rightLegPoint.x <= (((marioTileX+i)*16)+16)){
             if(mario->y+mario->h < 5+(marioTileY*16)){
 
@@ -67,7 +53,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
         AddBlockBounce(tile_hit,y,x);
     }
 }
-bool groundCheck(Player *mario){
+bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);
@@ -77,16 +63,16 @@ bool groundCheck(Player *mario){
     if(marioTileY<0||marioTileY>14 ||marioTileX<0){
         return false;
     }
-    setPoints(mario);
+    //setPoints(mario);
     mario->grounded=false;
     for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
-            checkMarioFloorPos(mario,i);
+            checkMarioFloorPos(mario,i,leftLegPoint,rightLegPoint);
         }
     }
     return false;
 }
-bool headHitCheck(Player *mario){
+bool headHitCheck(Player *mario,SDL_FPoint headPoint){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     if(!mario->isBig){
         marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0)-1;
@@ -100,7 +86,7 @@ bool headHitCheck(Player *mario){
     if(marioTileY<0||marioTileY>14 ||marioTileX<0){
         return false;
     }
-    setPoints(mario);
+    //setPoints(mario);
     for(int i = -2;i<3;i++){
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             if(headPoint.x > (marioTileX+i)*16 && headPoint.x < (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
@@ -139,14 +125,14 @@ void pushOut(Player *mario,int direction){
         mario->x-=subpixel*6;
     }*/
 }
-bool bumpCheck(Player *mario){
-    headHitCheck(mario);
+bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShoulderPoint){
+    //headHitCheck(mario);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     realMarioX = (mario->x+cameraPos);
-    setPoints(mario);
-    for (int i = -1; i < 2; i++){
-        for(int j = -2; j<3; j++){
+    //setPoints(mario);
+    for (int i = -4; i < 4; i++){
+        for(int j = -4; j<4; j++){
             //mario tile
             int mtx = marioTileX+j;
             int mty =marioTileY+i;
@@ -158,7 +144,7 @@ bool bumpCheck(Player *mario){
             int mpy = (mty*16);
             if(tileMap[mty][mtx].isFloor){
                 if(leftShoulderPoint.x > mpx && leftShoulderPoint.x < mpx + 16 /*|| rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16*/){
-                    if(leftShoulderPoint.y > mpy+1 && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
+                    if(leftShoulderPoint.y > mpy && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
                         mario->xSpeed=0;
                         pushOut(mario,0);
                        /* SDL_Log("inside block");
@@ -174,7 +160,7 @@ bool bumpCheck(Player *mario){
                     }
                 }
                 if(rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16){
-                    if(rightShoulderPoint.y > mpy+1 && rightShoulderPoint.y < mpy + 16){
+                    if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
                         mario->xSpeed=0;
                         pushOut(mario,1);
                     }
@@ -254,8 +240,24 @@ void checkEnemyCollision(Player *mario){
 }
 
 void collisionCheck(Player *mario){
-    groundCheck(mario);
-    bumpCheck(mario);
+    //int pointArrSize = getMarioPoints(mario,&pointArray);
+    int pointArrSize = setPoints(mario);
+    if(pointArrSize==5){
+    groundCheck(mario,pointArray[3],pointArray[4]);
+    pointArrSize = setPoints(mario);
+    headHitCheck(mario,pointArray[0]);
+    pointArrSize = setPoints(mario);
+    bumpCheck(mario,pointArray[1],pointArray[2]);
+    }else{
+        //big mario
+    groundCheck(mario,pointArray[5],pointArray[6]);
+    pointArrSize = setPoints(mario);
+    headHitCheck(mario,pointArray[0]);
+    pointArrSize = setPoints(mario);
+    bumpCheck(mario,pointArray[1],pointArray[2]);
+    pointArrSize = setPoints(mario);
+    bumpCheck(mario,pointArray[3],pointArray[4]);
+    }
 
     makeMarioHitbox(mario);
 

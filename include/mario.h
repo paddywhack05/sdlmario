@@ -7,4 +7,5 @@ void marioDamage(Player *mario,int enemyIndex);
 void incrementCoins(Player *mario);
 void makeMarioHitbox(Player *mario);
 void marioPowerUp(Player *mario);
+int getMarioPoints(Player *mario,SDL_FPoint *pointArray);
 #endif

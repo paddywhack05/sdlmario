@@ -16,6 +16,9 @@ void marioDamage(Player *mario,int enemyIndex){
     }
     else if(mario->isBig){
         mario->isBig=false;
+        mario->w=16;
+        mario->h=16;
+        mario->y+=mario->h;
         mario->invincible=160;//make this work on framerule timer
     }else{
        marioLoseLife(mario);
@@ -52,5 +55,74 @@ void makeMarioHitbox(Player *mario){
         mario->marioEnemyHitbox.y=mario->y+8;
         mario->marioEnemyHitbox.w=12;
         mario->marioEnemyHitbox.h=24;
+    }
+}
+int getMarioPoints(Player *mario,SDL_FPoint *pointArray){
+    SDL_FPoint headPoint;
+    SDL_FPoint leftShoulderPoint;
+    SDL_FPoint rightShoulderPoint;
+    SDL_FPoint leftLegPoint;
+    SDL_FPoint rightLegPoint;
+
+    //for big mario
+    SDL_FPoint leftChestPoint;
+    SDL_FPoint rightChestPoint;
+
+    if(!mario->isBig){
+    headPoint.x=(mario->x+(mario->w/2));
+    headPoint.y=(mario->y +1);
+
+    leftShoulderPoint.x=(mario->x+2);
+    leftShoulderPoint.y=(mario->y+(mario->h/2)-1);
+
+    rightShoulderPoint.x=(mario->x+mario->w-3);
+    rightShoulderPoint.y=(mario->y+(mario->h/2)-1);
+
+    leftLegPoint.x=(mario->x+3);
+    leftLegPoint.y=(mario->y+mario->h-1);
+
+    rightLegPoint.x=(mario->x+mario->w-4);
+    rightLegPoint.y=(mario->y+mario->h-1);
+
+    pointArray[0]=headPoint;
+    pointArray[1]=leftShoulderPoint;
+    pointArray[2]=rightShoulderPoint;
+    pointArray[3]=leftLegPoint;
+    pointArray[4]=rightLegPoint;
+    return 5;
+    }
+    else{
+        headPoint.x=(mario->x+(mario->w/2));
+        headPoint.y=(mario->y +3);
+
+        leftShoulderPoint.x=(mario->x+2);
+        leftShoulderPoint.y=(mario->y+7);
+
+        rightShoulderPoint.x=(mario->x+mario->w-3);
+        rightShoulderPoint.y=(mario->y+7);
+        //big mario specific
+        leftChestPoint.x=(mario->x+2);
+        leftChestPoint.y=(mario->y+(mario->h/2)+7);
+
+        rightChestPoint.x=(mario->x+mario->w-3);
+        rightChestPoint.y=(mario->y+(mario->h/2)+7);
+
+        leftLegPoint.x=(mario->x+3);
+        leftLegPoint.y=(mario->y+mario->h-1);
+
+        rightLegPoint.x=(mario->x+mario->w-4);
+        rightLegPoint.y=(mario->y+mario->h-1);
+
+        pointArray[0]=headPoint;
+
+        pointArray[1]=leftShoulderPoint;
+        pointArray[2]=rightShoulderPoint;
+        //big mario
+        pointArray[3]=leftChestPoint;
+        pointArray[4]=rightChestPoint;
+
+        pointArray[5]=leftLegPoint;
+        pointArray[6]=rightLegPoint;
+        return 7;
     }
 }

@@ -13,12 +13,6 @@
 //const int width = 256;
 //const int height = 240;
 
-/*SDL_Surface *surface;
-SDL_Texture *texture;
-SDL_Surface *marioSurface;
-SDL_Texture *marioTexture;
-SDL_Surface *blockSurface;
-SDL_Texture *blockTexture;*/
 SDL_FRect FRectToFlooredFRect(SDL_FRect Frect){
     SDL_FRect returnFRect={
         .x=SDL_floor(Frect.x),
@@ -130,13 +124,16 @@ SDL_FRect blockSourceRect={
     .y=16,
 };
 void renderMarioSprite(SDL_Renderer *renderer,Player mario){
+    
+    mario.x=SDL_floor(mario.x);
+    mario.y=SDL_floor(mario.y);
     SDL_FRect mario_hitboxF;
     mario_hitboxF.w = mario.w; 
     mario_hitboxF.h = mario.h; 
     mario_hitboxF.x = mario.x;
     mario_hitboxF.y = mario.y;
 
-    mario_hitboxF = FRectToFlooredFRect(mario_hitboxF);
+    //mario_hitboxF = FRectToFlooredFRect(mario_hitboxF);
     makeMarioHitbox(&mario);
     mario.marioEnemyHitbox = FRectToFlooredFRect(mario.marioEnemyHitbox);
         drawColor(renderer,marioColor);
@@ -152,31 +149,12 @@ void renderMarioSprite(SDL_Renderer *renderer,Player mario){
         drawColor(renderer,marioColor);
     //SDL_RenderRect(renderer,&mario_hitboxF);
         drawColor(renderer,greenColor);
-    SDL_FPoint headPoint={
-        .x=mario_hitboxF.x+(mario_hitboxF.w/2),
-        .y=mario_hitboxF.y +1,
-    };
-    SDL_FPoint leftShoulderPoint={
-        .x=(mario_hitboxF.x+2),
-        .y=(mario_hitboxF.y+(mario_hitboxF.h/2)-1),
-    };
-    SDL_FPoint rightShoulderPoint={
-        .x=(mario_hitboxF.x+mario_hitboxF.w-3),
-        .y=(mario_hitboxF.y+(mario_hitboxF.h/2)-1),
-    };
-    SDL_FPoint leftLegPoint={
-        .x=(mario_hitboxF.x+3),
-        .y=(mario_hitboxF.y+mario_hitboxF.h-1),
-    };
-    SDL_FPoint rightLegPoint={
-        .x=(mario_hitboxF.x+mario_hitboxF.w-4),
-        .y=(mario_hitboxF.y+mario_hitboxF.h-1),
-    }; 
-    SDL_RenderPoint(renderer,headPoint.x,headPoint.y);
-    SDL_RenderPoint(renderer,leftShoulderPoint.x,leftShoulderPoint.y);
-    SDL_RenderPoint(renderer,rightShoulderPoint.x,rightShoulderPoint.y);
-    SDL_RenderPoint(renderer,leftLegPoint.x,leftLegPoint.y);
-    SDL_RenderPoint(renderer,rightLegPoint.x,rightLegPoint.y);
+        
+        SDL_FPoint pointArray[7];
+        int pointArrSize = getMarioPoints(&mario,pointArray);
+        for(int i = 0;i<pointArrSize;i++){
+            SDL_RenderPoint(renderer,pointArray[i].x,pointArray[i].y);
+        }
 }
 
 void renderGame(SDL_Renderer *renderer,Player mario){
