@@ -32,6 +32,7 @@ int main(int argc, char* argv[]){
         .hasStar=false,
         .hasFire=false,
         .grounded=false,
+        .crouched=false,
     };
 
     SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS);
@@ -54,6 +55,7 @@ int main(int argc, char* argv[]){
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
     marioPowerUp(&mario);
+    bool spinLock=false;
     while (running) {
         startTicks=SDL_GetTicks();
         while(SDL_PollEvent(&event)){
@@ -68,11 +70,26 @@ int main(int argc, char* argv[]){
                 gameState.playerPause=!gameState.playerPause;
                 SDL_Log("PLAYER PAUSED");
             }
-            break;
-            case SDL_EVENT_KEY_UP:
+            if(event.key.key == SDLK_I){
+                spinLock=true;
+            }
             break;
         }
         }
+        while(spinLock){
+            SDL_PumpEvents();
+            SDL_PollEvent(&event);
+            switch(event.type){
+            case SDL_EVENT_KEY_DOWN:
+            if(event.key.key == SDLK_P){
+                spinLock = false;
+            }
+            if(event.key.key == SDLK_O){
+                goto exit;
+            }
+            }
+        }
+        exit:
         if(gameState.playerPause) continue;
         SDL_PumpEvents();
         frameRuleTick();

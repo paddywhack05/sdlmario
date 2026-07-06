@@ -6,7 +6,12 @@
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
-void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
+void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState){
+    if(mario->crouched/*&&(!keyboardState[SDL_SCANCODE_D] &&!keyboardState[SDL_SCANCODE_A]&&!keyboardState[SDL_SCANCODE_W])*/){
+        mario->animationState=CROUCHED;
+        return;
+    }
+    
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
         runFrame=0;

@@ -28,24 +28,50 @@ void manageInput(Player *mario,const bool *state){
         runSpeed=1.5;
     }
     }
+        if(state[SDL_SCANCODE_S] == true){
+
+            if(!mario->crouched&&!mario->grounded){
+                        //mario->crouched=true;
+            }else if(mario->isBig){
+                mario->crouched=true;
+            }else{
+                mario->crouched=false;
+            }
+        //mario->crouched=true;
+        }else{
+        if(mario->grounded){
+            mario->crouched=false;
+        }
+        //mario->crouched=false;
+    }
     if(state[SDL_SCANCODE_D] == true){
-        if(mario->xSpeed<0){
+        if(mario->crouched&&mario->grounded){
+            mario->crouched=false;
+        }else{
+            if(mario->xSpeed<0){
             speedAdded+=subpixel;
             mario->xSpeed+=subpixel;
         }else{
             speedAdded+=subpixel*2;
             mario->xSpeed+=subpixel*2;
         }
+        }
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
     }
     if(state[SDL_SCANCODE_A] == true){
+        if(mario->crouched&&mario->grounded){
+        
+            mario->crouched=false;
+        
+        }else{
         if(mario->xSpeed>0){
             speedAdded-=subpixel;
             mario->xSpeed-=subpixel;
         }else{
             speedAdded-=subpixel*2;
             mario->xSpeed-=subpixel*2;
+        }
         }
         //mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
@@ -54,15 +80,11 @@ void manageInput(Player *mario,const bool *state){
             inputScancode=SDL_SCANCODE_A;
         }
     }
-    if(state[SDL_SCANCODE_S] == true){
-        if(mario->y+2+mario->h <= height){
-        mario->y+=2;
-        }
-    }
     if(state[SDL_SCANCODE_W] == true){
-        if(mario->y-2 >= 0){
-        mario->y-=2;
+        if(mario->grounded){
+            mario->crouched=false;
         }
+        //mario->animationState=IDLE;
     }
     if(state[SDL_SCANCODE_SPACE] == true){
         if(!jumpExpired){
@@ -108,7 +130,7 @@ void manageInput(Player *mario,const bool *state){
     speedCheck(mario,speedAdded);
     friction(mario);
     updateMapOffSet();
-    changeMarioAnimationState(mario,inputScancode,jumping,runstate);
+    changeMarioAnimationState(mario,inputScancode,jumping,runstate,state);
 }
 void acclerate(Player *mario,float speedAdded){
     float nextpos = mario->x+mario->xSpeed;
@@ -158,7 +180,7 @@ void cancelJump(){
     jumpExpired=true;
 }
 void gravity(Player *mario){
-    SDL_Log("Gravity %f",mario->ySpeed);
+    //SDL_Log("Gravity %f",mario->ySpeed);
     //headHitCheck(mario);
     if(mario->grounded==false){
         mario->ySpeed+=0.125;

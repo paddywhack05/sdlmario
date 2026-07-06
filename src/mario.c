@@ -67,8 +67,11 @@ int getMarioPoints(Player *mario,SDL_FPoint *pointArray){
     //for big mario
     SDL_FPoint leftChestPoint;
     SDL_FPoint rightChestPoint;
-
-    if(!mario->isBig){
+    if(!mario->isBig||mario->crouched){
+        if(mario->crouched){
+            mario->h=mario->h/2;
+            mario->y=mario->y+mario->h;
+        }
     headPoint.x=(mario->x+(mario->w/2));
     headPoint.y=(mario->y +1);
 
@@ -89,6 +92,11 @@ int getMarioPoints(Player *mario,SDL_FPoint *pointArray){
     pointArray[2]=rightShoulderPoint;
     pointArray[3]=leftLegPoint;
     pointArray[4]=rightLegPoint;
+    
+        if(mario->crouched){
+            mario->y=mario->y-mario->h;
+            mario->h=mario->h*2;
+        }
     return 5;
     }
     else{

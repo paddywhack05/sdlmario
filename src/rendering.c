@@ -100,8 +100,8 @@ SDL_FRect getMarioSprite(Player mario){
         case SLOWING:
             offsetX=-2;
         break;
-        case DIENG:
-        //offsetX=7;
+        case CROUCHED:
+            offsetX=-2;
         break;
         }
         marioSprite.x = marioSprite.x+(marioSprite.w*mario.animationState)+(6*mario.animationState)+offsetX;//offsetX

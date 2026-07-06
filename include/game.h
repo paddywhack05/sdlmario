@@ -70,6 +70,7 @@ typedef struct
     int invincible;
     bool hasStar;
     bool grounded;
+    bool crouched;
 }Player;
 typedef struct
 {

@@ -23,7 +23,7 @@ void loadmap(){
 for(int i = 0;i<rows;i++){
     for (int j = 0; j < cols; j++)
     {
-        if(i == height / 16 - 2){
+        if(i == height / 16 - 2||i == height / 16 - 1){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=GROUNDBLOCK;
         newMap[i][j].isFloor=true;

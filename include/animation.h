@@ -9,6 +9,7 @@ enum marioAnimation{
     SLOWING,
     JUMPING,
     DIENG,
+    CROUCHED=6,
 };
 enum coinAnimation{
     FLASHDEFAULT,
@@ -25,7 +26,7 @@ void updateAnimations();
 int getFlashOffset();
 int getFlashState();
 void updateFlashState();
-void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
+void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState);
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x);
 void addCoinAnimation(int x,int y);
 void marioDeathAnimation(Player *mario);
