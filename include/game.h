@@ -53,6 +53,32 @@ typedef struct
 
 typedef struct
 {
+    int state;
+    int frames;
+    float x;
+    float y;
+    float xSpeed;
+    float ySpeed;
+    int w;
+    int h;
+    SDL_FRect selectFrect;
+}brickFragments;
+
+typedef struct
+{
+    int state;
+    int frames;
+    float x;
+    float y;
+    float xSpeed;
+    float ySpeed;
+    int w;
+    int h;
+    SDL_FRect selectFrect;
+}fireBall;
+
+typedef struct
+{
     SDL_FRect marioEnemyHitbox;
     int lives;
     int animationState;
@@ -81,8 +107,10 @@ typedef struct
     int level;
     int currentEnemyIndex;
     int currentSpriteIndex;
+    int currentFragmentIndex;
     Enemy enemyList[5];
     tempSprite tempSprites[3];
+    brickFragments fragmentList[8];
     BouncyBlock bouncingBlock;
 
 }game_t;

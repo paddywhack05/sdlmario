@@ -38,16 +38,18 @@ void InitGameState(){
     gameState.level=1;
     gameState.currentEnemyIndex=0;
     gameState.currentSpriteIndex=0;
+    gameState.currentFragmentIndex=0;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
+    memset((void *)&gameState.fragmentList[0],0,sizeof(brickFragments)*8);
 }
 
 int frameRule=0;
 void frameRuleTick(){
     frameRule = (frameRule==20) ? 0 : frameRule+1;
     if(!frameRule){
-        updateAnimations();
+        //updateAnimations();
         frameRule++;
     }else if(frameRule-1==20){
         frameRule=0;

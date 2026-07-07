@@ -3,6 +3,7 @@
 #include "../include/marioMovement.h"
 #include "../include/enemy.h"
 #include "../include/camera.h"
+#include "../include/constants.h"
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
@@ -251,6 +252,44 @@ void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
     memset((void *)bouncyBlock,0,sizeof(meta_tile));
 
 }
+void AddBrickFragments(meta_tile *brickBlock,int y, int x){
+    if(gameState.currentFragmentIndex>5){
+        return;
+    }
+    SDL_Log("adding fragment");
+    for(int i = 0; i<4;i++){
+        int index = gameState.currentFragmentIndex+i;
+        gameState.fragmentList[index].frames=0;
+        gameState.fragmentList[index].w=8;
+        gameState.fragmentList[index].h=8;
+        gameState.fragmentList[index].x = x + 8 * (i);
+        if(i==0||i==2){
+            gameState.fragmentList[index].x = x;
+        }else{
+            gameState.fragmentList[index].x = x+8;
+        }
+
+        if(i < 2){
+            gameState.fragmentList[index].y=y;
+        }else{
+            gameState.fragmentList[index].y=y+8;
+        }
+
+        //gameState.fragmentList[i].y = y + 8 * (gameState.currentFragmentIndex)%4;
+        if(gameState.fragmentList[index].y==y){
+            gameState.fragmentList[i].ySpeed=2;
+        }else{
+            gameState.fragmentList[i].ySpeed=1;
+        }
+
+        if(gameState.fragmentList[index].x==x){
+            gameState.fragmentList[i].xSpeed=-1;
+        }else{
+            gameState.fragmentList[i].xSpeed=1;
+        }
+    }
+    gameState.currentFragmentIndex+=4;
+}
 void animateTheBlock(){
 
         SDL_Log("animatingg a block");
@@ -273,6 +312,9 @@ void animateTheBlock(){
         memcpy(gameState.bouncingBlock.tile_pointer,&gameState.bouncingBlock.copyTile,sizeof(meta_tile));
         memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     }
+}
+void animateFragments(){
+
 }
 void updateAnimations(){
     if(gameState.bouncingBlock.tile_pointer!=NULL){

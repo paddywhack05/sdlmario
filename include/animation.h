@@ -28,6 +28,7 @@ int getFlashState();
 void updateFlashState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState);
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x);
+void AddBrickFragments(meta_tile *brickBlock,int y, int x);
 void addCoinAnimation(int x,int y);
 void marioDeathAnimation(Player *mario);
 

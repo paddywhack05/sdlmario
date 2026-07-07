@@ -52,4 +52,23 @@ void RenderSprites(SDL_Renderer *renderer){
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
         }
     }
+    if(gameState.currentFragmentIndex>0){
+        SDL_Log("rendering bricks");
+        //180 26
+        SDL_FRect selectFrect = {
+            .x=180,
+            .y=26,
+            .w=8,
+            .h=8,
+        };
+        for(int i = 0;i<gameState.currentFragmentIndex;i++){
+            SDL_FRect destFrect;
+            destFrect.h=(float)gameState.fragmentList[i].h;
+            destFrect.w=(float)gameState.fragmentList[i].w;
+            destFrect.x=(float)(gameState.fragmentList[i].x)-RcameraPos;
+            destFrect.y=(float)(gameState.fragmentList[i].y);
+            destFrect=FRectToFlooredFRect(destFrect);
+            SDL_RenderTexture(renderer,spriteTexture,&selectFrect,&destFrect);
+        }
+    }
 }

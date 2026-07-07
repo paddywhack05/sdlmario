@@ -50,7 +50,11 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
         AddBlockBounce(tile_hit,y,x);
     }
     if(tile_hit->tile_type==BRICKBLOCK){
-        AddBlockBounce(tile_hit,y,x);
+        if(!mario->isBig){
+            AddBlockBounce(tile_hit,y,x);
+        }else{
+            AddBrickFragments(tile_hit,y,x);
+        }
     }
 }
 bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
