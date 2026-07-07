@@ -171,6 +171,17 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
         }
+        if(i==height / 16 -5 && j>70 &&j<85){
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=BRICKBLOCK;
+        newMap[i][j].isFloor=true;
+        newMap[i][j].interactable=true;
+
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=34;
+        newMap[i][j].tile_frect.y=16;
+        }
     }
 }
 tileMap = newMap;
