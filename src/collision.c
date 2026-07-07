@@ -37,8 +37,16 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
         }
 }
 
-void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
+void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
+    int y=yIndex*16, x=xIndex*16;   
     if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK){
+            if(tileMap[yIndex-1][xIndex].tile_type==COIN){
+                incrementCoins(mario);
+                addCoinAnimation(y-16,x+4);
+                mario->score+=200;
+                memset((void *)&tileMap[yIndex-1][xIndex],0,sizeof(meta_tile));
+            }
+        
         if(tile_hit->tile_type==COINQUESTIONBLOCK){
             incrementCoins(mario);
             addCoinAnimation(y-16,x+4);
@@ -54,6 +62,12 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int y,int x){
             AddBlockBounce(tile_hit,y,x);
         }else{
             AddBrickFragments(tile_hit,y,x);
+        }
+        if(tileMap[yIndex-1][xIndex].tile_type==COIN){
+            incrementCoins(mario);
+            addCoinAnimation(y-16,x+4);
+            mario->score+=200;
+            memset((void *)&tileMap[yIndex-1][xIndex],0,sizeof(meta_tile));
         }
     }
 }
@@ -96,7 +110,7 @@ bool headHitCheck(Player *mario,SDL_FPoint headPoint){
             if(headPoint.x > (marioTileX+i)*16 && headPoint.x < (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
             if(headPoint.y > (marioTileY*16)&&headPoint.y < (marioTileY*16)+16){
             if(tileMap[marioTileY][marioTileX+i].interactable){
-                hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16); 
+                hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY),(marioTileX+i)); 
             }
             //hitBlock(mario,&tileMap[marioTileY][marioTileX+i],(marioTileY)*16,(marioTileX+i)*16);
             SDL_Log("head hit");

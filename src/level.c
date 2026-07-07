@@ -84,6 +84,16 @@ for(int i = 0;i<rows;i++){
         newMap[i][j].tile_frect.x=0;
         newMap[i][j].tile_frect.y=16;
         }*/
+       if(i==6&&j>30&&j<40){
+        newMap[i][j].layer=1;
+        newMap[i][j].tile_type=COIN;
+        newMap[i][j].isFloor=false;
+        newMap[i][j].interactable=false;
+        newMap[i][j].tile_frect.w=16;
+        newMap[i][j].tile_frect.h=16;
+        newMap[i][j].tile_frect.x=298;
+        newMap[i][j].tile_frect.y=95;
+       }
        if(i == 7&&j>30&&j<40){
         
         newMap[i][j].layer=1;
