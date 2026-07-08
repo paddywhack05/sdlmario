@@ -143,9 +143,12 @@ void renderMarioSprite(SDL_Renderer *renderer,Player mario){
         .x=0.0,
         .y=0.0,
     };
+    if(!(mario.invincible%2)){
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
+    }
+    //SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);
-    //SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
+    SDL_RenderRect(renderer,&mario.marioEnemyHitbox);
         drawColor(renderer,marioColor);
     //SDL_RenderRect(renderer,&mario_hitboxF);
         drawColor(renderer,greenColor);

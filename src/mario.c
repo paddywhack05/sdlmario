@@ -11,15 +11,18 @@ void marioLoseLife(Player *mario){
 }
 void marioDamage(Player *mario,int enemyIndex){
     if(mario->hasStar){
-        
          //gameState.enemyList[enemyIndex].
+         return;
     }
-    else if(mario->isBig){
+    if(mario->invincible){
+        return;
+    }
+    if(mario->isBig){
         mario->isBig=false;
         mario->w=16;
         mario->h=16;
         mario->y+=mario->h;
-        mario->invincible=160;//make this work on framerule timer
+        mario->invincible=1;//make this work on framerule timer
     }else{
        marioLoseLife(mario);
     }
@@ -43,6 +46,17 @@ void marioPowerUp(Player *mario){
         mario->hasFire=true;
         return;
     }
+}
+void marioInvincibleTick(Player *mario){
+    if(!mario->invincible){
+        return;
+    }
+    if(mario->invincible>=160){
+        mario->invincible=0;
+        return;
+    }
+        mario->invincible++;
+    
 }
 void makeMarioHitbox(Player *mario){
     if(!mario->isBig){

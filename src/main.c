@@ -96,6 +96,7 @@ int main(int argc, char* argv[]){
         updateFlashState();
         if(!gameState.gamePause){
         //collisionCheck(&mario);
+        marioInvincibleTick(&mario);
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
         enemyAI();
