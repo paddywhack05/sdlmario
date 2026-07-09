@@ -31,5 +31,6 @@ void AddBlockBounce(meta_tile *bouncyBlock,int y, int x);
 void AddBrickFragments(meta_tile *brickBlock,int y, int x);
 void addCoinAnimation(int x,int y);
 void marioDeathAnimation(Player *mario);
+void powerUpSpawnAnimation(Enemy *powerUp);
 
 #endif

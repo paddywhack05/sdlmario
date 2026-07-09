@@ -39,7 +39,7 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
 
 void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
     int y=yIndex*16, x=xIndex*16;   
-    if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK){
+    if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK||tile_hit->tile_type==POWERQUESTIONBLOCK){
             if(tileMap[yIndex-1][xIndex].tile_type==COIN){
                 incrementCoins(mario);
                 addCoinAnimation(y-16,x+4);
@@ -51,6 +51,12 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
             incrementCoins(mario);
             addCoinAnimation(y-16,x+4);
             mario->score+=200;
+        }
+        if(tile_hit->tile_type==POWERQUESTIONBLOCK){
+            SpawnPowerUp(mario,yIndex,xIndex);
+            //incrementCoins(mario);
+            //addCoinAnimation(y-16,x+4);
+            //mario->score+=200;
         }
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;

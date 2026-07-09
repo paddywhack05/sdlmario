@@ -176,17 +176,18 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //render meta tiles
     
         //double tilediff=SDL_floor(SDL_fmod(cameraPos,16.0));
+        RenderSprites(renderer,BACKGROUND);
         int tilediff=(int)RcameraPos%16;
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
             //!this is bad
-            if(tileMap[i][j+mapOffSet].tile_type==GOOMBASPAWNER){
+            if(tileMap[i][j+mapOffSet].tile_type==GOOMBA){
                 addEnemy(i,j+mapOffSet);
                 continue;
             }
             SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
-            if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK){
+            if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();
             }
             SDL_FRect tile_f={
@@ -203,7 +204,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     }
 
 
-    RenderSprites(renderer);
+    RenderSprites(renderer,FOREGROUND);
 
     renderMarioSprite(renderer,mario);
     

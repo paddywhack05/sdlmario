@@ -13,9 +13,9 @@ extern int frameRule;
 extern int levelTime;
 typedef struct
 {
-    char name[20];
     int id;
     int health;
+    int layer;
     int state;
     int frames;
     bool mirrored;

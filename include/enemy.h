@@ -10,8 +10,17 @@ enum enemyDirection{
     Enemy_Left=-1,
     Enemy_Right=1,
 };
+enum enemyTexture{
+    MUSHROOM=1,
+    FIREFLOWER,
+};
+enum layer{
+    BACKGROUND,
+    FOREGROUND,
+};
 void addEnemy(int xIndex, int yIndex);
 void stompGoomba(Player *mario,int i);
 void DestroyEnemy(int index);
 void enemyAI();
+void SpawnPowerUp(Player *mario,int tileY, int tileX);
 #endif

@@ -136,6 +136,7 @@ void updateGoomba(){
         mirrored = (mirrored) ? false : true;
     }
     for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].id!=GOOMBA) continue;
         if(goombaUpdate==8){
             gameState.enemyList[i].mirrored = mirrored;
         }
@@ -150,6 +151,26 @@ void updateGoomba(){
         goombaUpdate=0;
     }
     goombaUpdate++;
+}
+
+void powerUpSpawnAnimation(Enemy *powerUp){
+    //4 frames -1 pixel
+    if(powerUp->frames==0){
+        powerUp->y-=4;
+        powerUp->frames++;
+        powerUp->hitBox.y=powerUp->y;
+        return;
+    }
+    if(powerUp->frames%4==0){
+        powerUp->y--;
+        powerUp->hitBox.y=powerUp->y;
+    }
+    powerUp->frames++;
+    if(/*SDL_floor(SDL_fmod(powerUp->y,16))*/(int)powerUp->y % 16==0){
+        SDL_Log("powerup animation over");
+        powerUp->state=ALIVE;
+        powerUp->layer=FOREGROUND;
+    }
 }
 
 void getSpriteState(){
@@ -352,7 +373,7 @@ void AddBrickFragments(meta_tile *brickBlock,int y, int x){
 }
 void animateTheBlock(){
 
-        SDL_Log("animatingg a block");
+        //SDL_Log("animatingg a block");
     gameState.bouncingBlock.frames++;
     if(gameState.bouncingBlock.frames==1||gameState.bouncingBlock.frames==4||gameState.bouncingBlock.frames==6){
         gameState.bouncingBlock.yOffset-=1;

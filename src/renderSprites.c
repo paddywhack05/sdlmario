@@ -7,10 +7,16 @@
 #include"../include/rendering.h"
 #include "../include/renderSprites.h"
 #include "../include/textures.h"
+#include "../include/enemy.h"
 
-void RenderSprites(SDL_Renderer *renderer){
+void RenderSprites(SDL_Renderer *renderer,int layer){
     if(gameState.currentEnemyIndex>0){
         for(int i = 0; i<gameState.currentEnemyIndex;i++){
+            if(gameState.enemyList[i].layer!=layer) continue;
+            SDL_Texture *texture = enemyTexture;
+            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+                texture = spriteTexture;
+            }
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
             hitbox.x-=RcameraPos;
             SDL_FRect destFrect;
@@ -23,14 +29,18 @@ void RenderSprites(SDL_Renderer *renderer){
                 .x=0.0,
                 .y=0.0,
             };
-            SDL_RenderTextureRotated(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect,0.0,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            bool success = SDL_RenderTextureRotated(renderer,texture,&gameState.enemyList[i].selectFrect,&destFrect,0.0,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            if(!success){
+                SDL_Log("%s",SDL_GetError());
+            }
             drawColor(renderer,greenColor);
             SDL_RenderRect(renderer,&hitbox);
             //SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
     }
+    if(layer==BACKGROUND) return;
     if(gameState.bouncingBlock.tile_pointer!=NULL){
-            SDL_Log("rendering a block");
+            //SDL_Log("rendering a block");
         SDL_FRect dstFrect;
         dstFrect.h=16;
         dstFrect.w=16;
@@ -40,7 +50,7 @@ void RenderSprites(SDL_Renderer *renderer){
         SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
     }
     if(gameState.currentSpriteIndex>0){
-        SDL_Log("render the coin animation");
+        //SDL_Log("render the coin animation");
         for(int i = 0;i<gameState.currentSpriteIndex;i++){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.tempSprites[i].selectFrect.h;

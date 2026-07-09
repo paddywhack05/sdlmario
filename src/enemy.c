@@ -1,12 +1,15 @@
 #include "../include/enemy.h"
 #include "../include/game.h"
 #include "../include/camera.h"
+#include "../include/animation.h"
 void addEnemy(int yIndex, int xIndex){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
     if(gameState.currentEnemyIndex>4){
         return;
     }
     Enemy enemy ={
+        .id=tileMap[yIndex][xIndex].tile_type,
+        .layer = FOREGROUND,
         .x=(float)(xIndex*16),
         .y=(float)yIndex*16,
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
@@ -26,6 +29,7 @@ void addEnemy(int yIndex, int xIndex){
 }
 void stompGoomba(Player *mario,int index){
     //42
+    //should add check to make sure it a goomba but not doing it is too funny
     mario->ySpeed = -4;
     gameState.enemyList[index].frames=0;
     gameState.enemyList[index].state=DEAD;
@@ -85,6 +89,7 @@ void enemyCollision(Enemy *enemy){
 void moveEnemy(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
         //enemyCollision(&gameState.enemyList[i]);
+        if(gameState.enemyList[i].id!=GOOMBA) continue;
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             //enemyCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
@@ -96,6 +101,80 @@ void moveEnemy(){
         }
     }
 }
+meta_tile* powerUpPointer;
+int powerUpIndex;
+void PowerUpAi(){
+
+    SDL_Log("powerUp index %d",powerUpIndex);
+    if(powerUpPointer == gameState.bouncingBlock.tile_pointer){
+        return;
+    }
+    SDL_Log("power pointer %p",powerUpPointer);
+    gameState.enemyList[powerUpIndex].w=16;
+    gameState.enemyList[powerUpIndex].h=16;
+    //gameState.enemyList[powerUpIndex].frames=0;
+    if(gameState.enemyList[powerUpIndex].state==DEAD){
+        powerUpSpawnAnimation(&gameState.enemyList[powerUpIndex]);
+        return;
+    }
+    if(gameState.enemyList[powerUpIndex].id==MUSHROOM){
+        gameState.enemyList[powerUpIndex].x += gameState.enemyList[powerUpIndex].direction;
+        gameState.enemyList[powerUpIndex].hitBox.x = gameState.enemyList[powerUpIndex].x+2;
+    }
+   // gameState.enemyList[powerUpIndex].x += gameState.enemyList[powerUpIndex].direction;
+
+
+}
+void SpawnPowerUp(Player *mario,int tileY, int tileX){
+    SDL_Log("spawning");
+    for(int i = 0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+            SDL_Log("Destroying enemy");
+            DestroyEnemy(i);
+            powerUpPointer=NULL;
+            powerUpIndex=-1;
+        }
+    }
+    SDL_FRect select_frect = {
+        .w=16,
+        .h=16,
+        .x=0,
+        .y=8,
+    };
+    gameState.enemyList[gameState.currentEnemyIndex].id=MUSHROOM;
+    if(mario->isBig){
+        gameState.enemyList[gameState.currentEnemyIndex].id=FIREFLOWER;
+        select_frect.w=16;
+        select_frect.h=16;
+        select_frect.x=32;
+        select_frect.y=8;
+    
+    }
+
+    gameState.enemyList[gameState.currentEnemyIndex].selectFrect=select_frect;
+    gameState.enemyList[gameState.currentEnemyIndex].layer=BACKGROUND;
+    gameState.enemyList[gameState.currentEnemyIndex].w=0;
+    gameState.enemyList[gameState.currentEnemyIndex].h=0;
+    gameState.enemyList[gameState.currentEnemyIndex].x=tileX*16;
+    gameState.enemyList[gameState.currentEnemyIndex].y=tileY*16;
+
+    SDL_FRect hitBox={
+        .w=13,
+        .h=13,
+        .x=gameState.enemyList[gameState.currentEnemyIndex].x+2,
+        .y=gameState.enemyList[gameState.currentEnemyIndex].y,
+    };
+    gameState.enemyList[gameState.currentEnemyIndex].hitBox=hitBox;
+
+    gameState.enemyList[gameState.currentEnemyIndex].mirrored=false;
+    gameState.enemyList[gameState.currentEnemyIndex].state=DEAD;
+    gameState.enemyList[gameState.currentEnemyIndex].direction=Enemy_Right;
+
+    powerUpPointer=&tileMap[tileY][tileX];
+    powerUpIndex=gameState.currentEnemyIndex;
+    gameState.currentEnemyIndex++;
+}
 void enemyAI(){
     moveEnemy();
+    PowerUpAi();
 }
