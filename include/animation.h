@@ -10,6 +10,7 @@ enum marioAnimation{
     JUMPING,
     DIENG,
     CROUCHED=6,
+    THROWING,
 };
 enum coinAnimation{
     FLASHDEFAULT,

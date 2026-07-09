@@ -276,12 +276,13 @@ void checkEnemyCollision(Player *mario){
         if(mHitbox.x < eHitbox.x + eHitbox.w && mHitbox.x + mHitbox.w > eHitbox.x){
             if(mHitbox.y < eHitbox.y + eHitbox.h && mHitbox.y + mHitbox.h > eHitbox.y){
                 SDL_Log("Intersection");
-                if(mario->grounded){
+                marioCollision(mario,i);
+                /*if(mario->grounded){
                     SDL_Log("mario died");
                     marioDamage(mario,i);
                 }else if(mario->ySpeed>0){
-                    stompGoomba(mario,i);
-                }
+                    marioCollision(mario,i);
+                }*/
             }
         }
     }

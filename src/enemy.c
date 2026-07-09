@@ -2,6 +2,7 @@
 #include "../include/game.h"
 #include "../include/camera.h"
 #include "../include/animation.h"
+#include "../include/mario.h"
 void addEnemy(int yIndex, int xIndex){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
     if(gameState.currentEnemyIndex>4){
@@ -27,13 +28,32 @@ void addEnemy(int yIndex, int xIndex){
     gameState.currentEnemyIndex++;
 
 }
-void stompGoomba(Player *mario,int index){
-    //42
-    //should add check to make sure it a goomba but not doing it is too funny
+void stompEnemy(Player *mario,int index){
     mario->ySpeed = -4;
     gameState.enemyList[index].frames=0;
-    gameState.enemyList[index].state=DEAD;
+    gameState.enemyList[index].state=DEAD;//this should trigger a timer that deletes the enemy but sometimes its weird
     gameState.enemyList[index].selectFrect.x=32;
+}
+void marioCollision(Player *mario,int index){
+
+    //42
+    //should add check to make sure it a goomba but not doing it is too funny
+    if(gameState.enemyList[index].id==GOOMBA){
+        if(mario->grounded){
+            SDL_Log("mario damage");
+            marioDamage(mario,index);
+            return;
+        }
+
+        if(mario->ySpeed>0){
+            stompEnemy(mario,index);
+            return;
+        }
+    }
+    if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
+        marioPowerUp(mario);
+        DestroyEnemy(index);
+    }
 }
 void fillEnemyGaps(int removedIndex){
     if(removedIndex==gameState.currentEnemyIndex-1||gameState.currentEnemyIndex-1==0){
@@ -104,8 +124,13 @@ void moveEnemy(){
 meta_tile* powerUpPointer;
 int powerUpIndex;
 void PowerUpAi(){
-
-    SDL_Log("powerUp index %d",powerUpIndex);
+    if(powerUpIndex==-1){
+        return;
+    }
+    if(gameState.enemyList[powerUpIndex].id!=MUSHROOM&&gameState.enemyList[powerUpIndex].id!=FIREFLOWER){
+        powerUpPointer=NULL;
+        powerUpIndex=-1;
+    }
     if(powerUpPointer == gameState.bouncingBlock.tile_pointer){
         return;
     }

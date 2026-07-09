@@ -43,6 +43,7 @@ void endRenderer(SDL_Renderer *renderer){
 
 SDL_FRect getMarioSprite(Player mario){
     int offsetX=0;
+    int offsetY=0;
     SDL_FRect marioSprite;
     if(!mario.isBig){
         marioSprite=baseMarioSprite;
@@ -110,7 +111,49 @@ SDL_FRect getMarioSprite(Player mario){
         //}
         return marioSprite;
     }else{
+        marioSprite.x=6;
+        marioSprite.y=101;
+        marioSprite.w=16;
+        marioSprite.h=32;
+        switch (mario.animationState)
+        {
+        case IDLE:
 
+        break;
+        case JUMPING:
+            offsetX=127;
+            offsetY=-5;
+        break;
+        case RUN1:
+            offsetX=42;
+            offsetY=0;
+        break;
+        case RUN2:
+            offsetX=64;
+            offsetY=-3;
+        break;
+        case RUN3:
+            offsetX=85;
+            offsetY=-4;
+        break;
+        case SLOWING:
+            offsetX=106;
+            offsetY=-4;
+        break;
+        case CROUCHED:
+            offsetX=150;
+            offsetY=-6;
+        break;
+        case THROWING:
+            offsetX=22;
+        break;
+        }
+        marioSprite.x += offsetX;//marioSprite.x+(marioSprite.w*mario.animationState)+(6*mario.animationState)+offsetX;//offsetX
+        marioSprite.y+=offsetY;
+        //if(mario.animationState>3){
+        //    marioSprite.y = marioSprite.y-1;        
+        //}
+        return marioSprite;
     }
     /*if(mario.grounded==false){
         marioSprite->x = marioSprite->x+(baseMarioSprite.w*mario.animationState)+3;//+84;

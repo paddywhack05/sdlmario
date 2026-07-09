@@ -70,6 +70,12 @@ void makeMarioHitbox(Player *mario){
         mario->marioEnemyHitbox.w=12;
         mario->marioEnemyHitbox.h=24;
     }
+    if(mario->crouched){
+        mario->marioEnemyHitbox.y=mario->y+20;
+        mario->marioEnemyHitbox.h=12;
+    }
+        
+    
 }
 int getMarioPoints(Player *mario,SDL_FPoint *pointArray){
     SDL_FPoint headPoint;

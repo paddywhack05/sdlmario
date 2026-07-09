@@ -19,7 +19,7 @@ enum layer{
     FOREGROUND,
 };
 void addEnemy(int xIndex, int yIndex);
-void stompGoomba(Player *mario,int i);
+void marioCollision(Player *mario,int index);
 void DestroyEnemy(int index);
 void enemyAI();
 void SpawnPowerUp(Player *mario,int tileY, int tileX);
