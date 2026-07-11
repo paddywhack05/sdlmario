@@ -195,6 +195,7 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                         }else{
                             mario->x-=subpixel*6;
                         }*/
+                       cameraLock=16;
                        numPush++;
                     }
                 }
@@ -202,6 +203,7 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                     if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
                         mario->xSpeed=0;
                         pushOut(mario,1);
+                       cameraLock=16;
                         numPush++;
                     }
 

@@ -58,6 +58,8 @@ void manageInput(Player *mario,const bool *state){
         }
         //mario->x = mario->x-cameraPos;
         inputScancode = SDL_SCANCODE_D;
+    }else{
+        cameraLock=0;
     }
     if(state[SDL_SCANCODE_A] == true){
         if(mario->crouched&&mario->grounded){
@@ -118,7 +120,8 @@ void manageInput(Player *mario,const bool *state){
     //SDL_Log("jump end");
     //jumping = (mario->grounded) ? false : true;
    }
-    if(mario->x>=width/2&&mario->xSpeed>0){
+   if(!cameraLock){
+        if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;
         RcameraPos=SDL_floor(cameraPos);
         mario->x -= mario->xSpeed;
@@ -127,6 +130,9 @@ void manageInput(Player *mario,const bool *state){
         RcameraPos=SDL_floor(cameraPos);
         mario->x -= mario->xSpeed/2;
     }
+   }else {
+    cameraLock--;
+   }
     speedCheck(mario,speedAdded);
     friction(mario);
     updateMapOffSet();

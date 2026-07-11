@@ -3,5 +3,6 @@
 extern float cameraPos;
 extern float RcameraPos;
 extern int mapOffSet;
+extern int cameraLock;
 void updateMapOffSet();
 #endif
