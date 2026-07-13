@@ -145,12 +145,7 @@ void manageInput(Player *mario,const bool *state){
 }
 void acclerate(Player *mario,float speedAdded){
     float nextpos = mario->x+mario->xSpeed;
-    if(nextpos+mario->w<256&&nextpos>0){
     mario->x+=mario->xSpeed;
-    }else{
-        mario->x = (mario->x > 239) ?256-mario->w : 0;
-        mario->xSpeed = 0;
-    }
     //collisionCheck(mario);
     //groundCheck(mario);
     //bumpCheck(mario);

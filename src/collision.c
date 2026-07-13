@@ -304,6 +304,10 @@ void checkEnemyCollision(Player *mario){
 
 void collisionCheck(Player *mario){
     //int pointArrSize = getMarioPoints(mario,&pointArray);
+    if(mario->x+cameraPos<cameraPos){
+        mario->xSpeed=0;
+        mario->x=0;
+    }
     int pointArrSize = setPoints(mario);
     if(pointArrSize==5){
     groundCheck(mario,pointArray[3],pointArray[4]);
