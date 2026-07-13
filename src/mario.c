@@ -40,6 +40,7 @@ void marioPowerUp(Player *mario){
         mario->isBig=true;
         mario->w=16;
         mario->h=32;
+        mario->y-=16;
         return;
     }
     if(mario->isBig){
