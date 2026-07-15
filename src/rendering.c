@@ -186,8 +186,12 @@ void renderMarioSprite(SDL_Renderer *renderer,Player mario){
         .x=0.0,
         .y=0.0,
     };
+    bool marioMirror = mario.mirrored;
     if(!(mario.invincible%2)){
-    SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
+        if(mario.animationState==SLOWING && mario.hasFire){
+            marioMirror = !marioMirror;
+        }
+    SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)marioMirror);
     }
     //SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);
     drawColor(renderer,greenColor);

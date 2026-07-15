@@ -184,8 +184,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                 if(leftShoulderPoint.x > (float)mpx && leftShoulderPoint.x < (float)mpx + 16 /*|| rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16*/){
                     if(leftShoulderPoint.y > mpy && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
                         SDL_Log("collision x speed:%f",mario->xSpeed);
-                        //mario->x=SDL_floor(mario->x);
                         pushOut(mario,0);
+                        //mario->x=SDL_flo(mario->x);
                         mario->xSpeed=0;
                         //mario->x=SDL_floor(mario->x);
                          SDL_Log("after x %f , mpx %d",leftShoulderPoint.x,mpx);
@@ -210,8 +210,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                     if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
                         mario->xSpeed=0;
                         SDL_Log("before x %f",mario->x);
+                        mario->x=SDL_floor(mario->x);
                         pushOut(mario,1);
-                        //mario->x=SDL_floor(mario->x);
                         SDL_Log("after x %f",mario->x);
                        cameraLock=16;
                         numPush++;

@@ -49,8 +49,9 @@ void manageInput(Player *mario,const bool *state){
             mario->crouched=false;
         }else{
             if(mario->xSpeed<0){
-            speedAdded+=subsubpixel*12/*subpixel*/;
-            mario->xSpeed+=subsubpixel*12/*subpixel*/;
+            speedAdded+=subsubpixel*24/*subpixel*/;
+            mario->xSpeed+=subsubpixel*24/*subpixel*/;
+            //friction(mario);
         }else{
             speedAdded+=subsubpixel*12;
             mario->xSpeed+=subsubpixel*12;
@@ -68,15 +69,16 @@ void manageInput(Player *mario,const bool *state){
             mario->crouched=false;
         
         }else{
-            speedAdded-=subsubpixel*12;
-            mario->xSpeed-=subsubpixel*12;
-        /*if(mario->xSpeed>0){
-            speedAdded-=subsubpixel*12;
-            mario->xSpeed-=subsubpixel*12;
-        }else{
+          //  speedAdded-=subsubpixel*12;
+          //  mario->xSpeed-=subsubpixel*12;
+        if(mario->xSpeed>0){
             speedAdded-=subsubpixel*24;
             mario->xSpeed-=subsubpixel*24;
-        }*/
+            //friction(mario);
+        }else{
+            speedAdded-=subsubpixel*12;
+            mario->xSpeed-=subsubpixel*12;
+        }
         }
         //mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
