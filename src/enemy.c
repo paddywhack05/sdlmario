@@ -11,6 +11,8 @@ void addEnemy(int yIndex, int xIndex){
     Enemy enemy ={
         .id=tileMap[yIndex][xIndex].tile_type,
         .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=0,
         .x=(float)(xIndex*16),
         .y=(float)yIndex*16,
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
@@ -80,7 +82,7 @@ void enemyCollision(Enemy *enemy){
     //int etx = enemyTileX*16;
     //int ety = enemyTileY*16;
     for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
-
+    if(enemyTileY>14)continue;
         if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
         int etx = (enemyTileX+i)*16;
         int ety = (enemyTileY)*16;
@@ -109,7 +111,10 @@ void enemyCollision(Enemy *enemy){
 void moveEnemy(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
         //enemyCollision(&gameState.enemyList[i]);
-        if(gameState.enemyList[i].id!=GOOMBA) continue;
+        if(gameState.enemyList[i].id!=GOOMBA){
+            enemyCollision(&gameState.enemyList[i]);
+            continue;
+        }
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             //enemyCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
@@ -121,6 +126,59 @@ void moveEnemy(){
         }
     }
 }
+
+void enemyGravity(){
+    for(int i=0;i<gameState.currentEnemyIndex;i++){
+         //SDL_Log("gravity enemy");
+        int enemyTileX = (int)SDL_floor((gameState.enemyList[i].x / 16.0));
+        int enemyTileY = (int)SDL_floor((gameState.enemyList[i].y+gameState.enemyList[i].h) / 16.0);
+        //SDL_Log("ety %d",enemyTileY);
+        Enemy *enemy = &gameState.enemyList[i];
+        if(enemyTileY>14||enemy->layer==BACKGROUND){
+            continue;
+        }
+        gameState.enemyList[i].grounded=false;
+        SDL_FPoint centerPoint;
+        centerPoint.x=gameState.enemyList[i].x+(gameState.enemyList[i].w/2);
+        centerPoint.y=gameState.enemyList[i].y+gameState.enemyList[i].h;
+        //SDL_Log("%d center Point,x:%f,Y:%f",i,centerPoint.x,centerPoint.y);
+        for(int j = -2;j<3;j++){
+        if(tileMap[enemyTileY][enemyTileX+j].isFloor){
+            //SDL_Log("floor block %d",j);
+            //SDL_Log("floor");
+            //enemy->y=enemyTileY*16-enemy->w+1;
+            if(centerPoint.x>=(enemyTileX+j)*16&&centerPoint.x<=(enemyTileX+j)*16+16){
+               // enemy->y=enemyTileY*16-enemy->h+1;
+                SDL_Log("the x is right %f",centerPoint.x);
+                //SDL_Log("ENEMY TILE Y:%d",enemyTileY*16);
+                if(centerPoint.y >= (enemyTileY*16)&&centerPoint.y<=(enemyTileY*16)+16){
+                //SDL_Log("the y is right %f",centerPoint.y);
+                    //SDL_Log("touching Ground");
+                    enemy->grounded=true;
+                    gameState.enemyList[i].ySpeed=0;
+                    float offset = enemy->hitBox.y-enemy->y;
+                    enemy->y=(enemyTileY*16)-enemy->h+1;
+                    enemy->hitBox.y=enemy->y+offset;
+                    //SDL_Log("grounded");
+                }
+
+            }
+        }
+    }
+    if(gameState.enemyList[i].grounded==false){
+        SDL_Log("not grounded %d",i);
+        gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
+        gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
+        if(gameState.enemyList[i].ySpeed>=4){
+            gameState.enemyList[i].ySpeed=4;
+            continue;
+        }
+        gameState.enemyList[i].ySpeed+=0.4375;
+    }
+    }
+
+}
+
 meta_tile* powerUpPointer;
 int powerUpIndex;
 void PowerUpAi(){
@@ -134,7 +192,7 @@ void PowerUpAi(){
     if(powerUpPointer == gameState.bouncingBlock.tile_pointer){
         return;
     }
-    SDL_Log("power pointer %p",powerUpPointer);
+    //SDL_Log("power pointer %p",powerUpPointer);
     gameState.enemyList[powerUpIndex].w=16;
     gameState.enemyList[powerUpIndex].h=16;
     //gameState.enemyList[powerUpIndex].frames=0;
@@ -182,6 +240,8 @@ void SpawnPowerUp(Player *mario,int tileY, int tileX){
     gameState.enemyList[gameState.currentEnemyIndex].h=0;
     gameState.enemyList[gameState.currentEnemyIndex].x=tileX*16;
     gameState.enemyList[gameState.currentEnemyIndex].y=tileY*16;
+    gameState.enemyList[gameState.currentEnemyIndex].xSpeed=0;
+    gameState.enemyList[gameState.currentEnemyIndex].ySpeed=0;
 
     SDL_FRect hitBox={
         .w=13,
@@ -202,4 +262,5 @@ void SpawnPowerUp(Player *mario,int tileY, int tileX){
 void enemyAI(){
     moveEnemy();
     PowerUpAi();
+    enemyGravity();
 }

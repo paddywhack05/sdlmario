@@ -21,6 +21,8 @@ typedef struct
     bool mirrored;
     int direction;
     bool grounded;
+    float ySpeed;
+    float xSpeed;
     float x;
     float y;
     float w;
