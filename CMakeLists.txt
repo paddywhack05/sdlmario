@@ -19,6 +19,7 @@ add_executable(
                 src/main.c src/animation.c src/camera.c src/collision.c 
                 src/enemy.c src/game.c src/level.c src/marioMovement.c src/rendering.c 
                 src/renderSprites.c src/textures.c src/ui.c src/mario.c
+                src/power.c
 )
 #add all headers to include
 target_include_directories(${PROJECT_NAME} PRIVATE include)

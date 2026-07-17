@@ -9,6 +9,7 @@
 #include "../include/collision.h"
 #include "../include/enemy.h"
 #include "../include/mario.h"
+#include "../include/power.h"
 const int targetFps = 60;
 const int DELAY = 1000 / targetFps;
 int main(int argc, char* argv[]){
@@ -100,6 +101,7 @@ int main(int argc, char* argv[]){
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
         enemyAI();
+        FireBallAi();
         //collisionCheck(&mario);
         }
         updateAnimations();

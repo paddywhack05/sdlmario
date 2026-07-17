@@ -149,7 +149,7 @@ void enemyGravity(){
             //enemy->y=enemyTileY*16-enemy->w+1;
             if(centerPoint.x>=(enemyTileX+j)*16&&centerPoint.x<=(enemyTileX+j)*16+16){
                // enemy->y=enemyTileY*16-enemy->h+1;
-                SDL_Log("the x is right %f",centerPoint.x);
+                //SDL_Log("the x is right %f",centerPoint.x);
                 //SDL_Log("ENEMY TILE Y:%d",enemyTileY*16);
                 if(centerPoint.y >= (enemyTileY*16)&&centerPoint.y<=(enemyTileY*16)+16){
                 //SDL_Log("the y is right %f",centerPoint.y);

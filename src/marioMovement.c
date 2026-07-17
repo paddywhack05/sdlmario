@@ -4,6 +4,7 @@
 #include "../include/animation.h"
 #include "../include/camera.h"
 #include "../include/collision.h"
+#include "../include/power.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
 void positionCheck(Player *mario);
@@ -109,6 +110,18 @@ void manageInput(Player *mario,const bool *state){
         framesJumpHeld=0;
         canincrease=false;
         jumpExpired=false;
+    }
+    static bool firePressed=false;
+    if(state[SDL_SCANCODE_E]==true&&mario->hasFire){
+        if(!firePressed){
+            bool success = spawnFireBall(mario);
+            if(success){
+                mario->animationState=THROWING;
+            }
+            firePressed=true;
+        }
+    }else{
+        firePressed=false;
     }
     /*    if(mario->x>=width/2&&mario->xSpeed>0){
         cameraPos+=mario->xSpeed;

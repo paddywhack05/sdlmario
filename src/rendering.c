@@ -255,6 +255,8 @@ void renderGame(SDL_Renderer *renderer,Player mario){
 
     renderMarioSprite(renderer,mario);
     
+    renderFireBalls(renderer);
+    
     //no green border
     drawColor(renderer,tileColor);
     renderUI(renderer,&mario);

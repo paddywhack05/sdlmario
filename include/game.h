@@ -70,6 +70,8 @@ typedef struct
 {
     int state;
     int frames;
+    int rotation;
+    int direction;
     float x;
     float y;
     float xSpeed;
@@ -110,9 +112,11 @@ typedef struct
     int currentEnemyIndex;
     int currentSpriteIndex;
     int currentFragmentIndex;
+    int currentFireBallIndex;
     Enemy enemyList[5];
     tempSprite tempSprites[3];
     brickFragments fragmentList[8];
+    fireBall fireBalls[2];
     BouncyBlock bouncingBlock;
 
 }game_t;
