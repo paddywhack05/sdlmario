@@ -27,10 +27,10 @@ bool spawnFireBall(Player *mario){
         gameState.fireBalls[gameState.currentFireBallIndex].h=8;
         gameState.fireBalls[gameState.currentFireBallIndex].ySpeed=4;
         if(mario->mirrored){
-            gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+RcameraPos-6;
+            gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+RcameraPos;
             gameState.fireBalls[gameState.currentFireBallIndex].direction=-4;
         }else{
-            gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+mario->w+RcameraPos;
+            gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+8+RcameraPos;//idk why adding with is further right than than the mario->x is left
             gameState.fireBalls[gameState.currentFireBallIndex].direction=4;
         }
         gameState.fireBalls[gameState.currentFireBallIndex].xSpeed=gameState.fireBalls[gameState.currentFireBallIndex].direction;
@@ -112,6 +112,9 @@ void fireBallCollision(){
 }
     for(int j=0;j<gameState.currentEnemyIndex;j++){
         //if(enemy==&gameState.enemyList[i]) continue;
+        if(gameState.enemyList[j].id==FIREFLOWER||gameState.enemyList[j].id==MUSHROOM){
+            continue;
+        }
         if(fireball->x < gameState.enemyList[j].hitBox.x + gameState.enemyList[j].hitBox.w && fireball->x + fireball->w > gameState.enemyList[j].hitBox.x){
             if(fireball->y < gameState.enemyList[j].hitBox.y + gameState.enemyList[j].hitBox.h && fireball->y + fireball->h > gameState.enemyList[j].hitBox.y){
                 DestroyEnemy(j);

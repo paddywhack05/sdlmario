@@ -11,7 +11,7 @@
 #include "../include/mario.h"
 #include "../include/power.h"
 const int targetFps = 60;
-const int DELAY = 1000 / targetFps;
+const int DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -59,7 +59,8 @@ int main(int argc, char* argv[]){
     marioPowerUp(&mario);
     bool spinLock=false;
     while (running) {
-        startTicks=SDL_GetTicks();
+        //startTicks=SDL_GetTicks();
+        startTicks=SDL_GetTicksNS();
         while(SDL_PollEvent(&event)){
             switch(event.type){
             case SDL_EVENT_QUIT:
@@ -128,10 +129,11 @@ int main(int argc, char* argv[]){
             SDL_RenderPresent(renderer);
             SDL_UpdateWindowSurface(window);
             SDL_SetRenderTarget(renderer,windowTexture);
-            ticksElapsed=SDL_GetTicks()-startTicks;
+            ticksElapsed=SDL_GetTicksNS()-startTicks;
             //delays if frame is done before rendering
             if(DELAY > ticksElapsed){
-            SDL_Delay(DELAY-ticksElapsed);
+            //SDL_Delay(DELAY-ticksElapsed);
+            SDL_DelayPrecise(DELAY-ticksElapsed);
             }else{
                 //SDL_Log("frame stutter");
             }

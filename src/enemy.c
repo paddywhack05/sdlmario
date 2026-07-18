@@ -195,6 +195,18 @@ void PowerUpAi(){
     //SDL_Log("power pointer %p",powerUpPointer);
     gameState.enemyList[powerUpIndex].w=16;
     gameState.enemyList[powerUpIndex].h=16;
+    //spaghetti animation not in animation.c but no loop
+    if(gameState.enemyList[powerUpIndex].id==FIREFLOWER){
+        if(gameState.enemyList[powerUpIndex].frames%2==0){
+        gameState.enemyList[powerUpIndex].selectFrect.x = (gameState.enemyList[powerUpIndex].selectFrect.x==86) ? 32 : gameState.enemyList[powerUpIndex].selectFrect.x + 18;
+        }
+        if(gameState.enemyList[powerUpIndex].state==ALIVE){
+            gameState.enemyList[powerUpIndex].frames++;
+        }
+        //gameState.enemyList[powerUpIndex].selectFrect = (gameState.enemyList[powerUpIndex].)
+        //86 max selectFrect X
+        //gameState.enemyList[powerUpIndex].state
+    }
     //gameState.enemyList[powerUpIndex].frames=0;
     if(gameState.enemyList[powerUpIndex].state==DEAD){
         powerUpSpawnAnimation(&gameState.enemyList[powerUpIndex]);
