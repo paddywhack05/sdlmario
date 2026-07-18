@@ -3,4 +3,5 @@
 #include"game.h"
 bool spawnFireBall(Player *mario);
 void FireBallAi();
+void destroyFireball(int index);
 #endif

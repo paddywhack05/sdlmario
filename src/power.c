@@ -2,7 +2,16 @@
 #include "../include/enemy.h"
 #include "../include/power.h"
 #include "../include/camera.h"
+#include "../include/constants.h"
+#include "../include/animation.h"
 void fireBallCollision();
+void destroyFireball(int index){
+    memset(&gameState.fireBalls[index],0,sizeof(fireBall));
+    if(gameState.currentFireBallIndex==2&&index==0){
+        gameState.fireBalls[0]=gameState.fireBalls[1];
+    }
+    gameState.currentFireBallIndex--;
+}
 bool spawnFireBall(Player *mario){
     SDL_Log("running");
     if(gameState.currentFireBallIndex>=2){
@@ -16,12 +25,13 @@ bool spawnFireBall(Player *mario){
         gameState.fireBalls[gameState.currentFireBallIndex].frames=1;
         gameState.fireBalls[gameState.currentFireBallIndex].w=8;
         gameState.fireBalls[gameState.currentFireBallIndex].h=8;
+        gameState.fireBalls[gameState.currentFireBallIndex].ySpeed=4;
         if(mario->mirrored){
             gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+RcameraPos-6;
-            gameState.fireBalls[gameState.currentFireBallIndex].direction=Enemy_Left;
+            gameState.fireBalls[gameState.currentFireBallIndex].direction=-4;
         }else{
             gameState.fireBalls[gameState.currentFireBallIndex].x=mario->x+mario->w+RcameraPos;
-            gameState.fireBalls[gameState.currentFireBallIndex].direction=Enemy_Right;
+            gameState.fireBalls[gameState.currentFireBallIndex].direction=4;
         }
         gameState.fireBalls[gameState.currentFireBallIndex].xSpeed=gameState.fireBalls[gameState.currentFireBallIndex].direction;
         gameState.fireBalls[gameState.currentFireBallIndex].y=mario->y+4;
@@ -41,15 +51,34 @@ bool spawnFireBall(Player *mario){
     }*/
 }
 void FireBallAi(){
+    for(int a=0;a<gameState.currentFireBallIndex;a++){
+            if(gameState.fireBalls[a].w==16){continue;}
+        if(gameState.fireBalls[a].x>cameraPos+width+20||gameState.fireBalls[a].x<cameraPos-20){
+            destroyFireball(a);
+        }
+    }
     for(int i = 0;i<gameState.currentFireBallIndex;i++){
+        if(gameState.fireBalls[i].w==16){
+            continue;
+        }
+        gameState.fireBalls[i].frames++;
+        if(gameState.fireBalls[i].frames%4==0){
+            gameState.fireBalls[i].rotation = (gameState.fireBalls[i].rotation==3) ? 0 : gameState.fireBalls[i].rotation+1;
+        }
         gameState.fireBalls[i].x+=gameState.fireBalls[i].xSpeed;
         gameState.fireBalls[i].y+=gameState.fireBalls[i].ySpeed;
+        if(gameState.fireBalls[i].ySpeed<4){
+            gameState.fireBalls[i].ySpeed+=0.5;
+        }else{
+            gameState.fireBalls[i].ySpeed=4;
+        }
     }
     fireBallCollision();
 }
 void fireBallCollision(){
     for(int i = 0;i<gameState.currentFireBallIndex;i++){
     fireBall *fireball = &gameState.fireBalls[i];
+    if(fireball->w==16){continue;}
     //for(){
 
     //}
@@ -58,23 +87,35 @@ void fireBallCollision(){
     //int etx = fireBallTileX*16;
     //int ety = fireBallTileY*16;
     for(int a =-2;a<2;a++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
-    if(fireBallTileY>14)continue;
-        if(!tileMap[fireBallTileY][fireBallTileX+a].isFloor) continue;
+        for(int y = -2;y<2;y++){
+
+        
+    if(fireBallTileY+y>14||fireBallTileY+y<0)continue;
+        if(!tileMap[fireBallTileY+y][fireBallTileX+a].isFloor) continue;
         int ftx = (fireBallTileX+a)*16;
-        int fty = (fireBallTileY)*16;
-
+        int fty = (fireBallTileY+y)*16;
+        
         if(fireball->x < ftx + 16 && fireball->x + fireball->w > ftx){
-            if(fireball->y < fty + 16 && fireball->y + fireball->h > fty){
-
+            SDL_Log("good x");
+            if(fireball->y < fty+16 && fireball->y + fireball->h > fty){
+                if(fireball->y>fty+3){
+                    AddFireBallExplosion(i);
+                    //destroyFireball(i);
+                    return;
+                }
+                SDL_Log("good x");
+                fireball->ySpeed=-4;
                 return;
             }
         }
     }
+}
     for(int j=0;j<gameState.currentEnemyIndex;j++){
         //if(enemy==&gameState.enemyList[i]) continue;
         if(fireball->x < gameState.enemyList[j].hitBox.x + gameState.enemyList[j].hitBox.w && fireball->x + fireball->w > gameState.enemyList[j].hitBox.x){
             if(fireball->y < gameState.enemyList[j].hitBox.y + gameState.enemyList[j].hitBox.h && fireball->y + fireball->h > gameState.enemyList[j].hitBox.y){
                 DestroyEnemy(j);
+                AddFireBallExplosion(i);
                 return; 
             }
         }

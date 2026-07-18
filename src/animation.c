@@ -4,15 +4,26 @@
 #include "../include/enemy.h"
 #include "../include/camera.h"
 #include "../include/constants.h"
+#include "../include/power.h"
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
+int throwing=0;
+void throwingAnimation(){
+    throwing=8;
+}
+
+
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState){
     if(mario->crouched/*&&(!keyboardState[SDL_SCANCODE_D] &&!keyboardState[SDL_SCANCODE_A]&&!keyboardState[SDL_SCANCODE_W])*/){
         mario->animationState=CROUCHED;
         return;
     }
-    
+    if(throwing){
+        mario->animationState=THROWING;
+        throwing--;
+        return;
+    }
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
         runFrame=0;
@@ -406,6 +417,49 @@ void fillFragmentGaps(){
     }
 
 }
+void AddFireBallExplosion(int index){
+    gameState.fireBalls[index].x=gameState.fireBalls[index].x-4;
+    gameState.fireBalls[index].y=gameState.fireBalls[index].y-4;
+    gameState.fireBalls[index].w=16;
+    gameState.fireBalls[index].h=16;
+
+    gameState.fireBalls[index].frames=0;
+    gameState.fireBalls[index].rotation=0;
+
+    gameState.fireBalls[index].selectFrect.x=180;
+    gameState.fireBalls[index].selectFrect.y=172;
+    gameState.fireBalls[index].selectFrect.w=16;
+    gameState.fireBalls[index].selectFrect.h=16;
+    //x 180 y 172
+}
+void animateFireBallExplosion(){
+        for(int j = 0;j<gameState.currentFireBallIndex;j++){
+            if(gameState.fireBalls[j].w!=16){
+            continue;
+            }
+            if(gameState.fireBalls[j].frames>6){
+            destroyFireball(j);
+            }
+        }
+    for(int i = 0;i<gameState.currentFireBallIndex;i++){
+        if(gameState.fireBalls[i].w!=16){
+            continue;
+        }
+        if(gameState.fireBalls[i].frames<2){
+
+        }
+        if(gameState.fireBalls[i].frames>2&&gameState.fireBalls[i].frames<4){
+            gameState.fireBalls[i].selectFrect.x=198;
+        }
+        if(gameState.fireBalls[i].frames>4&&gameState.fireBalls[i].frames<6){
+            gameState.fireBalls[i].selectFrect.x=216;
+        }
+        //if(gameState.fireBalls[i].frames>6){
+        //    destroyFireball(i);
+        //}
+        gameState.fireBalls[i].frames++;
+    }
+}
 void animateFragments(){
     int amountReduce=0;
     for(int i = 0;i<gameState.currentFragmentIndex;i++){
@@ -430,6 +484,7 @@ void updateAnimations(){
     updateSpriteState();
     updateGoomba();
     animateFragments();
+    animateFireBallExplosion();
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("bouncing coin");
         bounceCoin();

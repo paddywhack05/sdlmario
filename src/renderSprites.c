@@ -87,12 +87,14 @@ void renderFireBalls(SDL_Renderer *renderer){
         if(gameState.currentFireBallIndex>0){
         for(int i = 0;i<gameState.currentFireBallIndex;i++){
             SDL_FRect destFrect;
+            SDL_FRect selectfrect = gameState.fireBalls[i].selectFrect;
+            selectfrect.x+=gameState.fireBalls[i].rotation*2+(gameState.fireBalls[i].rotation*8);
             destFrect.h=(float)gameState.fireBalls[i].h;
             destFrect.w=(float)gameState.fireBalls[i].w;
             destFrect.x=(float)(gameState.fireBalls[i].x)-RcameraPos;
             destFrect.y=(float)(gameState.fireBalls[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
-            SDL_RenderTexture(renderer,spriteTexture,&gameState.fireBalls[i].selectFrect,&destFrect);
+            SDL_RenderTexture(renderer,spriteTexture,&selectfrect,&destFrect);
         }
     }
 }

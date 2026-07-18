@@ -17,6 +17,9 @@ void marioDamage(Player *mario,int enemyIndex){
     if(mario->invincible){
         return;
     }
+    if(mario->hasFire){
+        mario->hasFire=false;
+    }
     if(mario->isBig){
         mario->isBig=false;
         mario->w=16;

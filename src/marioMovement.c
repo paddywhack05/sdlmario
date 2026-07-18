@@ -48,6 +48,7 @@ void manageInput(Player *mario,const bool *state){
     if(state[SDL_SCANCODE_D] == true){
         if(mario->crouched&&mario->grounded){
             mario->crouched=false;
+            friction(mario);
         }else{
             if(mario->xSpeed<0){
             speedAdded+=subsubpixel*24/*subpixel*/;
@@ -68,7 +69,7 @@ void manageInput(Player *mario,const bool *state){
         if(mario->crouched&&mario->grounded){
         
             mario->crouched=false;
-        
+            friction(mario);
         }else{
           //  speedAdded-=subsubpixel*12;
           //  mario->xSpeed-=subsubpixel*12;
@@ -116,7 +117,7 @@ void manageInput(Player *mario,const bool *state){
         if(!firePressed){
             bool success = spawnFireBall(mario);
             if(success){
-                mario->animationState=THROWING;
+                throwingAnimation();
             }
             firePressed=true;
         }
