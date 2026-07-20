@@ -432,6 +432,23 @@ void AddFireBallExplosion(int index){
     gameState.fireBalls[index].selectFrect.h=16;
     //x 180 y 172
 }
+void fireFlowerAnimation(){
+    //moved here for consistency and so it doesent freeze during damage.
+    if(powerUpIndex==-1){
+        return;
+    }
+    if(gameState.enemyList[powerUpIndex].id==FIREFLOWER){
+        if(gameState.enemyList[powerUpIndex].frames%2==0){
+        gameState.enemyList[powerUpIndex].selectFrect.x = (gameState.enemyList[powerUpIndex].selectFrect.x==86) ? 32 : gameState.enemyList[powerUpIndex].selectFrect.x + 18;
+        }
+        if(gameState.enemyList[powerUpIndex].state==ALIVE){
+            gameState.enemyList[powerUpIndex].frames++;
+        }
+        //gameState.enemyList[powerUpIndex].selectFrect = (gameState.enemyList[powerUpIndex].)
+        //86 max selectFrect X
+        //gameState.enemyList[powerUpIndex].state
+    }
+}
 void animateFireBallExplosion(){
         for(int j = 0;j<gameState.currentFireBallIndex;j++){
             if(gameState.fireBalls[j].w!=16){
@@ -478,6 +495,7 @@ void animateFragments(){
     amountReduce=0;
 }
 void updateAnimations(){
+    if(!gameState.gamePause){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
        animateTheBlock();
     }
@@ -489,4 +507,6 @@ void updateAnimations(){
         //SDL_Log("bouncing coin");
         bounceCoin();
     }
+}
+fireFlowerAnimation();
 }

@@ -70,8 +70,9 @@ int main(int argc, char* argv[]){
             if(event.key.key == SDLK_ESCAPE){
             running = false;
             }else if(event.key.key == SDLK_RETURN){
-                gameState.playerPause=!gameState.playerPause;
-                SDL_Log("PLAYER PAUSED");
+                //gameState.playerPause=!gameState.playerPause;
+                gameState.gamePause=!gameState.gamePause;
+                //SDL_Log("PLAYER PAUSED");
             }
             if(event.key.key == SDLK_I){
                 spinLock=true;
@@ -95,9 +96,11 @@ int main(int argc, char* argv[]){
         exit:
         if(gameState.playerPause) continue;
         SDL_PumpEvents();
-        frameRuleTick();
+        //frameRuleTick();
         updateFlashState();
         if(!gameState.gamePause){
+            timerTick();
+        frameRuleTick();
         //collisionCheck(&mario);
         marioInvincibleTick(&mario);
         manageInput(&mario,keyboardState);

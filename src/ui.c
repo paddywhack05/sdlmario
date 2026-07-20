@@ -122,5 +122,4 @@ CoinNumIndex[0]=COINx;
     //SDL_RenderRect(renderer,&coinDestFrect);
     SDL_RenderTexture(renderer,miscTexture,&coinSrcFrect,&coinDestFrect);
     renderText(renderer,CharSelectFrects,CoinNumIndex,3,96,24);
-timerTick();
 }

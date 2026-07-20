@@ -18,6 +18,7 @@ enum layer{
     BACKGROUND,
     FOREGROUND,
 };
+extern int powerUpIndex;
 void addEnemy(int xIndex, int yIndex);
 void marioCollision(Player *mario,int index);
 void DestroyEnemy(int index);
