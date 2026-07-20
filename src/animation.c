@@ -12,7 +12,9 @@ int throwing=0;
 void throwingAnimation(){
     throwing=8;
 }
-
+int getThrowTime(){
+    return throwing;
+}
 
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState){
     if(mario->crouched/*&&(!keyboardState[SDL_SCANCODE_D] &&!keyboardState[SDL_SCANCODE_A]&&!keyboardState[SDL_SCANCODE_W])*/){
@@ -20,9 +22,9 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         return;
     }
     if(throwing){
-        mario->animationState=THROWING;
+    //    mario->animationState=THROWING;
         throwing--;
-        return;
+    //    return;
     }
     if(mario->grounded==false&&jumping==false){
         //SDL_Log("falling");
@@ -75,7 +77,17 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         return;
     }
 }
-
+int powerUpTimer=0;
+void AddPowerUpAnimation(){
+    powerUpTimer=48;
+    gameState.gamePause=true;
+}
+void marioPowerUpAnimation(Player *mario){
+    powerUpTimer--;
+    if(!powerUpTimer){
+        gameState.gamePause=false;
+    }
+}
 void marioDeathAnimation(Player *mario){
     mario->animationState=DIENG;
     //mario->ySpeed=4;
@@ -494,19 +506,22 @@ void animateFragments(){
     gameState.currentFragmentIndex-=amountReduce;
     amountReduce=0;
 }
-void updateAnimations(){
+void updateAnimations(Player *mario){
     if(!gameState.gamePause){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
        animateTheBlock();
     }
-    updateSpriteState();
     updateGoomba();
     animateFragments();
     animateFireBallExplosion();
+}
+    updateSpriteState();
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("bouncing coin");
         bounceCoin();
     }
-}
 fireFlowerAnimation();
+    if(gameState.gamePause){
+        marioPowerUpAnimation(mario);
+    }
 }

@@ -109,7 +109,7 @@ int main(int argc, char* argv[]){
         FireBallAi();
         //collisionCheck(&mario);
         }
-        updateAnimations();
+        updateAnimations(&mario);
         //SDL_Log("sprite index %d",gameState.currentSpriteIndex);
                 //for enemy collision
             mario.marioEnemyHitbox.w = mario.w-4;

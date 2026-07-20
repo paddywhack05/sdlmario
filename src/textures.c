@@ -105,12 +105,13 @@ static int SDLCALL initEnemy(void *ptr){
     //SDL_SetSurfaceColorKey(enemySurface,true,SDL_MapRGB(enemySurfaceFormat,NULL,0,41,140));
 }
 static int SDLCALL initMario(void *ptr){
-    marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
+    //marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
+    marioSurface = IMG_Load("../imgs/mario-luigi_improved.png");
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
-    const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
-    SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
+    //const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
+    //SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
 }
 static int SDLCALL initBlocks(void *ptr){
     blockSurface = IMG_Load("../imgs/oldblocks.png");

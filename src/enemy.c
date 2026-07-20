@@ -39,7 +39,6 @@ void stompEnemy(Player *mario,int index){
 void marioCollision(Player *mario,int index){
 
     //42
-    //should add check to make sure it a goomba but not doing it is too funny
     if(gameState.enemyList[index].id==GOOMBA){
         if(mario->grounded){
             SDL_Log("mario damage");
@@ -53,6 +52,7 @@ void marioCollision(Player *mario,int index){
         }
     }
     if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
+        AddPowerUpAnimation();//48 frame delay
         marioPowerUp(mario);
         DestroyEnemy(index);
     }

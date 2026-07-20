@@ -39,6 +39,7 @@ void incrementCoins(Player *mario){
     }
 }
 void marioPowerUp(Player *mario){
+    //48 frame pause
     if(!mario->isBig){
         mario->isBig=true;
         mario->w=16;

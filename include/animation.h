@@ -23,7 +23,7 @@ enum spriteAnimation{
     SPRITE2,
     SPRITE3,
 };
-void updateAnimations();
+void updateAnimations(Player *mario);
 int getFlashOffset();
 int getFlashState();
 void updateFlashState();
@@ -35,5 +35,7 @@ void marioDeathAnimation(Player *mario);
 void powerUpSpawnAnimation(Enemy *powerUp);
 void throwingAnimation();
 void AddFireBallExplosion(int index);
+int getThrowTime();
+void AddPowerUpAnimation();
 
 #endif

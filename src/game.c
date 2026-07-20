@@ -2,8 +2,8 @@
 #include"../include/animation.h"
 #include<SDL3/SDL.h>
 SDL_FRect baseMarioSprite = {
-    .x=4,
-    .y=7,
+    .x=80,
+    .y=32,
     .w=16,
     .h=16,
 };
