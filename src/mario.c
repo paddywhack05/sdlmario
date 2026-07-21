@@ -26,6 +26,7 @@ void marioDamage(Player *mario,int enemyIndex){
         mario->h=16;
         mario->y+=mario->h;
         mario->invincible=1;//make this work on framerule timer
+        AddFreezeAnimation();
     }else{
        marioLoseLife(mario);
     }
@@ -58,6 +59,15 @@ void marioInvincibleTick(Player *mario){
     }
     if(mario->invincible>=160){
         mario->invincible=0;
+        return;
+    }
+    if(gameState.gamePause){
+        if(mario->invincible==2){
+            mario->invincible=1;
+        }
+        else{
+           mario->invincible++; 
+        }
         return;
     }
         mario->invincible++;

@@ -98,11 +98,11 @@ int main(int argc, char* argv[]){
         SDL_PumpEvents();
         //frameRuleTick();
         updateFlashState();
+        marioInvincibleTick(&mario);
         if(!gameState.gamePause){
             timerTick();
         frameRuleTick();
         //collisionCheck(&mario);
-        marioInvincibleTick(&mario);
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
         enemyAI();

@@ -52,7 +52,7 @@ void marioCollision(Player *mario,int index){
         }
     }
     if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
-        AddPowerUpAnimation();//48 frame delay
+        AddFreezeAnimation();//48 frame delay
         marioPowerUp(mario);
         DestroyEnemy(index);
     }

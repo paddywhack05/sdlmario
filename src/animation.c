@@ -78,11 +78,11 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
     }
 }
 int powerUpTimer=0;
-void AddPowerUpAnimation(){
+void AddFreezeAnimation(){
     powerUpTimer=48;
     gameState.gamePause=true;
 }
-void marioPowerUpAnimation(Player *mario){
+void marioFreezeAnimation(Player *mario){
     powerUpTimer--;
     if(!powerUpTimer){
         gameState.gamePause=false;
@@ -522,6 +522,6 @@ void updateAnimations(Player *mario){
     }
 fireFlowerAnimation();
     if(gameState.gamePause){
-        marioPowerUpAnimation(mario);
+        marioFreezeAnimation(mario);
     }
 }

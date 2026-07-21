@@ -36,6 +36,6 @@ void powerUpSpawnAnimation(Enemy *powerUp);
 void throwingAnimation();
 void AddFireBallExplosion(int index);
 int getThrowTime();
-void AddPowerUpAnimation();
+void AddFreezeAnimation();
 
 #endif
