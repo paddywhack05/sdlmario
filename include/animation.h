@@ -37,5 +37,6 @@ void throwingAnimation();
 void AddFireBallExplosion(int index);
 int getThrowTime();
 void AddFreezeAnimation();
+void addFirePowerUpAnimation();
 
 #endif

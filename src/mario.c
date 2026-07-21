@@ -19,6 +19,7 @@ void marioDamage(Player *mario,int enemyIndex){
     }
     if(mario->hasFire){
         mario->hasFire=false;
+        mario->pallete=PALLETE_MARIO;
     }
     if(mario->isBig){
         mario->isBig=false;
@@ -50,6 +51,7 @@ void marioPowerUp(Player *mario){
     }
     if(mario->isBig){
         mario->hasFire=true;
+        mario->pallete=PALLETE_FIRE;
         return;
     }
 }

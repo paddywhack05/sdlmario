@@ -90,6 +90,7 @@ typedef struct
     int h;
     int score;
     int coins;
+    int pallete;
     float x;
     float y;
     float xSpeed;
@@ -120,6 +121,14 @@ typedef struct
     BouncyBlock bouncingBlock;
 
 }game_t;
+enum marioPallete{
+    PALLETE_MARIO,
+    PALLETE_LUIGI,
+    PALLETE_FIRE,
+    PALLETE_INV1,
+    PALLETE_INV2OW,
+    PALLETE_INV3OW,
+};
 extern game_t gameState;
 void frameRuleTick();
 void timerTick();

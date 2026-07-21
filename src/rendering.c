@@ -46,7 +46,12 @@ SDL_FRect getMarioSprite(Player mario){
     int offsetY=0;
     SDL_FRect marioSprite;
     if(!mario.isBig){
-        marioSprite=baseMarioSprite;
+        //48 diff except for first small mario
+        //if(mario.pallete==mario)
+        marioSprite.y=32*(mario.pallete+1)+(16*mario.pallete);
+        marioSprite.x=80;
+        marioSprite.w=16;
+        marioSprite.h=16;
         switch (mario.animationState)
         {
         case IDLE:
@@ -76,7 +81,7 @@ SDL_FRect getMarioSprite(Player mario){
         //    marioSprite.y = marioSprite.y-1;        
         //}
         return marioSprite;
-    }else if(!mario.hasFire){
+    }/*else if(!mario.hasFire){
         marioSprite.x=80;
         marioSprite.y=0;
         marioSprite.w=16;
@@ -110,9 +115,9 @@ SDL_FRect getMarioSprite(Player mario){
         //    marioSprite.y = marioSprite.y-1;        
         //}
         return marioSprite;
-    }else{
+    }*/else{
         marioSprite.x=80;
-        marioSprite.y=96;
+        marioSprite.y=32*(mario.pallete)+(16*mario.pallete);
         marioSprite.w=16;
         marioSprite.h=32;
         switch (mario.animationState)
@@ -144,15 +149,17 @@ SDL_FRect getMarioSprite(Player mario){
         }
         marioSprite.x = marioSprite.x+(marioSprite.w*mario.animationState);
         int throwing=getThrowTime();
+        SDL_Log("%d throw time",throwing);
         if(throwing){
             //if(mario.animationState==IDLE){
             //    marioSprite.x+=16;
             //}
-            if(!mario.animationState==CROUCHED){
-
+            if(mario.animationState!=CROUCHED){
+                SDL_Log("got through");
                 
                 marioSprite.x+=256;
                 if(mario.animationState==JUMPING){
+                    SDL_Log("got through further");
                     marioSprite.x=336;
                 }
             }
@@ -195,9 +202,9 @@ void renderMarioSprite(SDL_Renderer *renderer,Player mario){
     };
     bool marioMirror = mario.mirrored;
     if(!(mario.invincible%2)){
-        if(mario.animationState==SLOWING && mario.hasFire){
-            marioMirror = !marioMirror;
-        }
+        //if(mario.animationState==SLOWING){
+        //    marioMirror = !marioMirror;
+        //}
     SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)marioMirror);
     }
     //SDL_RenderTextureRotated(renderer,marioTexture,&marioSprite,&mario_hitboxF,0.0,&center,(SDL_FlipMode)mario.mirrored);

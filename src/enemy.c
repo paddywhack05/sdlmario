@@ -54,6 +54,9 @@ void marioCollision(Player *mario,int index){
     if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
         if(!mario->hasFire){
             AddFreezeAnimation();//48 frame delay
+            if(mario->isBig){
+                addFirePowerUpAnimation();
+            }
         }
         marioPowerUp(mario);
         DestroyEnemy(index);

@@ -25,6 +25,7 @@ int main(int argc, char* argv[]){
         .h=16,
         .score = 8032,
         .coins = 97,
+        .pallete=PALLETE_MARIO,
         .xSpeed=0,
         .ySpeed=0,
         .mirrored=false,
@@ -56,7 +57,7 @@ int main(int argc, char* argv[]){
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
     marioPowerUp(&mario);
-    marioPowerUp(&mario);
+    //marioPowerUp(&mario);
     bool spinLock=false;
     while (running) {
         //startTicks=SDL_GetTicks();

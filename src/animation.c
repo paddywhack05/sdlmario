@@ -46,6 +46,11 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
     }
     if((input ==SDL_SCANCODE_D&&mario->xSpeed<0)||(input ==SDL_SCANCODE_A&&mario->xSpeed>0)){
         mario->animationState=SLOWING;
+        if(input ==SDL_SCANCODE_D){
+            mario->mirrored=false;
+        }else{
+            mario->mirrored=true;
+        }
         runFrame=0;
         return;
     }
@@ -506,6 +511,53 @@ void animateFragments(){
     gameState.currentFragmentIndex-=amountReduce;
     amountReduce=0;
 }
+int FireAnimationTimer=0;
+void addFirePowerUpAnimation(){
+    FireAnimationTimer=48;
+}
+void FirePowerUpAnimation(Player *mario){
+
+    if(FireAnimationTimer<48&&FireAnimationTimer>44){
+        mario->pallete=PALLETE_INV1;
+    }
+    if(FireAnimationTimer<44&&FireAnimationTimer>=40){
+        mario->pallete=PALLETE_INV2OW;
+    }
+    if(FireAnimationTimer<40&&FireAnimationTimer>=36){
+        mario->pallete=PALLETE_FIRE;
+    }
+    if(FireAnimationTimer<36&&FireAnimationTimer>=32){
+        mario->pallete=PALLETE_INV3OW;
+    }
+    //repeat
+    if(FireAnimationTimer<32&&FireAnimationTimer>=28){
+        mario->pallete=PALLETE_INV1;
+    }
+    if(FireAnimationTimer<28&&FireAnimationTimer>=24){
+        mario->pallete=PALLETE_INV2OW;
+    }
+    if(FireAnimationTimer<24&&FireAnimationTimer>=20){
+        mario->pallete=PALLETE_FIRE;
+    }
+    if(FireAnimationTimer<20&&FireAnimationTimer>=16){
+        mario->pallete=PALLETE_INV3OW;
+    }
+    //repeat diff for end
+    if(FireAnimationTimer<16&&FireAnimationTimer>=12){
+        mario->pallete=PALLETE_INV1;
+    }
+    if(FireAnimationTimer<12&&FireAnimationTimer>=8){
+        mario->pallete=PALLETE_INV2OW;
+    }
+    if(FireAnimationTimer<8&&FireAnimationTimer>=4){
+        mario->pallete=PALLETE_FIRE;
+    }
+    if(FireAnimationTimer<4&&FireAnimationTimer>=0){
+        mario->pallete=PALLETE_FIRE;
+    }
+    FireAnimationTimer--;
+}
+
 void updateAnimations(Player *mario){
     if(!gameState.gamePause){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
@@ -523,5 +575,8 @@ void updateAnimations(Player *mario){
 fireFlowerAnimation();
     if(gameState.gamePause){
         marioFreezeAnimation(mario);
+        if(FireAnimationTimer){
+            FirePowerUpAnimation(mario);
+        }
     }
 }
