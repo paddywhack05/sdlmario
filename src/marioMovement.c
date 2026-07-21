@@ -114,7 +114,7 @@ void manageInput(Player *mario,const bool *state){
     }
     static bool firePressed=false;
     if(state[SDL_SCANCODE_E]==true&&mario->hasFire){
-        if(!firePressed){
+        if(!firePressed&&!mario->crouched){
             bool success = spawnFireBall(mario);
             if(success){
                 throwingAnimation();

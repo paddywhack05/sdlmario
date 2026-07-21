@@ -52,7 +52,9 @@ void marioCollision(Player *mario,int index){
         }
     }
     if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
-        AddFreezeAnimation();//48 frame delay
+        if(!mario->hasFire){
+            AddFreezeAnimation();//48 frame delay
+        }
         marioPowerUp(mario);
         DestroyEnemy(index);
     }
@@ -136,6 +138,9 @@ void moveEnemy(){
 void enemyGravity(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
          //SDL_Log("gravity enemy");
+         if(gameState.enemyList[i].id==FIREFLOWER){
+            continue;
+         }
         int enemyTileX = (int)SDL_floor((gameState.enemyList[i].x / 16.0));
         int enemyTileY = (int)SDL_floor((gameState.enemyList[i].y+gameState.enemyList[i].h) / 16.0);
         //SDL_Log("ety %d",enemyTileY);

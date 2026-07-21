@@ -148,9 +148,13 @@ SDL_FRect getMarioSprite(Player mario){
             //if(mario.animationState==IDLE){
             //    marioSprite.x+=16;
             //}
-            marioSprite.x+=256;
-            if(mario.animationState==JUMPING){
-                marioSprite.x=336;
+            if(!mario.animationState==CROUCHED){
+
+                
+                marioSprite.x+=256;
+                if(mario.animationState==JUMPING){
+                    marioSprite.x=336;
+                }
             }
         }
         //if(mario.animationState>3){
