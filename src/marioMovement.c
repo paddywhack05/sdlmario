@@ -160,7 +160,7 @@ void manageInput(Player *mario,const bool *state){
     changeMarioAnimationState(mario,inputScancode,jumping,runstate,state);
 }
 void acclerate(Player *mario,float speedAdded){
-    float nextpos = mario->x+mario->xSpeed;
+    //float nextpos = mario->x+mario->xSpeed;
     mario->x+=mario->xSpeed;
     //collisionCheck(mario);
     //groundCheck(mario);
@@ -231,10 +231,10 @@ void speedCheck(Player *mario,float speedAdded){
         mario->xSpeed=-MAXRUNSPEED;
     }
     if(mario->xSpeed>runSpeed){
-        mario->xSpeed = mario->xSpeed-speedAdded;
+        mario->xSpeed = runSpeed;
     }
     if(mario->xSpeed<-runSpeed){
-        mario->xSpeed = mario->xSpeed-speedAdded;        
+        mario->xSpeed = -runSpeed;        
     }
     //positionCheck(mario);
    // if(mario->ySpeed<-4){
