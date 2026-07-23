@@ -5,6 +5,7 @@
 #include "../include/camera.h"
 #include "../include/constants.h"
 #include "../include/power.h"
+#include "../include/enemyAnimation.h"
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
@@ -156,29 +157,6 @@ void updateSpriteState(){
         spriteFrame++;
     }
     //SDL_Log("spriteState %d sprite index %d",spriteState,gameState.currentSpriteIndex);
-}
-int goombaUpdate=0;
-bool mirrored=false;
-void updateGoomba(){
-    if(goombaUpdate==8){
-        mirrored = (mirrored) ? false : true;
-    }
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
-        if(gameState.enemyList[i].id!=GOOMBA) continue;
-        if(goombaUpdate==8){
-            gameState.enemyList[i].mirrored = mirrored;
-        }
-        if(gameState.enemyList[i].state==DEAD){
-            gameState.enemyList[i].frames++;
-            if(gameState.enemyList[i].frames>=42){
-                DestroyEnemy(i);
-            }
-        }
-    }
-    if(goombaUpdate==8){
-        goombaUpdate=0;
-    }
-    goombaUpdate++;
 }
 
 void powerUpSpawnAnimation(Enemy *powerUp){
@@ -563,7 +541,7 @@ void updateAnimations(Player *mario){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
        animateTheBlock();
     }
-    updateGoomba();
+    updateEnemy();
     animateFragments();
     animateFireBallExplosion();
 }

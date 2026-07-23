@@ -10,6 +10,7 @@ enum tileTypes{
     COINQUESTIONBLOCK,
     EMPTYQUESTIONBLOCK,
     GOOMBA,
+    GREENKOOPA,
     POWERQUESTIONBLOCK,
 };
 typedef struct

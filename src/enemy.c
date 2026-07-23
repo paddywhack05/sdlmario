@@ -25,21 +25,32 @@ void addEnemy(int yIndex, int xIndex){
         .hitBox.x=(float)(xIndex*16)+2,
         .hitBox.y=(float)(yIndex*16)+4,
     };
+    if(enemy.id==GREENKOOPA){
+        enemy.hitBox.y+=5;
+    }
     memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
     memset((void *)&tileMap[yIndex][xIndex],0,sizeof(meta_tile));
     gameState.currentEnemyIndex++;
 
 }
 void stompEnemy(Player *mario,int index){
-    mario->ySpeed = -4;
-    gameState.enemyList[index].frames=0;
-    gameState.enemyList[index].state=DEAD;//this should trigger a timer that deletes the enemy but sometimes its weird
-    gameState.enemyList[index].selectFrect.x=32;
+    if(gameState.enemyList[index].id==GOOMBA){
+        mario->ySpeed = -4;
+        gameState.enemyList[index].frames=0;
+        gameState.enemyList[index].state=DEAD;//this should trigger a timer that deletes the enemy but sometimes its weird
+        gameState.enemyList[index].selectFrect.x=32;
+    }
+    if(gameState.enemyList[index].id==GREENKOOPA){
+        mario->ySpeed = -4;
+        gameState.enemyList[index].frames=0;
+        gameState.enemyList[index].state=DEAD;
+        gameState.enemyList[index].selectFrect.x=32;
+    }
 }
 void marioCollision(Player *mario,int index){
 
     //42
-    if(gameState.enemyList[index].id==GOOMBA){
+    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA){
         if(mario->grounded){
             SDL_Log("mario damage");
             marioDamage(mario,index);
@@ -122,7 +133,7 @@ void enemyCollision(Enemy *enemy){
 void moveEnemy(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
         //enemyCollision(&gameState.enemyList[i]);
-        if(gameState.enemyList[i].id!=GOOMBA){
+        if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
             enemyCollision(&gameState.enemyList[i]);
             continue;
         }
@@ -132,7 +143,7 @@ void moveEnemy(){
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].frames=0;
-        }else{
+        }else if(gameState.enemyList[i].state==ALIVE){
             gameState.enemyList[i].frames++;
         }
     }
