@@ -51,15 +51,38 @@ void marioCollision(Player *mario,int index){
 
     //42
     if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA){
-        if(mario->grounded){
+        if(mario->grounded&&(gameState.enemyList[index].state==ALIVE||gameState.enemyList[index].state==SLIDING)){
             SDL_Log("mario damage");
             marioDamage(mario,index);
             return;
         }
 
-        if(mario->ySpeed>0){
+        if(!mario->grounded&&mario->ySpeed>=0){
+            if(gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==DEAD){
+                gameState.enemyList[index].state=SLIDING;
+                mario->ySpeed=0;
+                gameState.enemyList[index].frames=16;
+            }else if(gameState.enemyList[index].state==ALIVE){
             stompEnemy(mario,index);
+
+            }else if(gameState.enemyList[index].state==SLIDING){
+            if(!(gameState.enemyList[index].frames)){
+                stompEnemy(mario,index);
+                gameState.enemyList[index].frames=16;
+            }else{
+                gameState.enemyList[index].frames--;
+            }
+            //mario->ySpeed = -4;
+            }
             return;
+        }
+        if(mario->grounded&&gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==DEAD){
+            gameState.enemyList[index].direction = (mario->xSpeed>0) ? Enemy_Right : Enemy_Left;
+            gameState.enemyList[index].state = SLIDING;
+        }
+        else if(gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==SLIDING){
+            gameState.enemyList[index].frames=0;
+            gameState.enemyList[index].state=DEAD;
         }
     }
     if(gameState.enemyList[index].id==MUSHROOM||gameState.enemyList[index].id==FIREFLOWER){
@@ -122,6 +145,9 @@ void enemyCollision(Enemy *enemy){
         if(enemy==&gameState.enemyList[i]) continue;
         if(enemy->hitBox.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && enemy->hitBox.x + enemy->hitBox.w > gameState.enemyList[i].hitBox.x){
             if(enemy->hitBox.y < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && enemy->hitBox.y + enemy->hitBox.h > gameState.enemyList[i].hitBox.y){
+                if(enemy->state==SLIDING){
+                    DestroyEnemy(i);
+                }
                 enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 gameState.enemyList[i].direction=(gameState.enemyList[i].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 return; 
@@ -136,6 +162,12 @@ void moveEnemy(){
         if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
             enemyCollision(&gameState.enemyList[i]);
             continue;
+        }
+        if(gameState.enemyList[i].state==SLIDING){
+            gameState.enemyList[i].x+=(gameState.enemyList[i].direction)*3;
+            gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
+            enemyCollision(&gameState.enemyList[i]);
+            //gameState.enemyList[i].frames=0;
         }
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             //enemyCollision(&gameState.enemyList[i]);

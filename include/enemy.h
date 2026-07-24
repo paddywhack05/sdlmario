@@ -4,7 +4,8 @@
 #include "../include/game.h"
 enum enemyState{
     ALIVE,
-    DEAD
+    DEAD,
+    SLIDING,
 };
 enum enemyDirection{
     Enemy_Left=-1,

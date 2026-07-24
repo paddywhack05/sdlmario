@@ -17,6 +17,11 @@ void updateGoomba(int i){
 
 }
 void updateKoopa(int i){
+    if(gameState.enemyList[i].direction==Enemy_Right){
+        gameState.enemyList[i].mirrored=true;
+    }else{
+        gameState.enemyList[i].mirrored=false;
+    }
         if(gameState.enemyList[i].state==DEAD){
             SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
             gameState.enemyList[i].frames++;
@@ -51,6 +56,9 @@ void updateKoopa(int i){
             }else{
                 gameState.enemyList[i].selectFrect.x=96;
             }
+        }
+        if(gameState.enemyList[i].state==SLIDING){
+            gameState.enemyList[i].selectFrect.x=160;
         }
 }
 void updateEnemy(){

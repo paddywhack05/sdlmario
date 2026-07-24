@@ -279,9 +279,9 @@ void checkEnemyCollision(Player *mario){
     mario->marioEnemyHitbox.y = mario->y+2;*/
 
     for(int i =0;i<gameState.currentEnemyIndex;i++){
-        if(gameState.enemyList[i].state==DEAD){
-            continue;
-        }
+        //if(gameState.enemyList[i].state==DEAD){
+        //    continue;
+        //}
         SDL_FRect mHitbox = mario->marioEnemyHitbox;
         mHitbox.x+=cameraPos;
 
