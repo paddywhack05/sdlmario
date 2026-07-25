@@ -133,9 +133,6 @@ void manageInput(Player *mario,const bool *state){
     updateMapOffSet();
     gravity(mario);
     acclerate(mario,speedAdded);
-    if(!inputScancode){
-        friction(mario);
-    }
    if(mario->grounded==true&&framesJumpHeld!=1){
     jumping=false;
     //SDL_Log("jump end");
@@ -154,6 +151,9 @@ void manageInput(Player *mario,const bool *state){
    }else {
     cameraLock--;
    }
+    if(!inputScancode){
+        friction(mario);
+    }
     speedCheck(mario,speedAdded);
     //friction(mario);
     updateMapOffSet();

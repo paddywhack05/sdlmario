@@ -149,17 +149,17 @@ SDL_FRect getMarioSprite(Player mario){
         }
         marioSprite.x = marioSprite.x+(marioSprite.w*mario.animationState);
         int throwing=getThrowTime();
-        SDL_Log("%d throw time",throwing);
+        //SDL_Log("%d throw time",throwing);
         if(throwing){
             //if(mario.animationState==IDLE){
             //    marioSprite.x+=16;
             //}
             if(mario.animationState!=CROUCHED){
-                SDL_Log("got through");
+               // SDL_Log("got through");
                 
                 marioSprite.x+=256;
                 if(mario.animationState==JUMPING){
-                    SDL_Log("got through further");
+                    //SDL_Log("got through further");
                     marioSprite.x=336;
                 }
             }

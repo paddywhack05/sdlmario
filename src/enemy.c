@@ -51,7 +51,8 @@ void marioCollision(Player *mario,int index){
 
     //42
     if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA){
-        if(mario->grounded&&(gameState.enemyList[index].state==ALIVE||gameState.enemyList[index].state==SLIDING)){
+        SDL_Log("enemy intersect");
+        if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE||gameState.enemyList[index].state==SLIDING)){
             SDL_Log("mario damage");
             marioDamage(mario,index);
             return;
