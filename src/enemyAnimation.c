@@ -23,7 +23,7 @@ void updateKoopa(int i){
         gameState.enemyList[i].mirrored=false;
     }
         if(gameState.enemyList[i].state==DEAD){
-            SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
+            //SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
             gameState.enemyList[i].frames++;
             if(gameState.enemyList[i].frames<=179){
                 gameState.enemyList[i].selectFrect.x=160;
