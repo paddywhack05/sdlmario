@@ -181,6 +181,17 @@ for(int i = 0;i<rows;i++){
             newMap[i][j].tile_frect.x=96;
             newMap[i][j].tile_frect.y=8;
         }
+        if(i==(height/16)-3&&j==98){
+            newMap[i][j].layer=1;
+            newMap[i][j].tile_type=BUZZYBEATLE;
+            newMap[i][j].isFloor=false;
+            newMap[i][j].interactable=false;
+
+            newMap[i][j].tile_frect.w=16;
+            newMap[i][j].tile_frect.h=16;
+            newMap[i][j].tile_frect.x=512;
+            newMap[i][j].tile_frect.y=16;
+        }
         if(i == height / 16 - 3 &&j==52){
         newMap[i][j].layer=1;
         newMap[i][j].tile_type=GROUNDBLOCK;

@@ -243,7 +243,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         for(int j = 0;j<18;j++){
             //SDL_FRect tile_f;
             //!this is bad
-            if(tileMap[i][j+mapOffSet].tile_type==GOOMBA||tileMap[i][j+mapOffSet].tile_type==GREENKOOPA){
+            if(tileMap[i][j+mapOffSet].tile_type==GOOMBA||tileMap[i][j+mapOffSet].tile_type==GREENKOOPA||tileMap[i][j+mapOffSet].tile_type==BUZZYBEATLE){
                 addEnemy(i,j+mapOffSet);
                 continue;
             }

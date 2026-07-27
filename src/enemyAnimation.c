@@ -61,6 +61,24 @@ void updateKoopa(int i){
             gameState.enemyList[i].selectFrect.x=160;
         }
 }
+void updateWalkCycle(int i,int startPos){//512 for buzzybeate
+    if(gameState.enemyList[i].direction==Enemy_Right){
+        gameState.enemyList[i].mirrored=true;
+    }else{
+        gameState.enemyList[i].mirrored=false;
+    }
+        if(goombaUpdate==8){
+            if(mirrored==true){
+                gameState.enemyList[i].selectFrect.x=startPos+gameState.enemyList[i].w;
+            }else{
+                gameState.enemyList[i].selectFrect.x=startPos;
+            }
+        }
+        if(gameState.enemyList[i].state==SLIDING||gameState.enemyList[i].state==DEAD){
+            gameState.enemyList[i].selectFrect.x=startPos+gameState.enemyList[i].w*2;
+        }
+    }
+
 void updateEnemy(){
     if(goombaUpdate==8){
         mirrored = (mirrored) ? false : true;
@@ -72,6 +90,9 @@ void updateEnemy(){
         }
         if(gameState.enemyList[i].id==GREENKOOPA){
         updateKoopa(i);
+        }
+        if(gameState.enemyList[i].id==BUZZYBEATLE){
+        updateWalkCycle(i,512);
         }
     }
 

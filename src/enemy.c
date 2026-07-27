@@ -44,31 +44,35 @@ void stompEnemy(Player *mario,int index){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=DEAD;
-        gameState.enemyList[index].selectFrect.x=32;
+    }
+    if(gameState.enemyList[index].id==BUZZYBEATLE){
+        mario->ySpeed = -4;
+        gameState.enemyList[index].frames=0;
+        gameState.enemyList[index].state=DEAD;
     }
 }
 void marioCollision(Player *mario,int index){
 
     //42
-    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA){
+    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
         SDL_Log("enemy intersect");
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
             SDL_Log("mario damage");
-            if(!(gameState.enemyList[index].state==SLIDING&&gameState.enemyList[index].frames)){
+            //if(!(gameState.enemyList[index].state==SLIDING&&gameState.enemyList[index].frames)){
             marioDamage(mario,index);
-            return;
-            }
+           // return;
+            //}
 
         }
-        if(gameState.enemyList[index].id==GREENKOOPA&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
+        if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
         gameState.enemyList[index].frames--;
         }
-        if((mario->grounded||mario->ySpeed<0)&&gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==SLIDING&&!(gameState.enemyList[index].frames)){
+        if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING&&!(gameState.enemyList[index].frames)){
             marioDamage(mario,index);
             return;
         }
         if(!mario->grounded&&mario->ySpeed>0){
-            if(gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==DEAD){
+            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==DEAD){
                 gameState.enemyList[index].state=SLIDING;
                 mario->ySpeed=0;
                 gameState.enemyList[index].frames=16;
@@ -91,7 +95,7 @@ void marioCollision(Player *mario,int index){
             }
             return;
         }
-        if(mario->grounded&&gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==DEAD){
+        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==DEAD){
             if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
                     gameState.enemyList[index].direction=Enemy_Right;
                 }else{
@@ -100,7 +104,7 @@ void marioCollision(Player *mario,int index){
             gameState.enemyList[index].state = SLIDING;
             gameState.enemyList[index].frames=16;
         }
-        else if(mario->grounded&&gameState.enemyList[index].id==GREENKOOPA&&gameState.enemyList[index].state==SLIDING){
+        else if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING){
             //gameState.enemyList[index].frames=0;
             //gameState.enemyList[index].state=DEAD;
             if(!gameState.enemyList[index].frames){
@@ -171,6 +175,7 @@ void enemyCollision(Enemy *enemy){
             if(enemy->hitBox.y < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && enemy->hitBox.y + enemy->hitBox.h > gameState.enemyList[i].hitBox.y){
                 if(enemy->state==SLIDING){
                     DestroyEnemy(i);
+                    return;
                 }
                 enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 gameState.enemyList[i].direction=(gameState.enemyList[i].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
