@@ -14,10 +14,17 @@ enum tileTypes{
     BUZZYBEATLE,
     POWERQUESTIONBLOCK,
 };
+enum tilePalletes{
+    TILE_PIPES,
+    TILE_GROUND,
+    TILE_WATER,
+    TILE_COINS,
+};
 typedef struct
 {
     int tile_type;
     int layer;
+    int tile_Pallete;
     bool isFloor;
     bool interactable;
     SDL_FRect tile_frect;
