@@ -21,6 +21,7 @@ add_executable(
                 src/renderSprites.c src/textures.c src/ui.c src/mario.c
                 src/power.c
                 src/enemyAnimation.c
+                src/tiles.c
 )
 #add all headers to include
 target_include_directories(${PROJECT_NAME} PRIVATE include)

@@ -10,6 +10,7 @@
 #include "../include/enemy.h"
 #include "../include/mario.h"
 #include "../include/power.h"
+#include"../include/tiles.h"
 const int targetFps = 60;
 const int DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
@@ -47,6 +48,7 @@ int main(int argc, char* argv[]){
     SDL_Texture *windowTexture=SDL_CreateTexture(renderer,SDL_PIXELFORMAT_RGBA8888,SDL_TEXTUREACCESS_TARGET,width,height);
     SDL_SetRenderTarget(renderer,windowTexture);
     SDL_SetTextureScaleMode(windowTexture,SDL_SCALEMODE_PIXELART);
+    initLevelTiles();
     initRenderer(renderer);
     InitGameState();
     bool running=true;
