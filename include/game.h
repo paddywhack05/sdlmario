@@ -11,6 +11,11 @@ extern SDL_Color tileColor;
 extern SDL_Color greenColor;
 extern int frameRule;
 extern int levelTime;
+enum rotState{
+    ROT_DEFAULT,
+    ROT_MIRRORED,
+    ROT_FLIPPED
+};
 typedef struct
 {
     int id;
@@ -19,6 +24,7 @@ typedef struct
     int state;
     int frames;
     bool mirrored;
+    int rotState;
     int direction;
     bool grounded;
     float ySpeed;

@@ -1,6 +1,7 @@
 #include"../include/enemyAnimation.h"
 #include"../include/game.h"
 #include"../include/enemy.h"
+#include"../include/constants.h"
 
 int goombaUpdate=0;
 bool mirrored=false;
@@ -78,13 +79,34 @@ void updateWalkCycle(int i,int startPos){//512 for buzzybeate
             gameState.enemyList[i].selectFrect.x=startPos+gameState.enemyList[i].w*2;
         }
     }
-
+    //int instaDeathIndexArray[6];
+    //int instaDeathIndexSize=0;
+void instantDeathAnimation(int i){//do not pass go
+        if(gameState.enemyList[i].y > height){
+            DestroyEnemy(i);
+            //memset(&gameState.fragmentList[i],0,sizeof(brickFragments));
+            //amountReduce++;
+        }
+        gameState.enemyList[i].frames=0;
+        if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED)
+        gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
+        gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
+        gameState.enemyList[i].ySpeed+=0.1875;
+        //gameState.fragmentList[i].frames++;
+        //0.1875
+}
 void updateEnemy(){
     if(goombaUpdate==8){
         mirrored = (mirrored) ? false : true;
     }
 
     for(int i=0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED){
+            if(gameState.enemyList[i].id==GREENKOOPA)gameState.enemyList[i].selectFrect.x=160;
+            if(gameState.enemyList[i].id==BUZZYBEATLE)gameState.enemyList[i].selectFrect.x=544;
+            instantDeathAnimation(i);
+            continue;
+        }
         if(gameState.enemyList[i].id==GOOMBA){
         updateGoomba(i);
         }

@@ -536,6 +536,14 @@ void FirePowerUpAnimation(Player *mario){
     FireAnimationTimer--;
 }
 
+void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
+    gameState.enemyList[index].state=DEAD;
+    gameState.enemyList[index].rotState=ROT_FLIPPED;
+    gameState.enemyList[index].frames=0;
+    gameState.enemyList[index].xSpeed=direction;
+    gameState.enemyList[index].ySpeed=-2;
+}
+
 void updateAnimations(Player *mario){
     if(!gameState.gamePause){
     if(gameState.bouncingBlock.tile_pointer!=NULL){

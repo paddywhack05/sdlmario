@@ -25,11 +25,17 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             destFrect.x=(float)(gameState.enemyList[i].x)-RcameraPos;
             destFrect.y=(float)(gameState.enemyList[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
+            float angle=0;
             SDL_FPoint center={
                 .x=0.0,
                 .y=0.0,
             };
-            bool success = SDL_RenderTextureRotated(renderer,texture,&gameState.enemyList[i].selectFrect,&destFrect,0.0,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            if(gameState.enemyList[i].rotState==ROT_FLIPPED){
+                center.x=gameState.enemyList[i].w/2;
+                center.y=gameState.enemyList[i].h/2;
+                angle=180;
+            }
+            bool success = SDL_RenderTextureRotated(renderer,texture,&gameState.enemyList[i].selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){
                 SDL_Log("%s",SDL_GetError());
             }

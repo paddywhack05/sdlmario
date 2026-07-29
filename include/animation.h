@@ -38,5 +38,6 @@ void AddFireBallExplosion(int index);
 int getThrowTime();
 void AddFreezeAnimation();
 void addFirePowerUpAnimation();
+void addInstaDeathAnimation(int index,int direction);
 
 #endif

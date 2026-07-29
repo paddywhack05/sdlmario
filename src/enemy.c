@@ -54,6 +54,9 @@ void stompEnemy(Player *mario,int index){
 void marioCollision(Player *mario,int index){
 
     //42
+    if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
+        return;
+    }
     if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
         SDL_Log("enemy intersect");
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
@@ -154,6 +157,9 @@ void enemyCollision(Enemy *enemy){
     int enemyTileY = (int)SDL_floor((enemy->y) / 16.0);
     //int etx = enemyTileX*16;
     //int ety = enemyTileY*16;
+    if(enemy->state==DEAD&&enemy->rotState==ROT_FLIPPED){
+        return;
+    }
     for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
     if(enemyTileY>14)continue;
         if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
@@ -171,10 +177,16 @@ void enemyCollision(Enemy *enemy){
     }
     for(int i=0;i<gameState.currentEnemyIndex;i++){
         if(enemy==&gameState.enemyList[i]) continue;
+        if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED){
+        continue;
+        }
         if(enemy->hitBox.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && enemy->hitBox.x + enemy->hitBox.w > gameState.enemyList[i].hitBox.x){
             if(enemy->hitBox.y < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && enemy->hitBox.y + enemy->hitBox.h > gameState.enemyList[i].hitBox.y){
                 if(enemy->state==SLIDING){
-                    DestroyEnemy(i);
+                    //ptr are 64 on 64bit system ints are 32 but the subtraction should not be more then 32bit i ghould have just used indexes
+                    //int index = enemy - &gameState.enemyList[0];
+                    addInstaDeathAnimation(i,Enemy_Right);
+                    //DestroyEnemy(i);
                     return;
                 }
                 enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
@@ -214,6 +226,9 @@ void enemyGravity(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
          //SDL_Log("gravity enemy");
          if(gameState.enemyList[i].id==FIREFLOWER){
+            continue;
+         }
+         if(gameState.enemyList[i].state==DEAD){
             continue;
          }
         int enemyTileX = (int)SDL_floor((gameState.enemyList[i].x / 16.0));
