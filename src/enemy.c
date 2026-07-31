@@ -200,6 +200,17 @@ void enemyCollision(Enemy *enemy){
 void moveEnemy(){
     for(int i=0;i<gameState.currentEnemyIndex;i++){
         //enemyCollision(&gameState.enemyList[i]);
+        if(gameState.bouncingBlock.tile_pointer!=NULL){
+            if(gameState.bouncingBlock.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && gameState.bouncingBlock.x + 16 > gameState.enemyList[i].hitBox.x){
+            if(gameState.bouncingBlock.y + gameState.bouncingBlock.yOffset < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && gameState.bouncingBlock.y + 16 > gameState.enemyList[i].hitBox.y){
+                if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+
+                }else{
+                addInstaDeathAnimation(i,Enemy_Right);
+                }
+            }
+        }
+        }
         if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
             enemyCollision(&gameState.enemyList[i]);
             continue;

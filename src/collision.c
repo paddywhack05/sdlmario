@@ -68,6 +68,18 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
             AddBlockBounce(tile_hit,y,x);
         }else{
             AddBrickFragments(tile_hit,y,x);
+           // yIndex-1  xIndex;
+           int xPindex=xIndex*16;
+           int yPindex=(yIndex-1)*16;
+           for(int i =0; i<gameState.currentEnemyIndex;i++){
+            if(xPindex < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && xPindex + 16 > gameState.enemyList[i].hitBox.x){
+                if(yPindex < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && yPindex + 16 > gameState.enemyList[i].hitBox.y){
+                    if(!(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER)){
+                    addInstaDeathAnimation(i,Enemy_Right);
+                    }
+                }
+            }
+        }
         }
         if(tileMap[yIndex-1][xIndex].tile_type==COIN){
             incrementCoins(mario);
