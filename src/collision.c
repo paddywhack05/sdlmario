@@ -75,7 +75,13 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
             if(xPindex < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && xPindex + 16 > gameState.enemyList[i].hitBox.x){
                 if(yPindex < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && yPindex + 16 > gameState.enemyList[i].hitBox.y){
                     if(!(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER)){
-                    addInstaDeathAnimation(i,Enemy_Right);
+                        int direction;
+                        if(xPindex<gameState.enemyList[i].hitBox.x){
+                        direction=Enemy_Right;
+                        }else{
+                        direction=Enemy_Left;
+                        }
+                    addInstaDeathAnimation(i,direction);
                     }
                 }
             }
