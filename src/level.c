@@ -42,6 +42,9 @@ for(int i = 0;i<rows;i++){
         if(i == 7&&j>30&&j<40){
         newMap[i][j]=pLevelTiles[BRICKBLOCK];
         }
+        if(i==4&&j==33){
+        newMap[i][j]=pLevelTiles[POWERQUESTIONBLOCK];
+        }
         if(i==6&&j==35){
         newMap[i][j]=pLevelTiles[GOOMBA];
         }

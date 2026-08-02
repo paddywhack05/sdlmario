@@ -119,7 +119,13 @@ void fireBallCollision(){
             if(fireball->y < gameState.enemyList[j].hitBox.y + gameState.enemyList[j].hitBox.h && fireball->y + fireball->h > gameState.enemyList[j].hitBox.y){
                 if(gameState.enemyList[j].id!=BUZZYBEATLE){
                     //DestroyEnemy(j);
-                    addInstaDeathAnimation(j,Enemy_Right);
+                    int direction=0;
+                    if(fireball->x<gameState.enemyList[i].hitBox.x){
+                    direction=Enemy_Right;
+                    }else{
+                    direction=Enemy_Left;
+                    }
+                    addInstaDeathAnimation(j,direction);
                 }
                 AddFireBallExplosion(i);
                 return; 

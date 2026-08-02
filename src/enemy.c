@@ -203,10 +203,19 @@ void moveEnemy(){
         if(gameState.bouncingBlock.tile_pointer!=NULL){
             if(gameState.bouncingBlock.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && gameState.bouncingBlock.x + 16 > gameState.enemyList[i].hitBox.x){
             if(gameState.bouncingBlock.y + gameState.bouncingBlock.yOffset < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && gameState.bouncingBlock.y + 16 > gameState.enemyList[i].hitBox.y){
-                if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
-
+                int direction=0;
+                if(gameState.bouncingBlock.x<gameState.enemyList[i].hitBox.x){
+                    direction=Enemy_Right;
                 }else{
-                addInstaDeathAnimation(i,Enemy_Right);
+                    direction=Enemy_Left;
+                }
+                if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+                    if(gameState.enemyList[i].id==MUSHROOM){
+                        gameState.enemyList[i].ySpeed=-5;
+                        gameState.enemyList[i].direction=direction;
+                    }
+                }else{
+                addInstaDeathAnimation(i,direction);
                 }
             }
         }
