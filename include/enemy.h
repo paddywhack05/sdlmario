@@ -6,6 +6,7 @@ enum enemyState{
     ALIVE,
     DEAD,
     SLIDING,
+    SHELL,
 };
 enum enemyDirection{
     Enemy_Left=-1,

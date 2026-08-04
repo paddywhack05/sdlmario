@@ -23,7 +23,7 @@ void updateKoopa(int i){
     }else{
         gameState.enemyList[i].mirrored=false;
     }
-        if(gameState.enemyList[i].state==DEAD){
+        if(gameState.enemyList[i].state==SHELL){
             //SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
             gameState.enemyList[i].frames++;
             if(gameState.enemyList[i].frames<=179){
@@ -75,7 +75,7 @@ void updateWalkCycle(int i,int startPos){//512 for buzzybeate
                 gameState.enemyList[i].selectFrect.x=startPos;
             }
         }
-        if(gameState.enemyList[i].state==SLIDING||gameState.enemyList[i].state==DEAD){
+        if(gameState.enemyList[i].state==SLIDING||gameState.enemyList[i].state==DEAD||gameState.enemyList[i].state==SHELL){
             gameState.enemyList[i].selectFrect.x=startPos+gameState.enemyList[i].w*2;
         }
     }

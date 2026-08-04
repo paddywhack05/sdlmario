@@ -43,12 +43,12 @@ void stompEnemy(Player *mario,int index){
     if(gameState.enemyList[index].id==GREENKOOPA){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
-        gameState.enemyList[index].state=DEAD;
+        gameState.enemyList[index].state=SHELL;
     }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
-        gameState.enemyList[index].state=DEAD;
+        gameState.enemyList[index].state=SHELL;
     }
 }
 void marioCollision(Player *mario,int index){
@@ -75,7 +75,7 @@ void marioCollision(Player *mario,int index){
             return;
         }
         if(!mario->grounded&&mario->ySpeed>0){
-            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==DEAD){
+            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
                 gameState.enemyList[index].state=SLIDING;
                 mario->ySpeed=0;
                 gameState.enemyList[index].frames=16;
@@ -98,7 +98,7 @@ void marioCollision(Player *mario,int index){
             }
             return;
         }
-        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==DEAD){
+        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
             if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
                     gameState.enemyList[index].direction=Enemy_Right;
                 }else{
