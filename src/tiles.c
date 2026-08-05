@@ -29,8 +29,13 @@ LevelTiles[BRICKBLOCK].tile_Pallete=TILE_GROUND;
 
 LevelTiles[BRICKBLOCK].tile_frect.w=16;
 LevelTiles[BRICKBLOCK].tile_frect.h=16;
-LevelTiles[BRICKBLOCK].tile_frect.x=34;
+LevelTiles[BRICKBLOCK].tile_frect.x=17;
 LevelTiles[BRICKBLOCK].tile_frect.y=16;
+
+//FULLBRICKBLOCK
+LevelTiles[FULLBRICKBLOCK]=LevelTiles[BRICKBLOCK];
+LevelTiles[FULLBRICKBLOCK].tile_type=FULLBRICKBLOCK;
+LevelTiles[FULLBRICKBLOCK].tile_frect.x=34;
 
 //COIN
 LevelTiles[COIN].layer=1;
@@ -73,10 +78,77 @@ LevelTiles[EMPTYQUESTIONBLOCK].interactable=false;
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.x=349;
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.y=78;
 
+//PIPELEFTTOP
+//x:119 y:196
+LevelTiles[PIPELEFTTOP].layer=1;
+LevelTiles[PIPELEFTTOP].tile_type=PIPELEFTTOP;
+LevelTiles[PIPELEFTTOP].isFloor=true;
+LevelTiles[PIPELEFTTOP].interactable=false;
+LevelTiles[PIPELEFTTOP].tile_Pallete=TILE_PIPES;
+
+LevelTiles[PIPELEFTTOP].tile_frect.w=16;
+LevelTiles[PIPELEFTTOP].tile_frect.h=16;
+LevelTiles[PIPELEFTTOP].tile_frect.x=119;
+LevelTiles[PIPELEFTTOP].tile_frect.y=196;
+
+//PIPERIGHTTOP
+LevelTiles[PIPERIGHTTOP] = LevelTiles[PIPELEFTTOP];
+LevelTiles[PIPERIGHTTOP].tile_type=PIPERIGHTTOP;
+LevelTiles[PIPERIGHTTOP].tile_frect.x=136;
+
+//PIPELEFTBOTTOM
+LevelTiles[PIPELEFTBOTTOM]=LevelTiles[PIPELEFTTOP];
+LevelTiles[PIPELEFTBOTTOM].tile_type=PIPELEFTBOTTOM;
+LevelTiles[PIPELEFTBOTTOM].tile_frect.y=213;
+
+//PIPERIGHTBOTTOM
+LevelTiles[PIPERIGHTBOTTOM]=LevelTiles[PIPERIGHTTOP];
+LevelTiles[PIPERIGHTBOTTOM].tile_type=PIPERIGHTBOTTOM;
+LevelTiles[PIPERIGHTBOTTOM].tile_frect.y=213;
+
+
+//!BACKGROUND TILES
+
+
+//CASTLEEMPTYTOP
+LevelTiles[CASTLEEMPTYTOP].layer=1;
+LevelTiles[CASTLEEMPTYTOP].tile_type=CASTLEEMPTYTOP;
+LevelTiles[CASTLEEMPTYTOP].isFloor=false;
+LevelTiles[CASTLEEMPTYTOP].interactable=false;
+LevelTiles[CASTLEEMPTYTOP].tile_Pallete=TILE_GROUND;
+
+LevelTiles[CASTLEEMPTYTOP].tile_frect.w=16;
+LevelTiles[CASTLEEMPTYTOP].tile_frect.h=16;
+LevelTiles[CASTLEEMPTYTOP].tile_frect.x=68;
+LevelTiles[CASTLEEMPTYTOP].tile_frect.y=16;
+
+//CASTLEFULLTOP
+LevelTiles[CASTLEFULLTOP].layer=1;
+LevelTiles[CASTLEFULLTOP].tile_type=CASTLEFULLTOP;
+LevelTiles[CASTLEFULLTOP].isFloor=false;
+LevelTiles[CASTLEFULLTOP].interactable=false;
+LevelTiles[CASTLEFULLTOP].tile_Pallete=TILE_GROUND;
+
+LevelTiles[CASTLEFULLTOP].tile_frect.w=16;
+LevelTiles[CASTLEFULLTOP].tile_frect.h=16;
+LevelTiles[CASTLEFULLTOP].tile_frect.x=85;
+LevelTiles[CASTLEFULLTOP].tile_frect.y=16;
+
+//CASTLEDOORWAYTOP
+LevelTiles[CASTLEDOORWAYTOP].layer=1;
+LevelTiles[CASTLEDOORWAYTOP].tile_type=CASTLEDOORWAYTOP;
+LevelTiles[CASTLEDOORWAYTOP].isFloor=false;
+LevelTiles[CASTLEDOORWAYTOP].interactable=false;
+LevelTiles[CASTLEDOORWAYTOP].tile_Pallete=TILE_GROUND;
+
+LevelTiles[CASTLEDOORWAYTOP].tile_frect.w=16;
+LevelTiles[CASTLEDOORWAYTOP].tile_frect.h=16;
+LevelTiles[CASTLEDOORWAYTOP].tile_frect.x=102;
+LevelTiles[CASTLEDOORWAYTOP].tile_frect.y=16;
 
 
 
-//should probly use another system for this
+//!should probly use another system for this
 
 //GOOMBA
 LevelTiles[GOOMBA].layer=1;

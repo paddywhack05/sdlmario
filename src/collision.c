@@ -63,7 +63,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
         tile_hit->tile_frect.y=78;
         AddBlockBounce(tile_hit,y,x);
     }
-    if(tile_hit->tile_type==BRICKBLOCK){
+    if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK){
         if(!mario->isBig){
             AddBlockBounce(tile_hit,y,x);
         }else{

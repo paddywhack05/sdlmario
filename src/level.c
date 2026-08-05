@@ -76,10 +76,25 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
         if(i==height / 16 -5 && j>70 &&j<85){
-        newMap[i][j]=pLevelTiles[BRICKBLOCK];
+        newMap[i][j]=pLevelTiles[FULLBRICKBLOCK];
         }
         if(i==8&&j==50){
         newMap[i][j]=pLevelTiles[POWERQUESTIONBLOCK];
+        }
+        if(i==11&&j==90){
+        newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
+        }
+        if(i==11&&j==91){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
+        }
+        if(i==10&&j==90){
+        newMap[i][j]=pLevelTiles[PIPELEFTTOP];
+        }
+        if(i==10&&j==91){
+        newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
+        }
+        if(i==8&&j==5){
+        newMap[i][j]=pLevelTiles[FULLBRICKBLOCK];
         }
     }
 }
