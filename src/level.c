@@ -94,8 +94,17 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
         if(i==8&&j==5){
-        newMap[i][j]=pLevelTiles[FULLBRICKBLOCK];
+        newMap[i][j]=pLevelTiles[PULLEYROPE];
         }
+        /*if(i==8&&j==5){
+        newMap[i][j]=pLevelTiles[BULLETCANNON];
+        }
+        if(i==9&&j==5){
+        newMap[i][j]=pLevelTiles[BULLETMIDDLE];
+        }
+        if(i==10&&j==5){
+        newMap[i][j]=pLevelTiles[BULLETBASE];
+        }*/
     }
 }
 tileMap = newMap;
