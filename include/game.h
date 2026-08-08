@@ -120,6 +120,7 @@ typedef struct
     int currentSpriteIndex;
     int currentFragmentIndex;
     int currentFireBallIndex;
+    int loading;
     Enemy enemyList[5];
     tempSprite tempSprites[3];
     brickFragments fragmentList[8];

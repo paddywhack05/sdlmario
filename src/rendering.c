@@ -22,7 +22,6 @@ SDL_FRect FRectToFlooredFRect(SDL_FRect Frect){
     };
     return returnFRect;
 }
-meta_tile**tile_map; //loadmap();
 bool drawColor(SDL_Renderer *renderer,SDL_Color color){
     return SDL_SetRenderDrawColor(renderer,color.r,color.g,color.b,color.a);
 }
@@ -31,8 +30,7 @@ void initRenderer(SDL_Renderer *renderer){
     //SDL_SetRenderVSync(renderer, 1); 
     //const char*path=SDL_GetBasePath();
     //path = SDL_GetBasePath();
-    loadmap();
-    tile_map = tileMap;
+    //tile_map = tileMap;
     SDL_Log("path is %s",SDL_GetBasePath());
     initTextures(renderer);
 }
@@ -247,8 +245,8 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 addEnemy(i,j+mapOffSet);
                 continue;
             }
-            SDL_FRect selectFrect = tile_map[i][j+mapOffSet].tile_frect;
-            if(tile_map[i][j+mapOffSet].tile_type==COIN||tile_map[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tile_map[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){
+            SDL_FRect selectFrect = tileMap[i][j+mapOffSet].tile_frect;
+            if(tileMap[i][j+mapOffSet].tile_type==COIN||tileMap[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();
             }
             SDL_FRect tile_f={

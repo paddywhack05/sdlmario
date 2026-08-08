@@ -4,6 +4,8 @@
 #include"../include/level.h"
 #include"../include/tiles.h"
 meta_tile** tileMap;
+int rows=15;
+int cols=211;
 void loadcols(meta_tile **tileMap){
     for (int i = 0; i < rows; i++)
     {
@@ -109,4 +111,26 @@ for(int i = 0;i<rows;i++){
 }
 tileMap = newMap;
 //return tileMap;
+}
+
+void loadLevel(int level,int world){
+    char levelPath[30];
+
+    size_t strsize = SDL_snprintf(levelPath,30,"../levels/%d-%d.txt",world,level);
+    size_t size;
+    void *data = SDL_LoadFile(&levelPath[0],&size);
+    if(data==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
+    char *stringData = (char *)data;
+    SDL_Log("%s",stringData);
+    for(size_t i=0;i<(size);i++){
+        SDL_Log("%c",stringData[i]);
+    }
+
+    loadmap();
+    if(data!=NULL){
+        SDL_free(data);
+        data=NULL;
+    }
 }

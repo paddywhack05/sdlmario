@@ -1,7 +1,7 @@
 #ifndef LEVEL_H_
 #define LEVEL_H_
-#define rows 15
-#define cols 211
+//#define rows 15
+//#define cols 211
 enum tileTypes{
     GROUNDBLOCK,
     BRICKBLOCK,
@@ -56,6 +56,7 @@ typedef struct
 }meta_tile;
 
 void loadmap();
+void loadLevel(int level,int world);
 extern meta_tile** tileMap;
 
 

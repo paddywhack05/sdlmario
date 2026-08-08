@@ -40,6 +40,7 @@ void InitGameState(){
     gameState.currentSpriteIndex=0;
     gameState.currentFragmentIndex=0;
     gameState.currentFireBallIndex=0;
+    gameState.loading=0;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
