@@ -154,7 +154,7 @@ void enemyCollision(Enemy *enemy){
     enemy->x;
     enemy->y;
     int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
-    int enemyTileY = (int)SDL_floor((enemy->y) / 16.0);
+    int enemyTileY = (int)SDL_floor((enemy->hitBox.y) / 16.0);
     //int etx = enemyTileX*16;
     //int ety = enemyTileY*16;
     if(enemy->state==DEAD&&enemy->rotState==ROT_FLIPPED){
