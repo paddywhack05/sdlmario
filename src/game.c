@@ -41,6 +41,9 @@ void InitGameState(){
     gameState.currentFragmentIndex=0;
     gameState.currentFireBallIndex=0;
     gameState.loading=0;
+    gameState.levelPallete=UNDERWORLD;
+    gameState.specialPallete=NONE_SPECIAL;
+    gameState.backgroundColor=tileColor;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);

@@ -16,6 +16,17 @@ enum rotState{
     ROT_MIRRORED,
     ROT_FLIPPED
 };
+enum LevelTypes{
+    OVERWORLD,
+    UNDERWORLD,
+    CASTLE,
+    UNDERWATER,
+};
+enum specialTypes{
+    NONE_SPECIAL,
+    MUSHROOM_SPECIAL,
+    SNOW_SPECIAL,
+};
 typedef struct
 {
     int id;
@@ -44,6 +55,7 @@ typedef struct
     int y;
     int x;
     int yOffset;
+    int bouncyPallete;
     SDL_FRect selectFRectBox;
     meta_tile *tile_pointer;
     meta_tile copyTile;
@@ -121,6 +133,9 @@ typedef struct
     int currentFragmentIndex;
     int currentFireBallIndex;
     int loading;
+    int levelPallete;
+    int specialPallete;
+    SDL_Color backgroundColor;
     Enemy enemyList[5];
     tempSprite tempSprites[3];
     brickFragments fragmentList[8];

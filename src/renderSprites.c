@@ -34,8 +34,14 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 center.x=gameState.enemyList[i].w/2;
                 center.y=gameState.enemyList[i].h/2;
                 angle=180;
+            }//108
+            SDL_FRect selectFrect = gameState.enemyList[i].selectFrect;
+            if(texture==enemyTexture){
+                selectFrect.y+=32*gameState.levelPallete;
+            }else{
+                selectFrect.y+=108*gameState.levelPallete;
             }
-            bool success = SDL_RenderTextureRotated(renderer,texture,&gameState.enemyList[i].selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            bool success = SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){
                 SDL_Log("%s",SDL_GetError());
             }
@@ -53,7 +59,9 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         dstFrect.x=(float)gameState.bouncingBlock.x-RcameraPos;
         dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
         dstFrect=FRectToFlooredFRect(dstFrect);
-        SDL_RenderTexture(renderer,blockTexture,&gameState.bouncingBlock.selectFRectBox,&dstFrect);
+
+        SDL_FRect selectFrect = getBlockFrect(gameState.bouncingBlock.selectFRectBox,gameState.bouncingBlock.bouncyPallete);
+        SDL_RenderTexture(renderer,blockTexture,&selectFrect,&dstFrect);
     }
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("render the coin animation");
@@ -77,6 +85,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             .w=8,
             .h=8,
         };
+        selectFrect.y+=108*gameState.levelPallete;
         for(int i = 0;i<gameState.currentFragmentIndex;i++){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.fragmentList[i].h;

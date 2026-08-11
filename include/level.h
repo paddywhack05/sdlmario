@@ -3,6 +3,7 @@
 //#define rows 15
 //#define cols 211
 enum tileTypes{
+    NONE,
     GROUNDBLOCK,
     BRICKBLOCK,
     FULLBRICKBLOCK,

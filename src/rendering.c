@@ -38,7 +38,49 @@ void endRenderer(SDL_Renderer *renderer){
     SDL_DestroyTexture(marioTexture);
     SDL_DestroyTexture(blockTexture);
 }
-
+SDL_FRect getBlockFrect(SDL_FRect tile_frect,int tile_Pallete){
+    SDL_FRect selectFrect=tile_frect;
+        switch (tile_Pallete)
+        {
+        case TILE_PIPES:
+            if(gameState.levelPallete==UNDERWORLD){
+                selectFrect.x+=164;
+            }
+            if(gameState.levelPallete==CASTLE){
+                selectFrect.y+=84;
+            }
+            if(gameState.levelPallete==UNDERWATER){
+                selectFrect.x+=164;
+                selectFrect.y+=84;
+            }
+            break;
+        case TILE_GROUND:
+            if(gameState.levelPallete==UNDERWORLD){
+                selectFrect.x+=147;
+            }
+            if(gameState.levelPallete==CASTLE){
+                selectFrect.y+=84;
+            }
+            if(gameState.levelPallete==UNDERWATER){
+                selectFrect.x+=147;
+                selectFrect.y+=84;
+            }
+            break;
+        case TILE_WATER:
+            /* code */
+            break;
+        case TILE_COINS:
+            selectFrect.x+=96*gameState.levelPallete;
+            /* code */
+            break;
+        default:
+            break;
+        }
+        //Underworld x+147
+        //castle y+84
+        //underwater x+147  y+84
+return selectFrect;
+}
 SDL_FRect getMarioSprite(Player mario){
     int offsetX=0;
     int offsetY=0;
@@ -79,41 +121,7 @@ SDL_FRect getMarioSprite(Player mario){
         //    marioSprite.y = marioSprite.y-1;        
         //}
         return marioSprite;
-    }/*else if(!mario.hasFire){
-        marioSprite.x=80;
-        marioSprite.y=0;
-        marioSprite.w=16;
-        marioSprite.h=32;
-        switch (mario.animationState)
-        {
-        case IDLE:
-
-        break;
-        case RUN1:
-        
-        break;
-        case RUN2:
-            
-        break;
-        case RUN3:
-            
-        break;
-        case SLOWING:
-            
-        break;
-        case JUMPING:
-        
-        break;
-        case CROUCHED:
-            
-        break;
-        }
-        marioSprite.x = marioSprite.x+(marioSprite.w*mario.animationState);//offsetX
-        //if(mario.animationState>3){
-        //    marioSprite.y = marioSprite.y-1;        
-        //}
-        return marioSprite;
-    }*/else{
+    }else{
         marioSprite.x=80;
         marioSprite.y=32*(mario.pallete)+(16*mario.pallete);
         marioSprite.w=16;
@@ -228,7 +236,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         .y=0,
     };
     //SDL_RenderPoint();
-    drawColor(renderer,bgColor);
+    drawColor(renderer,gameState.backgroundColor);
     SDL_RenderFillRect(renderer,&bg_frect);
     drawColor(renderer,tileColor);
     //updateMapOffSet();
@@ -239,6 +247,9 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         int tilediff=(int)RcameraPos%16;
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
+            if(tileMap[i][j+mapOffSet].tile_type==NONE){
+                continue;
+            }
             //SDL_FRect tile_f;
             //!this is bad
             if(tileMap[i][j+mapOffSet].tile_type==GOOMBA||tileMap[i][j+mapOffSet].tile_type==GREENKOOPA||tileMap[i][j+mapOffSet].tile_type==BUZZYBEATLE){
@@ -246,6 +257,22 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 continue;
             }
             SDL_FRect selectFrect = tileMap[i][j+mapOffSet].tile_frect;
+            //tileMap[i][j+mapOffSet].tile_Pallete
+            if(gameState.specialPallete&&tileMap[i][j+mapOffSet].tile_Pallete==TILE_PIPES){
+                switch(gameState.specialPallete){
+                    case MUSHROOM_SPECIAL:
+                    selectFrect.y+=168;
+                    break;
+                    case SNOW_SPECIAL:
+                    selectFrect.y+=168;
+                    selectFrect.x+=164;
+                    break;
+                }
+            }
+            else if(gameState.levelPallete){
+                tileMap[i][j+mapOffSet].tile_frect;
+                selectFrect=getBlockFrect(tileMap[i][j+mapOffSet].tile_frect,tileMap[i][j+mapOffSet].tile_Pallete);
+            }
             if(tileMap[i][j+mapOffSet].tile_type==COIN||tileMap[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();
             }
