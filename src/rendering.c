@@ -82,8 +82,8 @@ SDL_FRect getBlockFrect(SDL_FRect tile_frect,int tile_Pallete){
 return selectFrect;
 }
 SDL_FRect getMarioSprite(Player mario){
-    int offsetX=0;
-    int offsetY=0;
+    //int offsetX=0;
+    //int offsetY=0;
     SDL_FRect marioSprite;
     if(!mario.isBig){
         //48 diff except for first small mario
@@ -270,7 +270,6 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 }
             }
             else if(gameState.levelPallete){
-                tileMap[i][j+mapOffSet].tile_frect;
                 selectFrect=getBlockFrect(tileMap[i][j+mapOffSet].tile_frect,tileMap[i][j+mapOffSet].tile_Pallete);
             }
             if(tileMap[i][j+mapOffSet].tile_type==COIN||tileMap[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){

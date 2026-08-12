@@ -54,9 +54,6 @@ int main(int argc, char* argv[]){
     loadLevel(1,1);
     //loadmap();
     bool running=true;
-    SDL_Keycode currentKeysDown[8]={0};
-    int frameCounter=0;
-    int marioAnimationIndex=0;
     Uint64 startTicks;
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
@@ -121,12 +118,6 @@ int main(int argc, char* argv[]){
             mario.marioEnemyHitbox.h = mario.h-4;
             mario.marioEnemyHitbox.x = mario.x-4;
             mario.marioEnemyHitbox.y = mario.y-4;
-            SDL_FRect bg_frect={
-                .w=width,
-                .h=height,
-                .x=0,
-                .y=0,
-            };
             //SDL_RenderClear(renderer);
             renderGame(renderer,mario);
             SDL_SetRenderTarget(renderer,NULL);

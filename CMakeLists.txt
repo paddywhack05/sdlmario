@@ -23,6 +23,12 @@ add_executable(
                 src/enemyAnimation.c
                 src/tiles.c
 )
+if(MSVC)
+  target_compile_options(${PROJECT_NAME}  PRIVATE /W4 /WX)
+else()
+  target_compile_options(${PROJECT_NAME}  PRIVATE -Wall -Wextra)
+endif()
+
 #add all headers to include
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 #add imgs to build

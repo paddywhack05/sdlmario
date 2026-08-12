@@ -273,14 +273,12 @@ void checkCoin(Player *mario){
             if(mtx<0||mty<0||mty>=15){
                 continue;
             }
-            mario->marioEnemyHitbox;
             if(tileMap[mty][mtx].tile_type==COIN){
                 if(marioX < mpx + 16 && marioX + marioWidth > mpx){
                     if(marioY < mpy + 16 && marioY + marioHeight > mpy){
                         SDL_Log("inside block");
                         //mario->coins++;
                         incrementCoins(mario);
-                        (void *)&tileMap[mty][mtx];
                         memset((void *)&tileMap[mty][mtx],0,sizeof(meta_tile));
                         //tileMap[mty][mtx];
                         return;
