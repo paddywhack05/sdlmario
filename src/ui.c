@@ -106,6 +106,14 @@ SDL_FRect coinSrcFrect={
     .w=8,
     .h=8,
 };
+if(gameState.levelPallete==UNDERWORLD){
+    coinSrcFrect.y+=16;
+}else if(gameState.levelPallete==CASTLE){
+    coinSrcFrect.x+=81;
+}else if(gameState.levelPallete==UNDERWATER){
+    coinSrcFrect.y+=16;
+    coinSrcFrect.x+=81;
+}
 SDL_FRect coinDestFrect={
     .x=88,
     .y=24,
