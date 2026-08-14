@@ -17,7 +17,7 @@ int getThrowTime(){
     return throwing;
 }
 
-void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState,const bool *keyboardState){
+void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
     if(mario->crouched/*&&(!keyboardState[SDL_SCANCODE_D] &&!keyboardState[SDL_SCANCODE_A]&&!keyboardState[SDL_SCANCODE_W])*/){
         mario->animationState=CROUCHED;
         return;
@@ -88,7 +88,7 @@ void AddFreezeAnimation(){
     powerUpTimer=48;
     gameState.gamePause=true;
 }
-void marioFreezeAnimation(Player *mario){
+void marioFreezeAnimation(){
     powerUpTimer--;
     if(!powerUpTimer){
         gameState.gamePause=false;
@@ -561,7 +561,7 @@ void updateAnimations(Player *mario){
     }
 fireFlowerAnimation();
     if(gameState.gamePause){
-        marioFreezeAnimation(mario);
+        marioFreezeAnimation();
         if(FireAnimationTimer){
             FirePowerUpAnimation(mario);
         }

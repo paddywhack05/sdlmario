@@ -10,6 +10,7 @@ void marioLoseLife(Player *mario){
         }
 }
 void marioDamage(Player *mario,int enemyIndex){
+    (void)enemyIndex;//for -W options
     if(mario->hasStar){
          //gameState.enemyList[enemyIndex].
          return;

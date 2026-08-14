@@ -37,7 +37,34 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             }//108
             SDL_FRect selectFrect = gameState.enemyList[i].selectFrect;
             if(texture==enemyTexture){
-                selectFrect.y+=32*gameState.levelPallete;
+                switch (gameState.enemyList[i].id)
+                {
+                    
+                case GREENKOOPA:
+                    //same as piranha
+                case PIRANHAPLANT:
+                    if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
+                        selectFrect.y+=32*UNDERWORLD;
+                    }else{
+                        goto default_case;
+                    }
+                    break;  
+                case REDKOOPA:
+                    selectFrect.y+=32*CASTLE;
+                    break;    
+                case HAMMERBRO:
+                    if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
+                        selectFrect.y+=32*UNDERWORLD;
+                    }else{
+                        goto default_case;
+                    }
+                    break;          
+                default:
+                    default_case:
+                    selectFrect.y+=32*gameState.levelPallete;
+                    break;
+                }
+                //selectFrect.y+=32*gameState.levelPallete;
             }else{
                 selectFrect.y+=108*gameState.levelPallete;
             }

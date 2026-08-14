@@ -38,6 +38,9 @@ enum tileTypes{
 
     GOOMBA,
     GREENKOOPA,
+    REDKOOPA,
+    PIRANHAPLANT,
+    HAMMERBRO,
     BUZZYBEATLE,
 };
 enum tilePalletes{

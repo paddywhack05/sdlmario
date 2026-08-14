@@ -32,7 +32,7 @@ for(int i = 0;i<rows;i++){
         if(i == height / 16 - 4 &&j>20 && j<25){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
-        if(i == height / 16 - 4 &&j==35 || i == height / 16 - 4 &&j==37 || i == height / 16 - 4 &&j==40 || i == height / 16 - 4 &&j==41){
+        if((i == height / 16 - 4 && j==35 )|| (i == height / 16 - 4 &&j==37 )|| (i == height / 16 - 4 &&j==40) || (i == height / 16 - 4 &&j==41)){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
         if(i == height / 16 - 3 &&j==12){
@@ -50,19 +50,19 @@ for(int i = 0;i<rows;i++){
         if(i==6&&j==35){
         newMap[i][j]=pLevelTiles[GOOMBA];
         }
-        if(i==8&&j==25||i==8&&j==27){
+        if((i==8&&j==25)||(i==8&&j==27)){
         newMap[i][j]=pLevelTiles[COINQUESTIONBLOCK];
         }
-        if(i==8&&j==26||i==8&&j==28||i==8&&j==29){
+        if((i==8&&j==26)||(i==8&&j==28)||(i==8&&j==29)){
         newMap[i][j]=pLevelTiles[COINQUESTIONBLOCK];
         }
-        if(i==12&&j==7||i==12&&j==8){
+        if((i==12&&j==7)||(i==12&&j==8)){
         newMap[i][j]=pLevelTiles[COIN];
         }
-        if(i==11&&j==14||i==11&&j==15){
+        if((i==11&&j==14)||(i==11&&j==15)){
         newMap[i][j]=pLevelTiles[COIN];
         }
-        if(i==(height/16)-3&&j==58||i==(height/16)-3&&j==60){
+        if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
         newMap[i][j]=pLevelTiles[GOOMBA];
         }
         if(i==(height/16)-3&&j==78){
@@ -116,7 +116,7 @@ tileMap = newMap;
 void loadLevel(int level,int world){
     char levelPath[30];
 
-    size_t strsize = SDL_snprintf(levelPath,30,"../levels/%d-%d.txt",world,level);
+    SDL_snprintf(levelPath,30,"../levels/%d-%d.txt",world,level);
     size_t size;
     void *data = SDL_LoadFile(&levelPath[0],&size);
     if(data==NULL){

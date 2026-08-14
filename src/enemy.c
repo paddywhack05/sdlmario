@@ -151,8 +151,6 @@ void DestroyEnemy(int index){
 
 void enemyCollision(Enemy *enemy){
     //enemy;
-    enemy->x;
-    enemy->y;
     int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
     int enemyTileY = (int)SDL_floor((enemy->hitBox.y) / 16.0);
     //int etx = enemyTileX*16;

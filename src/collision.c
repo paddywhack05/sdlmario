@@ -21,7 +21,7 @@ int setPoints(Player *mario){
 }
 
 void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
-        if(leftLegPoint.x > (marioTileX+i)*16 && leftLegPoint.x < (((marioTileX+i)*16)+16) || rightLegPoint.x > (marioTileX+i)*16 && rightLegPoint.x < (((marioTileX+i)*16)+16)){
+        if((leftLegPoint.x > (marioTileX+i)*16 && leftLegPoint.x < (((marioTileX+i)*16)+16)) || (rightLegPoint.x > (marioTileX+i)*16 && rightLegPoint.x < (((marioTileX+i)*16)+16))){
             if(mario->y+mario->h < 5+(marioTileY*16)){
 
             //SDL_Log("cooliding with da floor");
@@ -249,10 +249,10 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
             }
         }
     }
-    //mario->x=SDL_floor(mario->x);
+    return false;//this function does not need to be bool
 }
 void checkCoin(Player *mario){
-    float realMarioX = (mario->x+cameraPos);
+    //float realMarioX = (mario->x+cameraPos);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     marioTileY = (int)SDL_floor((mario->y+mario->h) / 16.0);
     /*mario->marioEnemyHitbox.w = mario->w-6;

@@ -35,6 +35,7 @@ void initRenderer(SDL_Renderer *renderer){
     initTextures(renderer);
 }
 void endRenderer(SDL_Renderer *renderer){
+    (void)renderer;//for -w
     SDL_DestroyTexture(marioTexture);
     SDL_DestroyTexture(blockTexture);
 }

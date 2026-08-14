@@ -132,7 +132,7 @@ void manageInput(Player *mario,const bool *state){
     }*/
     updateMapOffSet();
     gravity(mario);
-    acclerate(mario,speedAdded);
+    acclerate(mario);
    if(mario->grounded==true&&framesJumpHeld!=1){
     jumping=false;
     //SDL_Log("jump end");
@@ -154,12 +154,12 @@ void manageInput(Player *mario,const bool *state){
     if(!inputScancode){
         friction(mario);
     }
-    speedCheck(mario,speedAdded);
+    speedCheck(mario);
     //friction(mario);
     updateMapOffSet();
-    changeMarioAnimationState(mario,inputScancode,jumping,runstate,state);
+    changeMarioAnimationState(mario,inputScancode,jumping,runstate);
 }
-void acclerate(Player *mario,float speedAdded){
+void acclerate(Player *mario){
     //float nextpos = mario->x+mario->xSpeed;
     mario->x+=mario->xSpeed;
     //collisionCheck(mario);
@@ -223,7 +223,7 @@ void friction(Player *mario){
         mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
     }
 }
-void speedCheck(Player *mario,float speedAdded){
+void speedCheck(Player *mario){
     if(mario->xSpeed>MAXRUNSPEED){
         mario->xSpeed=MAXRUNSPEED;
     }

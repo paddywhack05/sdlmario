@@ -12,8 +12,11 @@
 #include "../include/power.h"
 #include"../include/tiles.h"
 const int targetFps = 60;
-const int DELAY = 1000000000/*1e+9*/ / targetFps;
+const Uint64 DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
+    //for -W options
+    (void)argc;
+    (void)argv;
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Event event;

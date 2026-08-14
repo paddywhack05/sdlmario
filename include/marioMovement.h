@@ -4,9 +4,9 @@
 #define MAXRUNSPEED 3.5
 #define MAXFALLSPEED 4.3125
 void manageInput(Player *mario,const bool *state);
-void acclerate(Player *mario,float speedAdded);
+void acclerate(Player *mario);
 void friction(Player *mario);
-void speedCheck(Player *mario,float speedAdded);
+void speedCheck(Player *mario);
 void cancelJump();
 enum runState{
     WALKING,

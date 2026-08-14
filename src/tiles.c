@@ -8,7 +8,6 @@ meta_tile *pLevelTiles=&LevelTiles[0];//10
 //LevelTiles[GROUNDBLOCK].layer=1;
 void initLevelTiles(){
 //GROUNDBLOCK
-LevelTiles[GROUNDBLOCK];
 LevelTiles[GROUNDBLOCK].layer=1;
 LevelTiles[GROUNDBLOCK].tile_type=GROUNDBLOCK;
 LevelTiles[GROUNDBLOCK].isFloor=true;
@@ -50,7 +49,6 @@ LevelTiles[COIN].tile_frect.x=298;
 LevelTiles[COIN].tile_frect.y=95;
 
 //QUESTIONBLOCK
-LevelTiles[QUESTIONBLOCK];
 LevelTiles[QUESTIONBLOCK].layer=1;
 LevelTiles[QUESTIONBLOCK].tile_type=QUESTIONBLOCK;
 LevelTiles[QUESTIONBLOCK].isFloor=true;
@@ -80,7 +78,6 @@ LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.y=78;
 
 
 //SOLIDBLOCK
-LevelTiles[SOLIDBLOCK];
 LevelTiles[SOLIDBLOCK].layer=1;
 LevelTiles[SOLIDBLOCK].tile_type=SOLIDBLOCK;
 LevelTiles[SOLIDBLOCK].isFloor=true;
@@ -93,7 +90,6 @@ LevelTiles[SOLIDBLOCK].tile_frect.x=0;
 LevelTiles[SOLIDBLOCK].tile_frect.y=33;
 
 //UNDERWATERBLOCK
-LevelTiles[UNDERWATERBLOCK];
 LevelTiles[UNDERWATERBLOCK].layer=1;
 LevelTiles[UNDERWATERBLOCK].tile_type=UNDERWATERBLOCK;
 LevelTiles[UNDERWATERBLOCK].isFloor=true;
