@@ -76,7 +76,17 @@ LevelTiles[EMPTYQUESTIONBLOCK].interactable=false;
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.x=349;
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.y=78;
 
+//EMPTYBLOCK
+LevelTiles[EMPTYBLOCK].layer=1;
+LevelTiles[EMPTYBLOCK].isFloor=true;
+LevelTiles[EMPTYBLOCK].tile_Pallete=TILE_GROUND;
+LevelTiles[EMPTYBLOCK].tile_type=EMPTYBLOCK;
+LevelTiles[EMPTYBLOCK].interactable=false;
 
+LevelTiles[EMPTYBLOCK].tile_frect.x=51;
+LevelTiles[EMPTYBLOCK].tile_frect.y=16;
+LevelTiles[EMPTYBLOCK].tile_frect.w=16;
+LevelTiles[EMPTYBLOCK].tile_frect.h=16;
 //SOLIDBLOCK
 LevelTiles[SOLIDBLOCK].layer=1;
 LevelTiles[SOLIDBLOCK].tile_type=SOLIDBLOCK;

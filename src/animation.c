@@ -397,6 +397,10 @@ void animateTheBlock(){
     //gameState.bouncingBlock.yOffset=-10;
     //gameState.bouncingBlock.y = gameState.bouncingBlock.y + gameState.bouncingBlock.yOffset;
     if(gameState.bouncingBlock.frames==15){
+        //!THIS will have to change depending on whether the block was a brick and make me regret not using indexed sprites
+        //brick or invis block = EMPTYBLOCK
+        //question block = EMPTYCOINBLOCK
+        //may need to rework how bouncy block saves the block
         memcpy(gameState.bouncingBlock.tile_pointer,&gameState.bouncingBlock.copyTile,sizeof(meta_tile));
         memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     }

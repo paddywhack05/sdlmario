@@ -134,6 +134,7 @@ typedef struct
     int currentFireBallIndex;
     int loading;
     int levelPallete;
+    int worldType;
     int specialPallete;
     SDL_Color backgroundColor;
     Enemy enemyList[5];

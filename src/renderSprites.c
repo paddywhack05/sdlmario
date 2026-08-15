@@ -8,6 +8,54 @@
 #include "../include/renderSprites.h"
 #include "../include/textures.h"
 #include "../include/enemy.h"
+SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
+    bouncyBlock->copyTile.tile_type;
+    SDL_FRect selectFrect={
+        .x=0,
+        .y=0,
+        .w=16,
+        .h=16,
+    };
+    if(bouncyBlock->copyTile.tile_type==BRICKBLOCK){
+        //180 8
+        selectFrect.x=180;
+        selectFrect.y=8;
+        selectFrect.y+=108*gameState.levelPallete;
+        return selectFrect;
+    }else if(bouncyBlock->copyTile.tile_type==FULLBRICKBLOCK){
+        selectFrect.x=198;
+        selectFrect.y=8;
+        selectFrect.y+=108*gameState.levelPallete;
+        return selectFrect;    
+    }
+    switch (gameState.levelPallete)
+    {
+    case OVERWORLD:
+        selectFrect.x=216;
+        selectFrect.y=8;
+        break;
+    case UNDERWORLD:
+
+    case CASTLE:
+        if(gameState.worldType==OVERWORLD){
+        selectFrect.x=216;
+        selectFrect.y=224;
+        }else{
+        selectFrect.x=234;
+        selectFrect.y=116;
+        }
+        break;
+    case UNDERWATER:
+        //impossible
+        selectFrect.x=216;
+        selectFrect.y=332;       
+        break;
+        
+    default:
+        break;
+    }
+    return selectFrect;
+}
 
 void RenderSprites(SDL_Renderer *renderer,int layer){
     if(gameState.currentEnemyIndex>0){
@@ -87,8 +135,8 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         dstFrect.y=(float)(gameState.bouncingBlock.y+gameState.bouncingBlock.yOffset);
         dstFrect=FRectToFlooredFRect(dstFrect);
 
-        SDL_FRect selectFrect = getBlockFrect(gameState.bouncingBlock.selectFRectBox,gameState.bouncingBlock.bouncyPallete);
-        SDL_RenderTexture(renderer,blockTexture,&selectFrect,&dstFrect);
+        SDL_FRect selectFrect = getBouncyBlockFrect(&gameState.bouncingBlock);// getBlockFrect(gameState.bouncingBlock.selectFRectBox,gameState.bouncingBlock.bouncyPallete);
+        SDL_RenderTexture(renderer,spriteTexture,&selectFrect,&dstFrect);
     }
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("render the coin animation");

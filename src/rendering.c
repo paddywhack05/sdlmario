@@ -71,7 +71,7 @@ SDL_FRect getBlockFrect(SDL_FRect tile_frect,int tile_Pallete){
             /* code */
             break;
         case TILE_COINS:
-            selectFrect.x+=96*gameState.levelPallete;
+            selectFrect.x+=96*gameState.worldType;
             /* code */
             break;
         default:
