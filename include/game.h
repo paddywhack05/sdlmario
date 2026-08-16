@@ -125,6 +125,7 @@ typedef struct
 {
     bool playerPause;
     bool gamePause;
+    Uint8 frameCounter;
     int timer;
     int world;
     int level;

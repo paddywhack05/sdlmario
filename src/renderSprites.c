@@ -9,7 +9,7 @@
 #include "../include/textures.h"
 #include "../include/enemy.h"
 SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
-    bouncyBlock->copyTile.tile_type;
+    //bouncyBlock->copyTile.tile_type;
     SDL_FRect selectFrect={
         .x=0,
         .y=0,

@@ -102,6 +102,7 @@ int main(int argc, char* argv[]){
         if(gameState.playerPause) continue;
         SDL_PumpEvents();
         //frameRuleTick();
+        gameState.frameCounter++;
         updateFlashState();
         marioInvincibleTick(&mario);
         if(!gameState.gamePause){

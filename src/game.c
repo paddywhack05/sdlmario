@@ -33,6 +33,7 @@ SDL_Color tileColor={
 };
 game_t gameState;
 void InitGameState(){
+    gameState.frameCounter=0;
     gameState.timer=400;
     gameState.world=1;
     gameState.level=1;
