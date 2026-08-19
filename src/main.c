@@ -106,13 +106,13 @@ int main(int argc, char* argv[]){
         updateFlashState();
         marioInvincibleTick(&mario);
         if(!gameState.gamePause){
-            timerTick();
-        frameRuleTick();
         //collisionCheck(&mario);
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
         enemyAI();
         FireBallAi();
+            timerTick();
+        frameRuleTick();
         //collisionCheck(&mario);
         }
         updateAnimations(&mario);

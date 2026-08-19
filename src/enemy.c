@@ -13,6 +13,7 @@ void addEnemy(int yIndex, int xIndex){
         .layer = FOREGROUND,
         .xSpeed=0,
         .ySpeed=0,
+        .timer=0,
         .x=(float)(xIndex*16),
         .y=(float)yIndex*16,
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
@@ -44,6 +45,7 @@ void stompEnemy(Player *mario,int index){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=SHELL;
+        gameState.enemyList[index].timer=16;
     }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
         mario->ySpeed = -4;

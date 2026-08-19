@@ -24,20 +24,26 @@ void updateKoopa(int i){
         gameState.enemyList[i].mirrored=false;
     }
         if(gameState.enemyList[i].state==SHELL){
+            if(!(*gameState.pFrameRuleCounter)){//get up works on frame rules
+                if(gameState.enemyList[i].timer){
+                    SDL_Log("timer tick koopa %d,frameruletimer %d",gameState.enemyList[i].timer,*gameState.pFrameRuleCounter);
+                    gameState.enemyList[i].timer--;
+                }
+            }
             //SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
             gameState.enemyList[i].frames++;
             if(gameState.enemyList[i].frames<=179){
                 gameState.enemyList[i].selectFrect.x=160;
                 //DestroyEnemy(i);
             }else{
-                if(goombaUpdate==8){
+                //if(goombaUpdate==8){
                     if(mirrored==true){
                     gameState.enemyList[i].selectFrect.x=160;
                     }else{
                     gameState.enemyList[i].selectFrect.x=176;
                     }
-                }
-                if(gameState.enemyList[i].frames==240){
+                //}
+                if(/*gameState.enemyList[i].frames==240*/!gameState.enemyList[i].timer){
                     gameState.enemyList[i].state=ALIVE;
                     gameState.enemyList[i].frames=0;
                     if(goombaUpdate==8){

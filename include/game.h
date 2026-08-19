@@ -9,7 +9,6 @@ extern SDL_Color bgColor;
 extern SDL_Color marioColor;
 extern SDL_Color tileColor;
 extern SDL_Color greenColor;
-extern int frameRule;
 extern int levelTime;
 enum rotState{
     ROT_DEFAULT,
@@ -34,6 +33,7 @@ typedef struct
     int layer;
     int state;
     int frames;
+    int timer;
     bool mirrored;
     int rotState;
     int direction;
@@ -126,6 +126,7 @@ typedef struct
     bool playerPause;
     bool gamePause;
     Uint8 frameCounter;
+    Uint8 *pFrameRuleCounter;
     int timer;
     int world;
     int level;
