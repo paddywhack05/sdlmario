@@ -112,7 +112,14 @@ int main(int argc, char* argv[]){
         enemyAI();
         FireBallAi();
             timerTick();
+        if(*gameState.pFrameRuleCounter==0){
+            if(gameState.multiCoin.timer){
+            gameState.multiCoin.timer--;
+            SDL_Log("multi coin timer %d",gameState.multiCoin.timer);
+            }
+        }
         frameRuleTick();
+        //11 frame rules
         //collisionCheck(&mario);
         }
         updateAnimations(&mario);

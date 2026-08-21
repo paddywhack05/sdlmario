@@ -63,8 +63,33 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
         tile_hit->tile_frect.y=78;
         AddBlockBounce(tile_hit,y,x);
     }
-    if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK){
-        if(!mario->isBig){
+    if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK||tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK){
+        if((tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK)){
+            /*
+            in the original smb1 I think the tiles had state like if they had never been hit. Mine dont so if 2 multi coin blocks
+            are on the same screen and you go hit one then the other it goes on forever. The timer gets reset when you hit the other
+            block. But I dont think there are ever two on one screen in smb1 so it should be fine maybe the same bug exists there aswell
+            and it was intentional to space them out to avoid an infinite coin glitch.
+            */
+            if(gameState.multiCoin.blockPointer==NULL||gameState.multiCoin.blockPointer!=tile_hit){
+                gameState.multiCoin.timer=11;
+                gameState.multiCoin.blockPointer=tile_hit;
+            }else if(!gameState.multiCoin.timer){
+                tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+                tile_hit->tile_frect.x=51;
+                tile_hit->tile_frect.y=16;
+
+                incrementCoins(mario);//bad but works
+                addCoinAnimation(y-16,x+4);
+                mario->score+=200;
+            }
+            if(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK){
+            incrementCoins(mario);
+            addCoinAnimation(y-16,x+4);
+            mario->score+=200;
+            }
+    }
+        if(!mario->isBig||(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK)){
             AddBlockBounce(tile_hit,y,x);
         }else{
             AddBrickFragments(tile_hit,y,x);

@@ -67,7 +67,7 @@ void InitGameState(){
     gameState.currentFireBallIndex=0;
     gameState.loading=0;
     gameState.levelPallete=CASTLE;
-    gameState.worldType=OVERWORLD;
+    gameState.worldType=CASTLE;
     gameState.specialPallete=NONE_SPECIAL;
     gameState.backgroundColor=tileColor;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));

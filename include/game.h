@@ -101,6 +101,13 @@ typedef struct
 
 typedef struct
 {
+    Uint8 timer;
+    meta_tile* blockPointer;
+
+}multiCoinBlock;
+
+typedef struct
+{
     SDL_FRect marioEnemyHitbox;
     int lives;
     int animationState;
@@ -144,6 +151,7 @@ typedef struct
     brickFragments fragmentList[8];
     fireBall fireBalls[2];
     BouncyBlock bouncingBlock;
+    multiCoinBlock multiCoin;
 
 }game_t;
 enum marioPallete{

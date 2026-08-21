@@ -96,7 +96,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
         if(i==8&&j==5){
-        newMap[i][j]=pLevelTiles[EMPTYBLOCK];
+        newMap[i][j]=pLevelTiles[MULTICOINBLOCK];
         }
         /*if(i==8&&j==5){
         newMap[i][j]=pLevelTiles[BULLETCANNON];
