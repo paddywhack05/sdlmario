@@ -244,11 +244,11 @@ void moveEnemy(){
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyTileCollision(&gameState.enemyList[i]);
+            gameState.enemyList[i].frames=0;
+        }else if(gameState.enemyList[i].state==ALIVE){
             if(doCollision){
             enemyCollision(&gameState.enemyList[i]);
             }
-            gameState.enemyList[i].frames=0;
-        }else if(gameState.enemyList[i].state==ALIVE){
             gameState.enemyList[i].frames++;
         }
     }
