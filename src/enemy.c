@@ -188,9 +188,14 @@ void enemyCollision(Enemy *enemy){
                     //DestroyEnemy(i);
                     return;
                 }
-                enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+                if(enemy->hitBox.x<gameState.enemyList[i].hitBox.x){
+                    gameState.enemyList[i].direction=Enemy_Right;
+                }else{
+                    gameState.enemyList[i].direction=Enemy_Left;
+                }
+                //enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 //gameState.enemyList[i].direction=(enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
-                gameState.enemyList[i].direction=(gameState.enemyList[i].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+                //gameState.enemyList[i].direction=(gameState.enemyList[i].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 return; 
             }
         }
@@ -240,15 +245,17 @@ void moveEnemy(){
             }
             //gameState.enemyList[i].frames=0;
         }
+        if(gameState.enemyList[i].state==ALIVE){
+            if(doCollision){
+            enemyCollision(&gameState.enemyList[i]);
+            }
+        }
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyTileCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].frames=0;
         }else if(gameState.enemyList[i].state==ALIVE){
-            if(doCollision){
-            enemyCollision(&gameState.enemyList[i]);
-            }
             gameState.enemyList[i].frames++;
         }
     }
