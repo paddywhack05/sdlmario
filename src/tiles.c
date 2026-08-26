@@ -2,8 +2,8 @@
 #include"../include/level.h"
 #include"../include/tiles.h"
 #include <SDL3/SDL.h>
-meta_tile LevelTiles[LEVELTILESIZE];
-meta_tile *pLevelTiles=&LevelTiles[0];//10
+meta_tile LevelTiles[LEVELTILE_MAX];
+meta_tile *pLevelTiles=&LevelTiles[0];//BUZZYBEATLE
 
 //LevelTiles[GROUNDBLOCK].layer=1;
 void initLevelTiles(){

@@ -45,6 +45,8 @@ enum tileTypes{
     PIRANHAPLANT,
     HAMMERBRO,
     BUZZYBEATLE,
+
+    LEVELTILE_MAX,
 };
 enum tilePalletes{
     TILE_PIPES,
