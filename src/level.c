@@ -114,11 +114,12 @@ tileMap = newMap;
 }
 
 void loadLevel(int level,int world){
-    char levelPath[30];
-
-    SDL_snprintf(levelPath,30,"../levels/%d-%d.txt",world,level);
+    char *levelPath = SDL_malloc(1024);
+    SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
     size_t size;
     void *data = SDL_LoadFile(&levelPath[0],&size);
+    SDL_free(levelPath);
+    levelPath=NULL;
     if(data==NULL){
         SDL_Log("%s",SDL_GetError());
     }

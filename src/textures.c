@@ -41,9 +41,11 @@ void ChangeColor(SDL_Surface *surface,const SDL_PixelFormatDetails *surfaceForma
 }
 
 static int SDLCALL initMisc(void *ptr){
-
-    miscSurface = IMG_Load("../imgs/misc-9.png");
-    if(miscSurface ==NULL){
+    //snprintf SDL_GetBasePath()
+    char *pSurfacePath = SDL_malloc(1024);
+    SDL_snprintf(pSurfacePath,1024,"%simgs/misc-9.png",SDL_GetBasePath());
+    miscSurface = IMG_Load(pSurfacePath);//"../imgs/misc-9.png" relative path
+    if(miscSurface == NULL){
         SDL_Log("%s",SDL_GetError());
     }
     const SDL_PixelFormatDetails *miscSurfaceFormat = SDL_GetPixelFormatDetails(miscSurface->format);
@@ -72,11 +74,17 @@ static int SDLCALL initMisc(void *ptr){
     SDL_UnlockSurface(miscSurface);
     SDL_SetSurfaceColorKey(miscSurface,true,SDL_MapRGB(miscSurfaceFormat,NULL,0,41,140));
 
-    SDL_SavePNG(miscSurface,"../img_cache/misc_9.png");
+    SDL_snprintf(pSurfacePath,1024,"%simg_cache/misc-9.png",SDL_GetBasePath());
+
+    SDL_SavePNG(miscSurface,pSurfacePath);//../img_cache/misc_9.png relative path
+
+    SDL_free(pSurfacePath);
 
 }
 static int SDLCALL initSprite(void *ptr){
-     spriteSurface = IMG_Load("../imgs/items-objects-2.png");
+    char *pSurfacePath = SDL_malloc(1024);
+    SDL_snprintf(pSurfacePath,1024,"%simgs/items-objects-2.png",SDL_GetBasePath());
+     spriteSurface = IMG_Load(pSurfacePath);//../imgs/items-objects-2.png" relative path
     if(spriteSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
@@ -93,28 +101,37 @@ static int SDLCALL initSprite(void *ptr){
     };
     ChangeColor(spriteSurface,spriteSurfaceFormat,&SpriteReplaceColors,1,SpriteChromaColor);
     SDL_SetSurfaceColorKey(spriteSurface,true,SDL_MapRGB(spriteSurfaceFormat,NULL,0,41,140));
-    SDL_SavePNG(spriteSurface,"../img_cache/items-objects-2.png");
+    SDL_snprintf(pSurfacePath,1024,"%simg_cache/items-objects-2.png",SDL_GetBasePath());
+    SDL_SavePNG(spriteSurface,pSurfacePath);//../img_cache/items-objects-2.png relative path
+    SDL_free(pSurfacePath);
 }
 static int SDLCALL initEnemy(void *ptr){
-     enemySurface = IMG_Load("../imgs/enemies-4.png");
+    char *pSurfacePath = SDL_malloc(1024);
+    SDL_snprintf(pSurfacePath,1024,"%simgs/enemies-4.png",SDL_GetBasePath());
+     enemySurface = IMG_Load(pSurfacePath);//../imgs/enemies-4.png relative path
     if(enemySurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
     const SDL_PixelFormatDetails *enemySurfaceFormat = SDL_GetPixelFormatDetails(enemySurface->format);
-    
+    SDL_free(pSurfacePath);
     //SDL_SetSurfaceColorKey(enemySurface,true,SDL_MapRGB(enemySurfaceFormat,NULL,0,41,140));
 }
 static int SDLCALL initMario(void *ptr){
     //marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
-    marioSurface = IMG_Load("../imgs/mario-luigi_improved.png");
+    char *pSurfacePath = SDL_malloc(1024);
+    SDL_snprintf(pSurfacePath,1024,"%simgs/mario-luigi_improved.png",SDL_GetBasePath());
+    marioSurface = IMG_Load(pSurfacePath);//../imgs/mario-luigi_improved.png relative path
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
+    SDL_free(pSurfacePath);
     //const SDL_PixelFormatDetails *marioSurfaceFormat = SDL_GetPixelFormatDetails(marioSurface->format);
     //SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
 }
 static int SDLCALL initBlocks(void *ptr){
-    blockSurface = IMG_Load("../imgs/oldblocks.png");
+    char *pSurfacePath = SDL_malloc(1024);
+    SDL_snprintf(pSurfacePath,1024,"%simgs/oldblocks.png",SDL_GetBasePath());// ../imgs/oldblocks.png relative path
+    blockSurface = IMG_Load(pSurfacePath);
     if(blockSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
     }
@@ -131,7 +148,7 @@ static int SDLCALL initBlocks(void *ptr){
     };
     ChangeColor(blockSurface,blockSurfaceFormat,&SpriteReplaceColors,1,SpriteChromaColor);
     SDL_SetSurfaceColorKey(blockSurface,true,SDL_MapRGB(blockSurfaceFormat,NULL,0,41,140));
-
+    SDL_free(pSurfacePath);
 }
 
 void makeTextures(SDL_Renderer *renderer){
