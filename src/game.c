@@ -66,8 +66,8 @@ void InitGameState(){
     gameState.currentFragmentIndex=0;
     gameState.currentFireBallIndex=0;
     gameState.loading=0;
-    gameState.levelPallete=SNOW_SPECIAL;
-    gameState.worldType=OVERWORLD;
+    gameState.levelPallete=CASTLE;
+    gameState.worldType=CASTLE;
     gameState.specialPallete=NONE_SPECIAL;
     gameState.backgroundColor=tileColor;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));

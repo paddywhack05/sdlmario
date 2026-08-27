@@ -16,13 +16,13 @@ SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
         .w=16,
         .h=16,
     };
-    if(bouncyBlock->copyTile.tile_type==BRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINBLOCK){
+    if(bouncyBlock->copyTile.tile_type==BRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINBLOCK||bouncyBlock->copyTile.tile_type==POWERUPBLOCK){
         //180 8
         selectFrect.x=180;
         selectFrect.y=8;
         selectFrect.y+=108*gameState.levelPallete;
         return selectFrect;
-    }else if(bouncyBlock->copyTile.tile_type==FULLBRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINFULLBLOCK){
+    }else if(bouncyBlock->copyTile.tile_type==FULLBRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINFULLBLOCK||bouncyBlock->copyTile.tile_type==POWERUPFULLBLOCK){
         selectFrect.x=198;
         selectFrect.y=8;
         selectFrect.y+=108*gameState.levelPallete;
