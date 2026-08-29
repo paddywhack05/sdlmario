@@ -187,6 +187,9 @@ void makeTextures(SDL_Renderer *renderer){
     miscTexture = SDL_CreateTextureFromSurface(renderer, miscSurface);
     SDL_SetTextureScaleMode(miscTexture,SDL_SCALEMODE_PIXELART);
     SDL_DestroySurface(miscSurface);
+    if(miscTexture==NULL){
+        SDL_Log("%s",SDL_GetError());
+    }
 }
 
 void initTextures(SDL_Renderer *renderer){

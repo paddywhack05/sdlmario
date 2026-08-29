@@ -294,6 +294,9 @@ void enemyGravity(){
         centerPoint.y=gameState.enemyList[i].y+gameState.enemyList[i].h;
         //SDL_Log("%d center Point,x:%f,Y:%f",i,centerPoint.x,centerPoint.y);
         for(int j = -2;j<3;j++){
+            if(enemyTileX+j<0){
+                continue;
+            }
         if(tileMap[enemyTileY][enemyTileX+j].isFloor){
             //SDL_Log("floor block %d",j);
             //SDL_Log("floor");
@@ -336,10 +339,10 @@ void PowerUpAi(){
     if(powerUpIndex==-1){
         return;
     }
-    if(gameState.enemyList[powerUpIndex].id!=MUSHROOM&&gameState.enemyList[powerUpIndex].id!=FIREFLOWER){
-        powerUpPointer=NULL;
-        powerUpIndex=-1;
-    }
+    ///if(gameState.enemyList[powerUpIndex].id!=MUSHROOM&&gameState.enemyList[powerUpIndex].id!=FIREFLOWER){
+    //    powerUpPointer=NULL;
+    //    powerUpIndex=-1;
+    //} THIS IS HORRIBLEEEEEEE
     if(powerUpPointer == gameState.bouncingBlock.tile_pointer){
         return;
     }
@@ -351,6 +354,9 @@ void PowerUpAi(){
         powerUpSpawnAnimation(&gameState.enemyList[powerUpIndex]);
         return;
     }
+        if(gameState.currentEnemyIndex>100){
+
+        }
     if(gameState.enemyList[powerUpIndex].id==MUSHROOM){
         gameState.enemyList[powerUpIndex].x += gameState.enemyList[powerUpIndex].direction;
         gameState.enemyList[powerUpIndex].hitBox.x = gameState.enemyList[powerUpIndex].x+2;
