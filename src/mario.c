@@ -10,8 +10,9 @@ void marioLoseLife(Player *mario){
         }
 }
 void marioDamage(Player *mario,int enemyIndex){
-    (void)enemyIndex;//for -W options
-    if(mario->hasStar){
+    //(void)enemyIndex;//for -W options
+    if(mario->starTimer){
+        addInstaDeathAnimation(enemyIndex,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right);
          //gameState.enemyList[enemyIndex].
          return;
     }
@@ -55,6 +56,9 @@ void marioPowerUp(Player *mario){
         mario->pallete=PALLETE_FIRE;
         return;
     }
+}
+void marioSetStarPower(Player *mario){
+    mario->starTimer=35;
 }
 void marioInvincibleTick(Player *mario){
     if(!mario->invincible){

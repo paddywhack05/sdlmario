@@ -9,4 +9,5 @@ void makeMarioHitbox(Player *mario);
 void marioPowerUp(Player *mario);
 int getMarioPoints(Player *mario,SDL_FPoint *pointArray);
 void marioInvincibleTick(Player *mario);
+void marioSetStarPower(Player *mario);
 #endif

@@ -9,6 +9,7 @@ extern SDL_Color bgColor;
 extern SDL_Color marioColor;
 extern SDL_Color tileColor;
 extern SDL_Color greenColor;
+#define SPECIAL_SLOT 5
 extern int levelTime;
 enum rotState{
     ROT_DEFAULT,
@@ -124,7 +125,7 @@ typedef struct
     bool isBig;
     bool hasFire;
     int invincible;
-    bool hasStar;
+    int starTimer;
     bool grounded;
     bool crouched;
 }Player;
@@ -146,7 +147,7 @@ typedef struct
     int worldType;
     int specialPallete;
     SDL_Color backgroundColor;
-    Enemy enemyList[5];
+    Enemy enemyList[6];
     tempSprite tempSprites[3];
     brickFragments fragmentList[8];
     fireBall fireBalls[2];

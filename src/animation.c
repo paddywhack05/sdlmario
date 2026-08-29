@@ -284,7 +284,7 @@ void addBricksWhenFull(int y, int x){//this is bad and i dont know if it will 10
     int freeSpaceIndexes[4];
         int numFree = 8-gameState.currentFragmentIndex;
         int currentIndex = 4-numFree;
-        for (int i = gameState.currentEnemyIndex;i<8;i++){
+        for (int i = gameState.currentFragmentIndex;i<8;i++){ //this was secretly the problem the whole time used wrong index
             if(!gameState.fragmentList[i].w){
             freeSpaceIndexes[currentIndex]=i;
             currentIndex++;
@@ -548,7 +548,29 @@ void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
     gameState.enemyList[index].xSpeed=direction;
     gameState.enemyList[index].ySpeed=-2;
 }
-
+void updateMarioStarEffect(Player *mario){
+    static int starEffectUpdate=0;
+    if(starEffectUpdate){
+        int baseMarioPallete = mario->hasFire ? PALLETE_FIRE : PALLETE_MARIO;
+        //if(mario->pallete)
+        switch (mario->pallete)
+        {
+        case PALLETE_INV1:
+            mario->pallete=PALLETE_INV2OW;
+            break;
+        case PALLETE_INV2OW:
+            mario->pallete=baseMarioPallete;
+            break;
+        case PALLETE_INV3OW:
+            mario->pallete=PALLETE_INV1;
+            break;
+        default:
+            mario->pallete=PALLETE_INV3OW;
+            break;
+        }
+    }
+    starEffectUpdate = !starEffectUpdate;
+}
 void updateAnimations(Player *mario){
     if(!gameState.gamePause){
     if(gameState.bouncingBlock.tile_pointer!=NULL){
@@ -557,6 +579,9 @@ void updateAnimations(Player *mario){
     updateEnemy();
     animateFragments();
     animateFireBallExplosion();
+    if(mario->starTimer){
+    updateMarioStarEffect(mario);
+    }
 }
     updateSpriteState();
     if(gameState.currentSpriteIndex>0){

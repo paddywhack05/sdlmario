@@ -71,7 +71,7 @@ void InitGameState(){
     gameState.specialPallete=NONE_SPECIAL;
     gameState.backgroundColor=tileColor;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
-    memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*5);
+    memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*6);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
     memset((void *)&gameState.fragmentList[0],0,sizeof(brickFragments)*8);
     memset((void *)&gameState.fireBalls[0],0,sizeof(fireBall)*2);

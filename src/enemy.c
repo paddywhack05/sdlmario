@@ -35,6 +35,10 @@ void addEnemy(int yIndex, int xIndex){
 
 }
 void stompEnemy(Player *mario,int index){
+    if(mario->starTimer){
+        addInstaDeathAnimation(index,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right);
+        return;
+    }
     if(gameState.enemyList[index].id==GOOMBA){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
@@ -143,8 +147,9 @@ meta_tile* powerUpPointer;
 int powerUpIndex=-1;
 
 void DestroyEnemy(int index){
-    if(index<powerUpIndex){
-        powerUpIndex--;
+    if(index==powerUpIndex){
+        memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
+        return;
     }
         memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
         fillEnemyGaps(index);
@@ -176,9 +181,9 @@ void enemyCollision(Enemy *enemy){
         if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED){
         continue;
         }
-        if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
-            continue;
-        }
+        //if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+        //    continue;
+        //} Check not need as power ups now out of range
         if(enemy->hitBox.x < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && enemy->hitBox.x + enemy->hitBox.w > gameState.enemyList[i].hitBox.x){
             if(enemy->hitBox.y < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && enemy->hitBox.y + enemy->hitBox.h > gameState.enemyList[i].hitBox.y){
                 if(enemy->state==SLIDING){
@@ -203,7 +208,10 @@ void enemyCollision(Enemy *enemy){
 }
 
 void moveEnemy(){
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
+    for(int i=0;i<SPECIAL_SLOT+1;i++){
+        if(gameState.enemyList[i].id==0){
+            continue;
+        }
         //enemyCollision(&gameState.enemyList[i]);
         bool doCollision=true;
         //enemyTileCollision(&gameState.enemyList[i]);
@@ -262,8 +270,11 @@ void moveEnemy(){
 }
 
 void enemyGravity(){
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
+    for(int i=0;i<SPECIAL_SLOT+1;i++){
          //SDL_Log("gravity enemy");
+         if(gameState.enemyList[i].id==0){
+            continue;
+         }
          if(gameState.enemyList[i].id==FIREFLOWER){
             continue;
          }
@@ -350,23 +361,23 @@ void PowerUpAi(){
 }
 void SpawnPowerUp(Player *mario,int tileY, int tileX){
     SDL_Log("spawning");
-    for(int i = 0;i<gameState.currentEnemyIndex;i++){
-        if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+    //for(int i = 0;i<gameState.currentEnemyIndex;i++){
+        if(gameState.enemyList[SPECIAL_SLOT].id==MUSHROOM||gameState.enemyList[SPECIAL_SLOT].id==FIREFLOWER){
             SDL_Log("Destroying enemy");
-            DestroyEnemy(i);
+            DestroyEnemy(SPECIAL_SLOT);
             powerUpPointer=NULL;
             powerUpIndex=-1;
         }
-    }
+    //}
     SDL_FRect select_frect = {
         .w=16,
         .h=16,
         .x=0,
         .y=8,
     };
-    gameState.enemyList[gameState.currentEnemyIndex].id=MUSHROOM;
+    gameState.enemyList[SPECIAL_SLOT].id=MUSHROOM;
     if(mario->isBig){
-        gameState.enemyList[gameState.currentEnemyIndex].id=FIREFLOWER;
+        gameState.enemyList[SPECIAL_SLOT].id=FIREFLOWER;
         select_frect.w=16;
         select_frect.h=16;
         select_frect.x=32;
@@ -374,30 +385,31 @@ void SpawnPowerUp(Player *mario,int tileY, int tileX){
     
     }
 
-    gameState.enemyList[gameState.currentEnemyIndex].selectFrect=select_frect;
-    gameState.enemyList[gameState.currentEnemyIndex].layer=BACKGROUND;
-    gameState.enemyList[gameState.currentEnemyIndex].w=0;
-    gameState.enemyList[gameState.currentEnemyIndex].h=0;
-    gameState.enemyList[gameState.currentEnemyIndex].x=tileX*16;
-    gameState.enemyList[gameState.currentEnemyIndex].y=tileY*16;
-    gameState.enemyList[gameState.currentEnemyIndex].xSpeed=0;
-    gameState.enemyList[gameState.currentEnemyIndex].ySpeed=0;
+    gameState.enemyList[SPECIAL_SLOT].selectFrect=select_frect;
+    gameState.enemyList[SPECIAL_SLOT].layer=BACKGROUND;
+    gameState.enemyList[SPECIAL_SLOT].w=0;
+    gameState.enemyList[SPECIAL_SLOT].h=0;
+    gameState.enemyList[SPECIAL_SLOT].x=tileX*16;
+    gameState.enemyList[SPECIAL_SLOT].y=tileY*16;
+    gameState.enemyList[SPECIAL_SLOT].xSpeed=0;
+    gameState.enemyList[SPECIAL_SLOT].ySpeed=0;
 
     SDL_FRect hitBox={
         .w=13,
         .h=13,
-        .x=gameState.enemyList[gameState.currentEnemyIndex].x+2,
-        .y=gameState.enemyList[gameState.currentEnemyIndex].y,
+        .x=gameState.enemyList[SPECIAL_SLOT].x+2,
+        .y=gameState.enemyList[SPECIAL_SLOT].y,
     };
-    gameState.enemyList[gameState.currentEnemyIndex].hitBox=hitBox;
+    gameState.enemyList[SPECIAL_SLOT].hitBox=hitBox;
 
-    gameState.enemyList[gameState.currentEnemyIndex].mirrored=false;
-    gameState.enemyList[gameState.currentEnemyIndex].state=DEAD;
-    gameState.enemyList[gameState.currentEnemyIndex].direction=Enemy_Right;
+    gameState.enemyList[SPECIAL_SLOT].mirrored=false;
+    gameState.enemyList[SPECIAL_SLOT].state=DEAD;
+    gameState.enemyList[SPECIAL_SLOT].direction=Enemy_Right;
 
     powerUpPointer=&tileMap[tileY][tileX];
-    powerUpIndex=gameState.currentEnemyIndex;
-    gameState.currentEnemyIndex++;
+    powerUpIndex=SPECIAL_SLOT;//specialslot just for powerups and such
+    //gameState.currentEnemyIndex;
+    //gameState.currentEnemyIndex++;
 }
 void enemyAI(){
     moveEnemy();

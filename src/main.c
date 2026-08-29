@@ -35,7 +35,7 @@ int main(int argc, char* argv[]){
         .mirrored=false,
         .isBig=false,
         .invincible=0,
-        .hasStar=false,
+        .starTimer=0,
         .hasFire=false,
         .grounded=false,
         .crouched=false,
@@ -63,6 +63,7 @@ int main(int argc, char* argv[]){
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
     //marioPowerUp(&mario);
     marioPowerUp(&mario);
+    marioSetStarPower(&mario);
     bool spinLock=false;
     while (running) {
         //startTicks=SDL_GetTicks();
@@ -118,6 +119,13 @@ int main(int argc, char* argv[]){
             gameState.multiCoin.timer--;
             SDL_Log("multi coin timer %d",gameState.multiCoin.timer);
             }
+            if(mario.starTimer){
+                mario.starTimer--;
+                if(!mario.starTimer){
+                    mario.pallete = mario.hasFire ? PALLETE_FIRE : PALLETE_MARIO;
+                }
+            }
+            //star power 35 frame rules
         }
         frameRuleTick();
         //11 frame rules

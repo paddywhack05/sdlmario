@@ -58,8 +58,9 @@ SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
 }
 
 void RenderSprites(SDL_Renderer *renderer,int layer){
-    if(gameState.currentEnemyIndex>0){
-        for(int i = 0; i<gameState.currentEnemyIndex;i++){
+    //if(gameState.currentEnemyIndex>0){
+        for(int i = 0; i<6/*gameState.currentEnemyIndex*/;i++){
+            SDL_Log("index of render %d, id of render %d",i,gameState.enemyList[i].id);
             if(gameState.enemyList[i].layer!=layer) continue;
             SDL_Texture *texture = enemyTexture;
             if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
@@ -124,7 +125,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             SDL_RenderRect(renderer,&hitbox);
             //SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
-    }
+    //}
     if(layer==BACKGROUND) return;
     if(gameState.bouncingBlock.tile_pointer!=NULL){
             //SDL_Log("rendering a block");
