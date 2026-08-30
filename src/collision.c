@@ -39,7 +39,7 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
 
 void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
     int y=yIndex*16, x=xIndex*16;   
-    if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK||tile_hit->tile_type==POWERQUESTIONBLOCK){
+    if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK||tile_hit->tile_type==POWERQUESTIONBLOCK||tile_hit->tile_type==STARQUESTIONBLOCK){
             if(tileMap[yIndex-1][xIndex].tile_type==COIN){
                 incrementCoins(mario);
                 addCoinAnimation(y-16,x+4);
@@ -58,12 +58,19 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
             //addCoinAnimation(y-16,x+4);
             //mario->score+=200;
         }
+        if(tile_hit->tile_type==STARQUESTIONBLOCK){
+            SpawnStar(mario,yIndex,xIndex);
+        }
         tile_hit->tile_type=EMPTYQUESTIONBLOCK;
         tile_hit->tile_frect.x=349;
         tile_hit->tile_frect.y=78;
         AddBlockBounce(tile_hit,y,x);
     }
-    if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK||tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK){
+    if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK||
+        tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||
+        tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||
+        tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK){
+
         if((tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK)){
             /*
             in the original smb1 I think the tiles had state like if they had never been hit. Mine dont so if 2 multi coin blocks
@@ -95,7 +102,13 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
                 tile_hit->tile_frect.y=16;
                 SpawnPowerUp(mario,yIndex,xIndex);
         }
-        if(!mario->isBig||(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||tile_hit->tile_type==EMPTYQUESTIONBLOCK)){
+        if(tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK){
+                tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+                tile_hit->tile_frect.x=51;
+                tile_hit->tile_frect.y=16;
+                SpawnStar(mario,yIndex,xIndex);
+        }
+        if(!mario->isBig||(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||tile_hit->tile_type==EMPTYQUESTIONBLOCK)){
             AddBlockBounce(tile_hit,y,x);
             SDL_Log("dont break");
         }else{

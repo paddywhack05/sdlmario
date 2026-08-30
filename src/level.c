@@ -81,7 +81,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[FULLBRICKBLOCK];
         }
         if(i==8&&j==50){
-        newMap[i][j]=pLevelTiles[POWERQUESTIONBLOCK];
+        newMap[i][j]=pLevelTiles[STARQUESTIONBLOCK];
         }
         if(i==11&&j==90){
         newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];

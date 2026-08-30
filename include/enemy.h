@@ -15,6 +15,8 @@ enum enemyDirection{
 enum enemyTexture{
     MUSHROOM=1,
     FIREFLOWER,
+    STAR,
+    ONEUP,
 };
 enum layer{
     BACKGROUND,
@@ -26,4 +28,5 @@ void marioCollision(Player *mario,int index);
 void DestroyEnemy(int index);
 void enemyAI();
 void SpawnPowerUp(Player *mario,int tileY, int tileX);
+void SpawnStar(Player *mario,int tileY, int tileX);
 #endif

@@ -273,7 +273,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             else if(gameState.levelPallete){
                 selectFrect=getBlockFrect(tileMap[i][j+mapOffSet].tile_frect,tileMap[i][j+mapOffSet].tile_Pallete);
             }
-            if(tileMap[i][j+mapOffSet].tile_type==COIN||tileMap[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK){
+            if(tileMap[i][j+mapOffSet].tile_type==COIN||tileMap[i][j+mapOffSet].tile_type==QUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==COINQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==POWERQUESTIONBLOCK||tileMap[i][j+mapOffSet].tile_type==STARQUESTIONBLOCK){
                 selectFrect.x+=getFlashOffset();
             }
             SDL_FRect tile_f={

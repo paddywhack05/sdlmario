@@ -16,13 +16,13 @@ SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
         .w=16,
         .h=16,
     };
-    if(bouncyBlock->copyTile.tile_type==BRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINBLOCK||bouncyBlock->copyTile.tile_type==POWERUPBLOCK){
+    if(bouncyBlock->copyTile.tile_type==BRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINBLOCK||bouncyBlock->copyTile.tile_type==POWERUPBLOCK||bouncyBlock->copyTile.tile_type==STARFULLBLOCK){
         //180 8
         selectFrect.x=180;
         selectFrect.y=8;
         selectFrect.y+=108*gameState.levelPallete;
         return selectFrect;
-    }else if(bouncyBlock->copyTile.tile_type==FULLBRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINFULLBLOCK||bouncyBlock->copyTile.tile_type==POWERUPFULLBLOCK){
+    }else if(bouncyBlock->copyTile.tile_type==FULLBRICKBLOCK||bouncyBlock->copyTile.tile_type==MULTICOINFULLBLOCK||bouncyBlock->copyTile.tile_type==POWERUPFULLBLOCK||bouncyBlock->copyTile.tile_type==STARFULLBLOCK){
         selectFrect.x=198;
         selectFrect.y=8;
         selectFrect.y+=108*gameState.levelPallete;
@@ -62,7 +62,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         for(int i = 0; i<6/*gameState.currentEnemyIndex*/;i++){
             if(gameState.enemyList[i].layer!=layer) continue;
             SDL_Texture *texture = enemyTexture;
-            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER){
+            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR){
                 texture = spriteTexture;
             }
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
@@ -152,7 +152,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         }
     }
     if(gameState.currentFragmentIndex>0){
-        SDL_Log("rendering bricks");
+        SDL_Log("rendering bricks %d",gameState.currentFragmentIndex);
         //180 26
         SDL_FRect selectFrect = {
             .x=180,

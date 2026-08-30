@@ -176,6 +176,9 @@ void powerUpSpawnAnimation(Enemy *powerUp){
         SDL_Log("powerup animation over");
         powerUp->state=ALIVE;
         powerUp->layer=FOREGROUND;
+        if(powerUp->id==STAR){
+            powerUp->ySpeed-=5;
+        }
     }
 }
 
@@ -449,6 +452,23 @@ void fireFlowerAnimation(){
         //gameState.enemyList[powerUpIndex].state
     }
 }
+void starAnimation(){
+    //moved here for consistency and so it doesent freeze during damage.
+    if(powerUpIndex==-1){
+        return;
+    }
+    if(gameState.enemyList[powerUpIndex].id==STAR){
+        if(gameState.enemyList[powerUpIndex].frames%2==0){
+        gameState.enemyList[powerUpIndex].selectFrect.x = (gameState.enemyList[powerUpIndex].selectFrect.x==160) ? 106 : gameState.enemyList[powerUpIndex].selectFrect.x + 18;
+        }
+        if(gameState.enemyList[powerUpIndex].state==ALIVE){
+            gameState.enemyList[powerUpIndex].frames++;
+        }
+        //gameState.enemyList[powerUpIndex].selectFrect = (gameState.enemyList[powerUpIndex].)
+        //86 max selectFrect X
+        //gameState.enemyList[powerUpIndex].state
+    }
+}
 void animateFireBallExplosion(){
         for(int j = 0;j<gameState.currentFireBallIndex;j++){
             if(gameState.fireBalls[j].w!=16){
@@ -593,6 +613,7 @@ void updateAnimations(Player *mario){
         bounceCoin();
     }
 fireFlowerAnimation();
+starAnimation();
     if(gameState.gamePause){
         marioFreezeAnimation();
         if(FireAnimationTimer){
