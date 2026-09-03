@@ -115,7 +115,19 @@ for(int i = 0;i<rows;i++){
 tileMap = newMap;
 //return tileMap;
 }
-
+char *getNum(char currentChar){
+static char rowBuffer[10]={0};
+static Uint8 index=0;
+if(currentChar=='\n'){
+    index=0;
+    return &rowBuffer[0];
+}else{
+rowBuffer[index]=currentChar;
+rowBuffer[index+1]='\0';
+index++;
+return NULL;
+}
+}
 void loadLevel(int level,int world){
     char *levelPath = SDL_malloc(1024);
     SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
@@ -127,11 +139,95 @@ void loadLevel(int level,int world){
         SDL_Log("%s",SDL_GetError());
     }
     char *stringData = (char *)data;
-    SDL_Log("%s",stringData);
+    //SDL_Log("%s",stringData);
     for(size_t i=0;i<(size);i++){
-        SDL_Log("%c",stringData[i]);
+        //SDL_Log("%c",stringData[i]);
     }
+    
+    //int rows=15; line 0
+    //int cols=211; line 1
+    //gameState.levelPallete=CASTLE; line 2
+    //gameState.worldType=CASTLE; line 3
+    //gameState.specialPallete=NONE_SPECIAL; line 4
+    //gameState.backgroundColor=tileColor; line 5
+    int lineNumHeaderData=0;
+    int mapRow=0;
 
+    int fileRow=0;
+    int fileCol=0;
+    int fileLevelPallete=0;
+    int fileWorldType=0;
+    int fileSpecialPallete=0;
+    int fileBgIndex = 0;
+    
+    char *string;
+for(size_t i = 0;i<size;i++){
+    switch (lineNumHeaderData)
+    {
+    case 0:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileRow = SDL_atoi(string);
+            lineNumHeaderData++;
+        }
+        break;
+    case 1:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileCol = SDL_atoi(string);
+            lineNumHeaderData++;
+        }
+        break;  
+    case 2:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileLevelPallete = SDL_atoi(string);
+            lineNumHeaderData++;
+        }
+        break;
+    case 3:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileWorldType = SDL_atoi(string);
+            lineNumHeaderData++;
+        }
+        break;
+    case 4:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileSpecialPallete = SDL_atoi(string);
+            lineNumHeaderData++;
+        }
+        break;
+    case 5:
+        string = getNum(stringData[i]);
+        if(string==NULL){
+            continue;
+        }else{
+            fileBgIndex = SDL_atoi(string);
+            goto headerDone;
+            //lineNumHeaderData++;
+        }
+        break;
+    }
+}
+headerDone:
+    SDL_Log("file row:%d",fileRow);
+    SDL_Log("file col:%d",fileCol);
+    SDL_Log("file LevelPallete:%d",fileLevelPallete);
+    SDL_Log("file fileWorldType:%d",fileWorldType);
+    SDL_Log("file SpecialPallete:%d",fileSpecialPallete);
+    SDL_Log("file fileBgIndex:%d",fileBgIndex);
     loadmap();
     if(data!=NULL){
         SDL_free(data);

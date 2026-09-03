@@ -32,6 +32,7 @@ endif()
 #add all headers to include
 target_include_directories(${PROJECT_NAME} PRIVATE include)
 #add imgs to build
+# Will not overwrite old file with new data
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR}/Debug)
 file(COPY imgs DESTINATION ${CMAKE_BINARY_DIR})
 file(COPY img_cache DESTINATION ${CMAKE_BINARY_DIR}/Debug)
