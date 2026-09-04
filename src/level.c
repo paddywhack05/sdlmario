@@ -1,5 +1,5 @@
 #include<SDL3/SDL.h>
-//#include "../include/game.h"
+#include "../include/game.h"
 #include"../include/constants.h"
 #include"../include/level.h"
 #include"../include/tiles.h"
@@ -118,7 +118,7 @@ tileMap = newMap;
 char *getNum(char currentChar){
 static char rowBuffer[10]={0};
 static Uint8 index=0;
-if(currentChar=='\n'){
+if(currentChar=='\n'||currentChar<'0'||currentChar>'9'){
     index=0;
     return &rowBuffer[0];
 }else{
@@ -151,7 +151,7 @@ void loadLevel(int level,int world){
     //gameState.specialPallete=NONE_SPECIAL; line 4
     //gameState.backgroundColor=tileColor; line 5
     int lineNumHeaderData=0;
-    int mapRow=0;
+    //int mapRow=0;
 
     int fileRow=0;
     int fileCol=0;
@@ -161,6 +161,7 @@ void loadLevel(int level,int world){
     int fileBgIndex = 0;
     
     char *string;
+    size_t mapDataStart=0;
 for(size_t i = 0;i<size;i++){
     switch (lineNumHeaderData)
     {
@@ -215,6 +216,7 @@ for(size_t i = 0;i<size;i++){
             continue;
         }else{
             fileBgIndex = SDL_atoi(string);
+            mapDataStart=i+1;
             goto headerDone;
             //lineNumHeaderData++;
         }
@@ -227,10 +229,55 @@ headerDone:
     SDL_Log("file LevelPallete:%d",fileLevelPallete);
     SDL_Log("file fileWorldType:%d",fileWorldType);
     SDL_Log("file SpecialPallete:%d",fileSpecialPallete);
-    SDL_Log("file fileBgIndex:%d",fileBgIndex);
-    loadmap();
+    SDL_Log("file fileBgIndex:%d",fileBgIndex);//idek
+    rows=fileRow;
+    cols=fileCol;
+    gameState.levelPallete=fileLevelPallete;
+    gameState.worldType=fileWorldType;
+    gameState.specialPallete=fileSpecialPallete;
+
+    meta_tile **newMap = SDL_malloc(sizeof(meta_tile*)*rows);
+    
+    loadcols(newMap);
+    int blockId=-1;
+    int rlMultiplier=1;
+    int mapRow=0;
+    int mapCol=0;
+    for(size_t i = mapDataStart;i<size;i++){
+        if(stringData[i]=='\0'){
+            break;
+        }
+        if(stringData[i]=='\n'){
+            mapRow++;
+            mapCol=0;
+            continue;
+        }
+        char *currentNumString = getNum(stringData[i]);
+        if(currentNumString==NULL){
+            continue;
+        }
+        if(stringData[i]=='*'){
+            blockId = SDL_atoi(currentNumString);
+        }
+        if(stringData[i]==','){
+            if(blockId==-1){
+            blockId = SDL_atoi(currentNumString);
+            }else{
+                rlMultiplier = SDL_atoi(currentNumString);
+            }
+            for(int j = mapCol; j < mapCol+rlMultiplier;j++){//run length encode
+                newMap[mapRow][j] = pLevelTiles[blockId];
+            }
+            mapCol+=rlMultiplier;
+            blockId=-1;
+            rlMultiplier=1;
+        }
+
+    }
+    //loadmap();
     if(data!=NULL){
         SDL_free(data);
         data=NULL;
     }
+    tileMap=newMap;
 }

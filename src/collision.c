@@ -310,7 +310,7 @@ void checkCoin(Player *mario){
     float marioHeight =mario->marioEnemyHitbox.h;
     float marioY = mario->marioEnemyHitbox.y;
     float marioX=mario->marioEnemyHitbox.x + cameraPos;
-        for (int i = -1; i < 2; i++){
+        for (int i = -2; i < 2; i++){
         for(int j = -2; j<3; j++){
             int mtx = marioTileX+j;
             int mty =marioTileY+i;

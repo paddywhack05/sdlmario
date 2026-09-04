@@ -7,6 +7,7 @@ meta_tile *pLevelTiles=&LevelTiles[0];//BUZZYBEATLE
 
 //LevelTiles[GROUNDBLOCK].layer=1;
 void initLevelTiles(){
+memset(pLevelTiles,0,sizeof(meta_tile)*LEVELTILE_MAX);//does not seem to need this but cant hurt
 //GROUNDBLOCK
 LevelTiles[GROUNDBLOCK].layer=1;
 LevelTiles[GROUNDBLOCK].tile_type=GROUNDBLOCK;
