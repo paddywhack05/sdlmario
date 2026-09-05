@@ -118,7 +118,22 @@ tileMap = newMap;
 char *getNum(char currentChar){
 static char rowBuffer[10]={0};
 static Uint8 index=0;
+if(currentChar=='\n'/*||currentChar<'0'||currentChar>'9'*/){
+    SDL_Log("num %s",rowBuffer);
+    index=0;
+    return &rowBuffer[0];
+}else{
+rowBuffer[index]=currentChar;
+rowBuffer[index+1]='\0';
+index++;
+return NULL;
+}
+}
+char *getNumBlockData(char currentChar){
+static char rowBuffer[10]={0};
+static Uint8 index=0;
 if(currentChar=='\n'||currentChar<'0'||currentChar>'9'){
+    SDL_Log("num %s",rowBuffer);
     index=0;
     return &rowBuffer[0];
 }else{
@@ -252,7 +267,7 @@ headerDone:
             mapCol=0;
             continue;
         }
-        char *currentNumString = getNum(stringData[i]);
+        char *currentNumString = getNumBlockData(stringData[i]);
         if(currentNumString==NULL){
             continue;
         }
