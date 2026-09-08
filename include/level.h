@@ -3,6 +3,7 @@
 //#define rows 15
 //#define cols 211
 enum tileTypes{
+//pallete tiles 1
     NONE,
     GROUNDBLOCK,
     BRICKBLOCK,
@@ -15,23 +16,38 @@ enum tileTypes{
     STARFULLBLOCK,
 
     COIN,
+
     QUESTIONBLOCK,
     COINQUESTIONBLOCK,
     POWERQUESTIONBLOCK,
     STARQUESTIONBLOCK,
     EMPTYQUESTIONBLOCK,
+
     EMPTYBLOCK,
+
     SOLIDBLOCK,
     UNDERWATERBLOCK,
+
     BULLETCANNON,
     BULLETMIDDLE,
     BULLETBASE,
+//pipes and scenery 0
     PIPELEFTTOP,
     PIPERIGHTTOP,
     PIPELEFTBOTTOM,
     PIPERIGHTBOTTOM,
+
     BRIDGE,
+
+    TREELEFT,
+    TREEMIDDLE,
+    TREERIGHT,
+
+    MUSHLEFT,
+    MUSHMIDDLE,
+    MUSHRIGHT,
     //bg no collision
+    //pallete tiles 1
     CASTLEEMPTYTOP,
     CASTLEFULLTOP,
     CASTLEDOORWAYTOP,
@@ -45,6 +61,8 @@ enum tileTypes{
     PULLEYMIDDLE,
     PULLEYROPE,
 
+
+//bad enemy enumsbad as in should have there own enum
     GOOMBA,
     GREENKOOPA,
     REDKOOPA,

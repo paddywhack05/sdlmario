@@ -208,6 +208,50 @@ LevelTiles[PIPERIGHTBOTTOM]=LevelTiles[PIPERIGHTTOP];
 LevelTiles[PIPERIGHTBOTTOM].tile_type=PIPERIGHTBOTTOM;
 LevelTiles[PIPERIGHTBOTTOM].tile_frect.y=213;
 
+//TREELEFT
+LevelTiles[TREELEFT].layer=1;
+LevelTiles[TREELEFT].tile_type=TREELEFT;
+LevelTiles[TREELEFT].isFloor=true;
+LevelTiles[TREELEFT].interactable=false;
+LevelTiles[TREELEFT].tile_Pallete=TILE_PIPES;
+
+LevelTiles[TREELEFT].tile_frect.w=16;
+LevelTiles[TREELEFT].tile_frect.h=16;
+LevelTiles[TREELEFT].tile_frect.x=0;
+LevelTiles[TREELEFT].tile_frect.y=196;
+
+//TREEMIDDLE
+LevelTiles[TREEMIDDLE] = LevelTiles[TREELEFT];
+LevelTiles[TREEMIDDLE].tile_type=TREEMIDDLE;
+LevelTiles[TREEMIDDLE].tile_frect.x = 17;
+
+//TREERIGHT
+LevelTiles[TREERIGHT] = LevelTiles[TREELEFT];
+LevelTiles[TREERIGHT].tile_type=TREERIGHT;
+LevelTiles[TREERIGHT].tile_frect.x = 34;
+
+//MUSHLEFT
+LevelTiles[MUSHLEFT].layer=1;
+LevelTiles[MUSHLEFT].tile_type=MUSHLEFT;
+LevelTiles[MUSHLEFT].isFloor=true;
+LevelTiles[MUSHLEFT].interactable=false;
+LevelTiles[MUSHLEFT].tile_Pallete=TILE_PIPES;
+
+LevelTiles[MUSHLEFT].tile_frect.w=16;
+LevelTiles[MUSHLEFT].tile_frect.h=16;
+LevelTiles[MUSHLEFT].tile_frect.x=51;
+LevelTiles[MUSHLEFT].tile_frect.y=196;
+
+//MUSHMIDDLE
+LevelTiles[MUSHMIDDLE] = LevelTiles[MUSHLEFT];
+LevelTiles[MUSHMIDDLE].tile_type=MUSHMIDDLE;
+LevelTiles[MUSHMIDDLE].tile_frect.x = 68;
+
+//MUSHRIGHT
+LevelTiles[MUSHRIGHT] = LevelTiles[MUSHLEFT];
+LevelTiles[MUSHRIGHT].tile_type=MUSHRIGHT;
+LevelTiles[MUSHRIGHT].tile_frect.x = 85;
+
 //BRIDGE 34 33
 LevelTiles[BRIDGE].layer=1;
 LevelTiles[BRIDGE].tile_type=BRIDGE;
