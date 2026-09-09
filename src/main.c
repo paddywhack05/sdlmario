@@ -55,8 +55,8 @@ int main(int argc, char* argv[]){
     initLevelTiles();
     initRenderer(renderer);
     InitGameState();
-    loadLevel(1,1);
-    //loadmap();
+    //loadLevel(1,1);
+    loadmap();
     bool running=true;
     Uint64 startTicks;
     Uint64 ticksElapsed;

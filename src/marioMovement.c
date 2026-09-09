@@ -5,6 +5,7 @@
 #include "../include/camera.h"
 #include "../include/collision.h"
 #include "../include/power.h"
+#include "../include/level.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
 void positionCheck(Player *mario);
@@ -130,6 +131,23 @@ void manageInput(Player *mario,const bool *state){
     }else if(mario->x>=width/3&&mario->xSpeed>0){
         //cameraPos+=mario->xSpeed/2;
     }*/
+   static bool nineHeld=false;
+   if(state[SDL_SCANCODE_9]==true){
+    if(!nineHeld){
+    static bool levelswitch=true;
+    if(levelswitch){
+        loadLevel(1,1);
+        levelswitch = false;
+    }
+    else{
+        loadmap();
+        levelswitch = true;
+    }
+    nineHeld=true;
+    }
+   }else{
+    nineHeld=false;
+   }
     updateMapOffSet();
     gravity(mario);
     acclerate(mario);

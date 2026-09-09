@@ -25,8 +25,11 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
             if(mario->y+mario->h < 5+(marioTileY*16)){
 
             //SDL_Log("cooliding with da floor");
-        
-            mario->y=(marioTileY*16)-mario->h+1;
+            int RealMarioHeight=mario->h;
+        if(mario->crouched){
+            RealMarioHeight = 32;
+        }
+            mario->y=(marioTileY*16)-RealMarioHeight+1;
             //mario->ySpeed=0;
             mario->grounded=true;
             if(mario->ySpeed>0){
@@ -194,7 +197,7 @@ bool headHitCheck(Player *mario,SDL_FPoint headPoint){
                 }
                 //mario->y=(marioTileY*16)+16;
             }else{
-                mario->y=(marioTileY*16)+1;
+                //mario->y=(marioTileY*16)+1; all this does is mess stuf up idk why i wrote this
             }
             
             mario->ySpeed=0;

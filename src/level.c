@@ -144,8 +144,8 @@ return NULL;
 }
 }
 void loadLevel(int level,int world){
-        loadmap();
-        return;
+        //loadmap();
+        //return;
 
     char *levelPath = SDL_malloc(1024);
     SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
