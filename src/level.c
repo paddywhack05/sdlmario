@@ -38,6 +38,26 @@ for(int i = 0;i<rows;i++){
         if(i == height / 16 - 3 &&j==12){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
+//Cloud
+        if(i==3&&j==6){
+        newMap[i][j]=pLevelTiles[CLOUDTL];
+        }
+        if(i==3&&j==7){
+        newMap[i][j]=pLevelTiles[CLOUDTM];
+        }
+        if(i==3&&j==8){
+        newMap[i][j]=pLevelTiles[CLOUDTR];
+        }
+        if(i==4&&j==6){
+        newMap[i][j]=pLevelTiles[CLOUDBL];
+        }
+        if(i==4&&j==7){
+        newMap[i][j]=pLevelTiles[CLOUDBM];
+        }
+        if(i==4&&j==8){
+        newMap[i][j]=pLevelTiles[CLOUDBR];
+        }
+
         if(i==6&&j>30&&j<40){
         newMap[i][j]=pLevelTiles[COIN];
         }

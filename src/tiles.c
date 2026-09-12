@@ -404,8 +404,39 @@ LevelTiles[PULLEYROPE].tile_Pallete=TILE_GROUND;
 LevelTiles[PULLEYROPE].tile_frect.w=16;
 LevelTiles[PULLEYROPE].tile_frect.h=16;
 LevelTiles[PULLEYROPE].tile_frect.x=51;
-LevelTiles[PULLEYROPE].tile_frect.y=67;//nice
+LevelTiles[PULLEYROPE].tile_frect.y=67;
 
+//CLOUDTL
+LevelTiles[CLOUDTL].layer=1;
+LevelTiles[CLOUDTL].tile_type=CLOUDTL;
+LevelTiles[CLOUDTL].isFloor=false;
+LevelTiles[CLOUDTL].interactable=false;
+LevelTiles[CLOUDTL].tile_Pallete=TILE_WATER;
+
+LevelTiles[CLOUDTL].tile_frect.w=16;
+LevelTiles[CLOUDTL].tile_frect.h=16;
+LevelTiles[CLOUDTL].tile_frect.x=298;
+LevelTiles[CLOUDTL].tile_frect.y=16;
+//CLOUDTM
+LevelTiles[CLOUDTM] = LevelTiles[CLOUDTL];
+LevelTiles[CLOUDTM].tile_type = CLOUDTM;
+LevelTiles[CLOUDTM].tile_frect.x+=17;
+//CLOUDTR
+LevelTiles[CLOUDTR] = LevelTiles[CLOUDTM];
+LevelTiles[CLOUDTR].tile_type = CLOUDTR;
+LevelTiles[CLOUDTR].tile_frect.x+=17;
+//CLOUDBL
+LevelTiles[CLOUDBL] = LevelTiles[CLOUDTL];
+LevelTiles[CLOUDBL].tile_type = CLOUDBL;
+LevelTiles[CLOUDBL].tile_frect.y+=17;
+//CLOUDBM
+LevelTiles[CLOUDBM] = LevelTiles[CLOUDBL];
+LevelTiles[CLOUDBM].tile_type = CLOUDBM;
+LevelTiles[CLOUDBM].tile_frect.x+=17;
+//CLOUDBR
+LevelTiles[CLOUDBR] = LevelTiles[CLOUDBM];
+LevelTiles[CLOUDBR].tile_type = CLOUDBR;
+LevelTiles[CLOUDBR].tile_frect.x+=17;
 
 //!should probly use another system for this
 

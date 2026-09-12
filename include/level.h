@@ -60,7 +60,13 @@ enum tileTypes{
     PULLEYRIGHT,
     PULLEYMIDDLE,
     PULLEYROPE,
-
+    //pallete water/cloud 2
+    CLOUDTL,
+    CLOUDTM,
+    CLOUDTR,
+    CLOUDBL,
+    CLOUDBM,
+    CLOUDBR,
 
 //bad enemy enumsbad as in should have there own enum
     GOOMBA,
