@@ -46,6 +46,10 @@ enum tileTypes{
     MUSHLEFT,
     MUSHMIDDLE,
     MUSHRIGHT,
+
+//pallete water/clouds 2
+    CLOUDBLOCK,
+    BOWSERBRIDGE,
     //bg no collision
     //pallete tiles 1
     CASTLEEMPTYTOP,
@@ -67,6 +71,9 @@ enum tileTypes{
     CLOUDBL,
     CLOUDBM,
     CLOUDBR,
+
+    WATERTOP,
+    WATERFULL,
 
 //bad enemy enumsbad as in should have there own enum
     GOOMBA,

@@ -252,6 +252,22 @@ LevelTiles[MUSHRIGHT] = LevelTiles[MUSHLEFT];
 LevelTiles[MUSHRIGHT].tile_type=MUSHRIGHT;
 LevelTiles[MUSHRIGHT].tile_frect.x = 85;
 
+//CLOUDBLOCK
+LevelTiles[CLOUDBLOCK].layer=1;
+LevelTiles[CLOUDBLOCK].tile_type=CLOUDBLOCK;
+LevelTiles[CLOUDBLOCK].isFloor=true;
+LevelTiles[CLOUDBLOCK].interactable=false;
+LevelTiles[CLOUDBLOCK].tile_Pallete=TILE_WATER;
+
+LevelTiles[CLOUDBLOCK].tile_frect.w=16;
+LevelTiles[CLOUDBLOCK].tile_frect.h=16;
+LevelTiles[CLOUDBLOCK].tile_frect.x=366;
+LevelTiles[CLOUDBLOCK].tile_frect.y=16;
+
+//BOWSERBRIDGE
+LevelTiles[BOWSERBRIDGE]=LevelTiles[CLOUDBLOCK];
+LevelTiles[BOWSERBRIDGE].tile_type=BOWSERBRIDGE;
+LevelTiles[BOWSERBRIDGE].tile_frect.y+=17;
 //BRIDGE 34 33
 LevelTiles[BRIDGE].layer=1;
 LevelTiles[BRIDGE].tile_type=BRIDGE;
@@ -438,6 +454,15 @@ LevelTiles[CLOUDBR] = LevelTiles[CLOUDBM];
 LevelTiles[CLOUDBR].tile_type = CLOUDBR;
 LevelTiles[CLOUDBR].tile_frect.x+=17;
 
+//WATERTOP
+LevelTiles[WATERTOP] = LevelTiles[CLOUDTR];
+LevelTiles[WATERTOP].tile_type=WATERTOP;
+LevelTiles[WATERTOP].tile_frect.x+=17;
+
+//WATERFULL
+LevelTiles[WATERFULL] = LevelTiles[CLOUDBR];
+LevelTiles[WATERFULL].tile_type=WATERFULL;
+LevelTiles[WATERFULL].tile_frect.x+=17;
 //!should probly use another system for this
 
 //GOOMBA
