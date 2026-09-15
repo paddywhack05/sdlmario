@@ -372,19 +372,41 @@ LevelTiles[CASTLEBRICK].tile_frect.h=16;
 LevelTiles[CASTLEBRICK].tile_frect.x=68;
 LevelTiles[CASTLEBRICK].tile_frect.y=33;
 
-//TREEBASE
-LevelTiles[TREEBASE].layer=1;
-LevelTiles[TREEBASE].tile_type=TREEBASE;
-LevelTiles[TREEBASE].isFloor=false;
-LevelTiles[TREEBASE].interactable=false;
-LevelTiles[TREEBASE].tile_Pallete=TILE_GROUND;
+//BIGTREEBASE
+LevelTiles[BIGTREEBASE].layer=1;
+LevelTiles[BIGTREEBASE].tile_type=BIGTREEBASE;
+LevelTiles[BIGTREEBASE].isFloor=false;
+LevelTiles[BIGTREEBASE].interactable=false;
+LevelTiles[BIGTREEBASE].tile_Pallete=TILE_GROUND;
 
-LevelTiles[TREEBASE].tile_frect.w=16;
-LevelTiles[TREEBASE].tile_frect.h=16;
-LevelTiles[TREEBASE].tile_frect.x=17;
-LevelTiles[TREEBASE].tile_frect.y=33;
+LevelTiles[BIGTREEBASE].tile_frect.w=16;
+LevelTiles[BIGTREEBASE].tile_frect.h=16;
+LevelTiles[BIGTREEBASE].tile_frect.x=17;
+LevelTiles[BIGTREEBASE].tile_frect.y=33;
 
+//SMALLTREEBASE
+LevelTiles[SMALLTREEBASE].layer=1;
+LevelTiles[SMALLTREEBASE].tile_type=SMALLTREEBASE;
+LevelTiles[SMALLTREEBASE].isFloor=false;
+LevelTiles[SMALLTREEBASE].interactable=false;
+LevelTiles[SMALLTREEBASE].tile_Pallete=TILE_GROUND;
 
+LevelTiles[SMALLTREEBASE].tile_frect.w=16;
+LevelTiles[SMALLTREEBASE].tile_frect.h=16;
+LevelTiles[SMALLTREEBASE].tile_frect.x=17;
+LevelTiles[SMALLTREEBASE].tile_frect.y=67;
+
+//FENCE
+LevelTiles[FENCE].layer=1;
+LevelTiles[FENCE].tile_type=FENCE;
+LevelTiles[FENCE].isFloor=false;
+LevelTiles[FENCE].interactable=false;
+LevelTiles[FENCE].tile_Pallete=TILE_GROUND;
+
+LevelTiles[FENCE].tile_frect.w=16;
+LevelTiles[FENCE].tile_frect.h=16;
+LevelTiles[FENCE].tile_frect.x=34;
+LevelTiles[FENCE].tile_frect.y=67;
 //PULLEYLEFT
 LevelTiles[PULLEYLEFT].layer=1;
 LevelTiles[PULLEYLEFT].tile_type=PULLEYLEFT;

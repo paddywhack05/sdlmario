@@ -124,15 +124,15 @@ for(int i = 0;i<rows;i++){
         if(i==height / 16 -5 && j==75){
         newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
         }
-        /*if(i==8&&j==5){
-        newMap[i][j]=pLevelTiles[BULLETCANNON];
+        if(i==8&&j==5){
+        newMap[i][j]=pLevelTiles[BIGTREEBASE];
         }
         if(i==9&&j==5){
-        newMap[i][j]=pLevelTiles[BULLETMIDDLE];
+        newMap[i][j]=pLevelTiles[FENCE];
         }
         if(i==10&&j==5){
-        newMap[i][j]=pLevelTiles[BULLETBASE];
-        }*/
+        newMap[i][j]=pLevelTiles[SMALLTREEBASE];
+        }
     }
 }
 tileMap = newMap;
