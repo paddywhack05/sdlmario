@@ -141,6 +141,11 @@ LevelTiles[UNDERWATERBLOCK].tile_frect.h=16;
 LevelTiles[UNDERWATERBLOCK].tile_frect.x=0;
 LevelTiles[UNDERWATERBLOCK].tile_frect.y=50;
 
+//CASTLEBRICK
+LevelTiles[CASTLEBRICK] = LevelTiles[UNDERWATERBLOCK];
+LevelTiles[CASTLEBRICK].tile_type=CASTLEBRICK;
+LevelTiles[CASTLEBRICK].tile_frect.y+=17;
+
 //119 16
 //BULLETCANNON
 LevelTiles[BULLETCANNON].layer=1;
@@ -179,6 +184,21 @@ LevelTiles[BULLETBASE].tile_frect.h=16;
 LevelTiles[BULLETBASE].tile_frect.x=119;
 LevelTiles[BULLETBASE].tile_frect.y=50;
 
+//WATEREXITPIPETOP
+LevelTiles[WATEREXITPIPETOP].tile_type=WATEREXITPIPETOP;
+LevelTiles[WATEREXITPIPETOP].isFloor=true;
+LevelTiles[WATEREXITPIPETOP].interactable=true;
+LevelTiles[WATEREXITPIPETOP].tile_Pallete=TILE_GROUND;
+
+LevelTiles[WATEREXITPIPETOP].tile_frect.w=16;
+LevelTiles[WATEREXITPIPETOP].tile_frect.h=16;
+LevelTiles[WATEREXITPIPETOP].tile_frect.x=85;
+LevelTiles[WATEREXITPIPETOP].tile_frect.y=50;
+
+//WATEREXITPIPEBOTTOM
+LevelTiles[WATEREXITPIPEBOTTOM] = LevelTiles[WATEREXITPIPETOP];
+LevelTiles[WATEREXITPIPEBOTTOM].tile_type=WATEREXITPIPEBOTTOM;
+LevelTiles[WATEREXITPIPEBOTTOM].tile_frect.y+=17;
 
 //PIPELEFTTOP
 //x:119 y:196
@@ -268,6 +288,7 @@ LevelTiles[CLOUDBLOCK].tile_frect.y=16;
 LevelTiles[BOWSERBRIDGE]=LevelTiles[CLOUDBLOCK];
 LevelTiles[BOWSERBRIDGE].tile_type=BOWSERBRIDGE;
 LevelTiles[BOWSERBRIDGE].tile_frect.y+=17;
+
 //BRIDGE 34 33
 LevelTiles[BRIDGE].layer=1;
 LevelTiles[BRIDGE].tile_type=BRIDGE;
@@ -279,6 +300,7 @@ LevelTiles[BRIDGE].tile_frect.w=16;
 LevelTiles[BRIDGE].tile_frect.h=16;
 LevelTiles[BRIDGE].tile_frect.x=34;
 LevelTiles[BRIDGE].tile_frect.y=33;
+
 //!BACKGROUND TILES
 
 
@@ -360,17 +382,34 @@ LevelTiles[CASTLEHALFBLOCKLB].tile_frect.h=16;
 LevelTiles[CASTLEHALFBLOCKLB].tile_frect.x=85;
 LevelTiles[CASTLEHALFBLOCKLB].tile_frect.y=33;
 
-//CATLEBRICK
-LevelTiles[CASTLEBRICK].layer=1;
-LevelTiles[CASTLEBRICK].tile_type=CASTLEBRICK;
-LevelTiles[CASTLEBRICK].isFloor=false;
-LevelTiles[CASTLEBRICK].interactable=false;
-LevelTiles[CASTLEBRICK].tile_Pallete=TILE_GROUND;
+//CASTLEBLOCK
+LevelTiles[CASTLEBLOCK].layer=1;
+LevelTiles[CASTLEBLOCK].tile_type=CASTLEBLOCK;
+LevelTiles[CASTLEBLOCK].isFloor=false;
+LevelTiles[CASTLEBLOCK].interactable=false;
+LevelTiles[CASTLEBLOCK].tile_Pallete=TILE_GROUND;
 
-LevelTiles[CASTLEBRICK].tile_frect.w=16;
-LevelTiles[CASTLEBRICK].tile_frect.h=16;
-LevelTiles[CASTLEBRICK].tile_frect.x=68;
-LevelTiles[CASTLEBRICK].tile_frect.y=33;
+LevelTiles[CASTLEBLOCK].tile_frect.w=16;
+LevelTiles[CASTLEBLOCK].tile_frect.h=16;
+LevelTiles[CASTLEBLOCK].tile_frect.x=68;
+LevelTiles[CASTLEBLOCK].tile_frect.y=33;
+
+//MUSHROOMSTEMTOP
+LevelTiles[MUSHROOMSTEMTOP].layer=1;
+LevelTiles[MUSHROOMSTEMTOP].tile_type=MUSHROOMSTEMTOP;
+LevelTiles[MUSHROOMSTEMTOP].isFloor=false;
+LevelTiles[MUSHROOMSTEMTOP].interactable=false;
+LevelTiles[MUSHROOMSTEMTOP].tile_Pallete=TILE_GROUND;
+
+LevelTiles[MUSHROOMSTEMTOP].tile_frect.w=16;
+LevelTiles[MUSHROOMSTEMTOP].tile_frect.h=16;
+LevelTiles[MUSHROOMSTEMTOP].tile_frect.x=68;
+LevelTiles[MUSHROOMSTEMTOP].tile_frect.y=50;
+
+//MUSHROOMSTEM
+LevelTiles[MUSHROOMSTEM] = LevelTiles[MUSHROOMSTEMTOP];
+LevelTiles[MUSHROOMSTEM].tile_type=MUSHROOMSTEM;
+LevelTiles[MUSHROOMSTEM].tile_frect.y+=17;
 
 //BIGTREEBASE
 LevelTiles[BIGTREEBASE].layer=1;
@@ -485,6 +524,24 @@ LevelTiles[WATERTOP].tile_frect.x+=17;
 LevelTiles[WATERFULL] = LevelTiles[CLOUDBR];
 LevelTiles[WATERFULL].tile_type=WATERFULL;
 LevelTiles[WATERFULL].tile_frect.x+=17;
+
+//BRIDGERAILING
+BRIDGERAILING;
+LevelTiles[BRIDGERAILING].layer=1;
+LevelTiles[BRIDGERAILING].tile_type=BRIDGERAILING;
+LevelTiles[BRIDGERAILING].isFloor=false;
+LevelTiles[BRIDGERAILING].interactable=false;
+LevelTiles[BRIDGERAILING].tile_Pallete=TILE_PIPES;
+
+LevelTiles[BRIDGERAILING].tile_frect.w=16;
+LevelTiles[BRIDGERAILING].tile_frect.h=16;
+LevelTiles[BRIDGERAILING].tile_frect.x=0;
+LevelTiles[BRIDGERAILING].tile_frect.y=230;
+
+//BOWSERBRIDGECHAIN
+LevelTiles[BOWSERBRIDGECHAIN]=LevelTiles[BRIDGERAILING];
+LevelTiles[BOWSERBRIDGECHAIN].tile_type=BOWSERBRIDGECHAIN;
+LevelTiles[BOWSERBRIDGECHAIN].tile_frect.x+=17;
 //!should probly use another system for this
 
 //GOOMBA

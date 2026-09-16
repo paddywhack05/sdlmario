@@ -27,17 +27,21 @@ enum tileTypes{
 
     SOLIDBLOCK,
     UNDERWATERBLOCK,
+    CASTLEBRICK,
+
+    BRIDGE,
 
     BULLETCANNON,
     BULLETMIDDLE,
     BULLETBASE,
+
+    WATEREXITPIPETOP,
+    WATEREXITPIPEBOTTOM,
 //pipes and scenery 0
     PIPELEFTTOP,
     PIPERIGHTTOP,
     PIPELEFTBOTTOM,
     PIPERIGHTBOTTOM,
-
-    BRIDGE,
 
     TREELEFT,
     TREEMIDDLE,
@@ -58,7 +62,10 @@ enum tileTypes{
     CASTLEDOORWAYBOTTOM,
     CASTLEHALFBLOCKRB,
     CASTLEHALFBLOCKLB,
-    CASTLEBRICK,
+    CASTLEBLOCK,
+
+    MUSHROOMSTEMTOP,
+    MUSHROOMSTEM,
 
     BIGTREEBASE,
 
@@ -80,6 +87,9 @@ enum tileTypes{
     WATERTOP,
     WATERFULL,
 
+    //pallete Pipes/Scenery
+    BRIDGERAILING,
+    BOWSERBRIDGECHAIN,
 //bad enemy enumsbad as in should have there own enum
     GOOMBA,
     GREENKOOPA,
