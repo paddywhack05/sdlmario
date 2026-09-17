@@ -125,13 +125,16 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
         }
         if(i==8&&j==5){
-        newMap[i][j]=pLevelTiles[CASTLEBRICK];
+        newMap[i][j]=pLevelTiles[CORAL];
         }
         if(i==9&&j==5){
-        newMap[i][j]=pLevelTiles[BOWSERBRIDGECHAIN];
+        newMap[i][j]=pLevelTiles[TREELEAVEBIGTOP];
         }
         if(i==10&&j==5){
-        newMap[i][j]=pLevelTiles[BRIDGERAILING];
+        newMap[i][j]=pLevelTiles[TREELEAVEBIGBOTTOM];
+        }
+        if(i==11&&j==5){
+            newMap[i][j]=pLevelTiles[SMALLTREEBASE];
         }
     }
 }

@@ -51,6 +51,7 @@ enum tileTypes{
     MUSHMIDDLE,
     MUSHRIGHT,
 
+    CORAL,
 //pallete water/clouds 2
     CLOUDBLOCK,
     BOWSERBRIDGE,
@@ -88,6 +89,14 @@ enum tileTypes{
     WATERFULL,
 
     //pallete Pipes/Scenery
+    BUSHLEFT,
+    BUSHMIDDLE,
+    BUSHRIGHT,
+
+    TREELEAVESMALL,
+    TREELEAVEBIGTOP,
+    TREELEAVEBIGBOTTOM,
+
     BRIDGERAILING,
     BOWSERBRIDGECHAIN,
 //bad enemy enumsbad as in should have there own enum
