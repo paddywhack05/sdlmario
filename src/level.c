@@ -131,11 +131,69 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[TREELEAVEBIGTOP];
         }
         if(i==10&&j==5){
-        newMap[i][j]=pLevelTiles[TREELEAVEBIGBOTTOM];
+        newMap[i][j]=pLevelTiles[SIDEPIPETOP];
+        }
+/*BIGHILL
+        if(i==10&&j==6){
+        newMap[i][j]=pLevelTiles[HILLSLOPELEFT];            
+        }
+        if(i==10&&j==7){
+        newMap[i][j]=pLevelTiles[HILLHOLELEFT];            
+        }
+        if(i==9&&j==7){
+        newMap[i][j]=pLevelTiles[HILLSLOPELEFT];            
+        }
+        if(i==10&&j==8){
+        newMap[i][j]=pLevelTiles[HILLMIDDLE];            
+        }
+        if(i==9&&j==8){
+        newMap[i][j]=pLevelTiles[HILLHOLELEFT];        
+        }
+        if(i==8&&j==8){
+        newMap[i][j]=pLevelTiles[HILLPEAK];        
+        }
+        if(i==10&&j==9){
+        newMap[i][j]=pLevelTiles[HILLHOLERIGHT];        
+        }
+        if(i==9&&j==9){
+        newMap[i][j]=pLevelTiles[HILLSLOPERIGHT];        
+        }
+        if(i==10&&j==10){
+        newMap[i][j]=pLevelTiles[HILLSLOPERIGHT];            
+        }
+        */
+       /* SIDEPIPE
+        if(i==10&&j==5){
+        newMap[i][j]=pLevelTiles[SIDEPIPETOP];
         }
         if(i==11&&j==5){
-            newMap[i][j]=pLevelTiles[SMALLTREEBASE];
+        newMap[i][j]=pLevelTiles[SIDEPIPEBOTTOM];
         }
+        if(i==10&&j==6){
+        newMap[i][j]=pLevelTiles[SIDEPIPEMIDDLETOP];
+        }
+        if(i==11&&j==6){
+        newMap[i][j]=pLevelTiles[SIDEPIPEMIDDLEBOTTOM];
+        }
+        if(i==10&&j==7){
+        newMap[i][j]=pLevelTiles[SIDEPIPECONNECTORTOP];
+        }
+        if(i==11&&j==7){
+        newMap[i][j]=pLevelTiles[SIDEPIPECONNECTORBOTTOM];
+        }
+        if(i==10&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
+        }
+        if(i==11&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
+        }
+        if(i==9&&j==7){
+        newMap[i][j]=pLevelTiles[PIPELEFTTOP];
+        }
+        if(i==9&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
+        }
+        */
     }
 }
 tileMap = newMap;
