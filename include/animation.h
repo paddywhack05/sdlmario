@@ -39,5 +39,6 @@ int getThrowTime();
 void AddFreezeAnimation();
 void addFirePowerUpAnimation();
 void addInstaDeathAnimation(int index,int direction);
+void addScoreBox(int y, int x,int score);
 
 #endif

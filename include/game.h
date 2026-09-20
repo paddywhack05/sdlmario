@@ -63,6 +63,7 @@ typedef struct
 }BouncyBlock;
 typedef struct
 {
+    bool isCoin;
     int state;
     int frames;
     float x;

@@ -97,6 +97,9 @@ for(int i = 0;i<rows;i++){
         if(i == height / 16 - 3 &&j==62){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
+        if(i==height / 16 -6 && j>70 &&j<85){
+        newMap[i][j]=pLevelTiles[COIN];
+        }
         if(i==height / 16 -5 && j>70 &&j<85){
         newMap[i][j]=pLevelTiles[FULLBRICKBLOCK];
         }

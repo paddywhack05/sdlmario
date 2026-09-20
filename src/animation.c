@@ -16,7 +16,7 @@ void throwingAnimation(){
 int getThrowTime(){
     return throwing;
 }
-
+void fillTempSpriteGaps(int removedIndex);
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState){
     if(mario->crouched/*&&(!keyboardState[SDL_SCANCODE_D] &&!keyboardState[SDL_SCANCODE_A]&&!keyboardState[SDL_SCANCODE_W])*/){
         mario->animationState=CROUCHED;
@@ -185,7 +185,53 @@ void powerUpSpawnAnimation(Enemy *powerUp){
 void getSpriteState(){
     
 }
+void addScoreBox(int y, int x,int score){
 
+
+    int index=gameState.currentSpriteIndex;
+    if(gameState.currentSpriteIndex==3){
+        index=0;
+        //return;
+        int highestFrame=0;
+        for(int i=0;i<3;i++){
+            if(gameState.tempSprites[i].frames>highestFrame){
+                highestFrame=gameState.tempSprites[i].frames;
+                index=i;
+            }
+    }
+        memset(&gameState.tempSprites[index],0,sizeof(tempSprite));
+    }
+    gameState.tempSprites[index].isCoin=false;
+    gameState.tempSprites[index].selectFrect.w=16;
+    gameState.tempSprites[index].selectFrect.h=8;
+    gameState.tempSprites[index].selectFrect.x=233;
+    gameState.tempSprites[index].selectFrect.y=26;
+    gameState.tempSprites[index].w=16;
+    gameState.tempSprites[index].h=8;
+    gameState.tempSprites[index].x = x;
+    gameState.tempSprites[index].y = y;
+    gameState.tempSprites[index].frames = 0;
+    if(gameState.currentSpriteIndex<3){
+        gameState.currentSpriteIndex++;
+    }
+}
+void scoreBoxAnim(int i){
+    static float lastCamPos=0;
+    if(gameState.tempSprites[i].frames==0){
+        lastCamPos=cameraPos;
+    }
+    gameState.tempSprites[i].x+=cameraPos-lastCamPos;
+    lastCamPos=cameraPos;
+    gameState.tempSprites[i].y-=0.5;
+    if(gameState.tempSprites[i].frames>=44){
+        memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
+        fillTempSpriteGaps(i);
+        gameState.currentSpriteIndex--;
+        //continue;
+        return;
+    }
+    gameState.tempSprites[i].frames++;
+}
 void addCoinAnimation(int y,int x){
     int index=gameState.currentSpriteIndex;
     if(gameState.currentSpriteIndex==3){
@@ -200,6 +246,7 @@ void addCoinAnimation(int y,int x){
     }
         memset(&gameState.tempSprites[index],0,sizeof(tempSprite));
     }
+    gameState.tempSprites[index].isCoin=true;
     gameState.tempSprites[index].selectFrect.w=8;
     gameState.tempSprites[index].selectFrect.h=16;
     gameState.tempSprites[index].selectFrect.x=180+(spriteState*8)+spriteState*2;
@@ -223,9 +270,9 @@ void fillTempSpriteGaps(int removedIndex){
     }
 }
 float oldCam=0;
-void bounceCoin(){
-    for(int i = 0;i<gameState.currentSpriteIndex;i++){
-        if(gameState.tempSprites[0].frames<33){
+void bounceCoin(int i){
+    //for(int i = 0;i<gameState.currentSpriteIndex;i++){
+        if(gameState.tempSprites[i].frames<33){//idk this was 0 but making it i doesn't seem to change anything
             gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
         }
         //gameState.tempSprites[i].selectFrect.x=180+(spriteState*8)+spriteState*2;
@@ -257,11 +304,12 @@ void bounceCoin(){
                 memset((void *)&gameState.tempSprites[i],0,sizeof(tempSprite));
                 fillTempSpriteGaps(i);
                 gameState.currentSpriteIndex--;
-                continue;
+                //continue;
+                return;
             }
             gameState.tempSprites[i].frames++;
         }
-    }
+    //}
 }
 
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
@@ -562,6 +610,7 @@ void FirePowerUpAnimation(Player *mario){
 }
 
 void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
+    int score=100;
     if(index<0||index>5){
         SDL_Log("something deep in the code is feeding garbage data ");
         return;
@@ -571,6 +620,7 @@ void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
     gameState.enemyList[index].frames=0;
     gameState.enemyList[index].xSpeed=direction;
     gameState.enemyList[index].ySpeed=-2;
+    addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
 }
 void updateMarioStarEffect(Player *mario){
     static int starEffectUpdate=0;
@@ -610,7 +660,13 @@ void updateAnimations(Player *mario){
     updateSpriteState();
     if(gameState.currentSpriteIndex>0){
         //SDL_Log("bouncing coin");
-        bounceCoin();
+    for(int i = 0;i<gameState.currentSpriteIndex;i++){
+        if(gameState.tempSprites[i].isCoin){
+        bounceCoin(i);
+        }else{
+        scoreBoxAnim(i);
+        }
+    }
     }
 fireFlowerAnimation();
 starAnimation();
