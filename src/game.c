@@ -55,6 +55,7 @@ void timerTick(){
     }
 }
 game_t gameState;
+int scoreArray[11];
 void InitGameState(){
     gameState.frameCounter=0;
     gameState.timer=400;
@@ -70,9 +71,26 @@ void InitGameState(){
     gameState.worldType=CASTLE;
     gameState.specialPallete=NONE_SPECIAL;
     gameState.backgroundColor=tileColor;
+    gameState.scoreCombo=0;
+    gameState.shellScoreCombo=0;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*6);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
     memset((void *)&gameState.fragmentList[0],0,sizeof(brickFragments)*8);
     memset((void *)&gameState.fireBalls[0],0,sizeof(fireBall)*2);
+
+
+    memset((void *)&scoreArray[0],0,sizeof(int)*11);
+    scoreArray[0]=100;
+    scoreArray[1]=200;
+    scoreArray[2]=400;
+    scoreArray[3]=500;
+    scoreArray[4]=800;
+
+    scoreArray[5]=1000;
+    scoreArray[6]=2000;
+    scoreArray[7]=4000;
+    scoreArray[8]=5000;
+    scoreArray[9]=8000;    
+    scoreArray[10]=0;    
 }

@@ -37,10 +37,10 @@ void addEnemy(int yIndex, int xIndex){
     SDL_Log("Enemy Current frag index %d",gameState.currentFragmentIndex);
 }
 void stompEnemy(Player *mario,int index){
-    int score=100;
+    int score=gameState.scoreCombo;
     if(mario->starTimer){
         addInstaDeathAnimation(index,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right);
-        addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
         return;
     }
     if(gameState.enemyList[index].id==GOOMBA){
@@ -49,6 +49,7 @@ void stompEnemy(Player *mario,int index){
         gameState.enemyList[index].state=DEAD;//this should trigger a timer that deletes the enemy but sometimes its weird
         gameState.enemyList[index].selectFrect.x=32;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
     }
     if(gameState.enemyList[index].id==GREENKOOPA){
         mario->ySpeed = -4;
@@ -56,12 +57,14 @@ void stompEnemy(Player *mario,int index){
         gameState.enemyList[index].state=SHELL;
         gameState.enemyList[index].timer=16;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
     }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=SHELL;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
     }
 }
 void marioCollision(Player *mario,int index){

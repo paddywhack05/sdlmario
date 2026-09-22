@@ -35,6 +35,7 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
             if(mario->ySpeed>0){
                 mario->ySpeed=0;
             }
+            gameState.scoreCombo=0;
             return;
             }
         }

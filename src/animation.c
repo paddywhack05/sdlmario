@@ -185,9 +185,16 @@ void powerUpSpawnAnimation(Enemy *powerUp){
 void getSpriteState(){
     
 }
-void addScoreBox(int y, int x,int score){
-
-
+void addScoreBox(int y, int x,int scoreIndex){
+float selectX=234;
+float selectY=26;
+   if(scoreIndex<5){
+    selectY+=(float)(scoreIndex*10);
+   }else{
+    selectX=252;
+    selectY+=(float)((scoreIndex-5)*10);
+   }
+   //SDL_Log("Score select y %f select x %f score index %d",selectY,selectX,scoreIndex);
     int index=gameState.currentSpriteIndex;
     if(gameState.currentSpriteIndex==3){
         index=0;
@@ -204,8 +211,8 @@ void addScoreBox(int y, int x,int score){
     gameState.tempSprites[index].isCoin=false;
     gameState.tempSprites[index].selectFrect.w=16;
     gameState.tempSprites[index].selectFrect.h=8;
-    gameState.tempSprites[index].selectFrect.x=233;
-    gameState.tempSprites[index].selectFrect.y=26;
+    gameState.tempSprites[index].selectFrect.x=selectX;
+    gameState.tempSprites[index].selectFrect.y=selectY;
     gameState.tempSprites[index].w=16;
     gameState.tempSprites[index].h=8;
     gameState.tempSprites[index].x = x;
@@ -610,7 +617,7 @@ void FirePowerUpAnimation(Player *mario){
 }
 
 void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
-    int score=100;
+    int score=gameState.scoreCombo;
     if(index<0||index>5){
         SDL_Log("something deep in the code is feeding garbage data ");
         return;

@@ -147,6 +147,8 @@ typedef struct
     int levelPallete;
     int worldType;
     int specialPallete;
+    int shellScoreCombo;
+    int scoreCombo;
     SDL_Color backgroundColor;
     Enemy enemyList[6];
     tempSprite tempSprites[3];
@@ -165,6 +167,7 @@ enum marioPallete{
     PALLETE_INV3OW,
 };
 extern game_t gameState;
+extern int scoreArray[11];
 void frameRuleTick();
 void timerTick();
 void InitGameState();
