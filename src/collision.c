@@ -131,7 +131,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
                         }else{
                         direction=Enemy_Left;
                         }
-                    addInstaDeathAnimation(i,direction);
+                    addInstaDeathAnimation(i,direction,gameState.scoreCombo);
                     //}
                 }
             }

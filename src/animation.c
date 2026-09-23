@@ -616,11 +616,14 @@ void FirePowerUpAnimation(Player *mario){
     FireAnimationTimer--;
 }
 
-void addInstaDeathAnimation(int index,int direction){//enemyanimation.c
-    int score=gameState.scoreCombo;
+void addInstaDeathAnimation(int index,int direction,int score){//enemyanimation.c
+    //int score=gameState.scoreCombo;
     if(index<0||index>5){
         SDL_Log("something deep in the code is feeding garbage data ");
         return;
+    }
+    if(gameState.enemyList[index].state==SLIDING){
+        gameState.shellScoreCombo=0;
     }
     gameState.enemyList[index].state=DEAD;
     gameState.enemyList[index].rotState=ROT_FLIPPED;

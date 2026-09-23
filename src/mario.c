@@ -12,7 +12,7 @@ void marioLoseLife(Player *mario){
 void marioDamage(Player *mario,int enemyIndex){
     //(void)enemyIndex;//for -W options
     if(mario->starTimer){
-        addInstaDeathAnimation(enemyIndex,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right);
+        addInstaDeathAnimation(enemyIndex,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right,gameState.scoreCombo);
          //gameState.enemyList[enemyIndex].
          return;
     }

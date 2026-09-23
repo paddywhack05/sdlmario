@@ -39,7 +39,7 @@ void addEnemy(int yIndex, int xIndex){
 void stompEnemy(Player *mario,int index){
     int score=gameState.scoreCombo;
     if(mario->starTimer){
-        addInstaDeathAnimation(index,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right);
+        addInstaDeathAnimation(index,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right,score);
         mario->score+=scoreArray[score];
         return;
     }
@@ -65,6 +65,9 @@ void stompEnemy(Player *mario,int index){
         gameState.enemyList[index].state=SHELL;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
+    }
+    if(gameState.scoreCombo<10){
+    gameState.scoreCombo++;
     }
 }
 void marioCollision(Player *mario,int index){
@@ -100,6 +103,10 @@ void marioCollision(Player *mario,int index){
                 }else{
                     gameState.enemyList[index].direction=Enemy_Left;
                 }
+                gameState.scoreCombo+=2;
+                int score = gameState.scoreCombo;
+                addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+                mario->score+=scoreArray[score];
             }else if(gameState.enemyList[index].state==ALIVE){
             stompEnemy(mario,index);
             }else if(gameState.enemyList[index].state==SLIDING){
@@ -122,6 +129,11 @@ void marioCollision(Player *mario,int index){
                 }
             gameState.enemyList[index].state = SLIDING;
             gameState.enemyList[index].frames=16;
+
+            gameState.scoreCombo+=2;
+            int score = gameState.scoreCombo;
+            addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+            mario->score+=scoreArray[score];
         }
         else if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING){
             //gameState.enemyList[index].frames=0;
@@ -203,7 +215,12 @@ void enemyCollision(Enemy *enemy){
                 if(enemy->state==SLIDING){
                     //ptr are 64 on 64bit system ints are 32 but the subtraction should not be more then 32bit i ghould have just used indexes
                     //int index = enemy - &gameState.enemyList[0];
-                    addInstaDeathAnimation(i,Enemy_Right);
+                    if(gameState.shellScoreCombo<10){
+                    gameState.shellScoreCombo++;                     
+                    }
+                    //gameState.shellScoreCombo++;
+                int score=gameState.shellScoreCombo;
+                    addInstaDeathAnimation(i,Enemy_Right,score);
                     //DestroyEnemy(i);
                     return;
                 }
@@ -248,7 +265,7 @@ void moveEnemy(){
                         gameState.enemyList[i].direction=direction;
                     }
                 }else{
-                addInstaDeathAnimation(i,direction);
+                addInstaDeathAnimation(i,direction,gameState.scoreCombo);
                 }
             }
         }

@@ -125,7 +125,8 @@ void fireBallCollision(){
                     }else{
                     direction=Enemy_Left;
                     }
-                    addInstaDeathAnimation(j,direction);
+                    addInstaDeathAnimation(j,direction,gameState.scoreCombo);
+                    gameState.scoreCombo++;
                 }
                 AddFireBallExplosion(i);
                 return; 
