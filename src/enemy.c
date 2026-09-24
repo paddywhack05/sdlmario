@@ -224,6 +224,9 @@ void enemyCollision(Enemy *enemy){
                     //DestroyEnemy(i);
                     return;
                 }
+                if(gameState.enemyList[i].state==SLIDING){
+                    return;
+                }
                 if(enemy->hitBox.x<gameState.enemyList[i].hitBox.x){
                     gameState.enemyList[i].direction=Enemy_Right;
                 }else{
@@ -284,7 +287,7 @@ void moveEnemy(){
             }
             //gameState.enemyList[i].frames=0;
         }
-        if(gameState.enemyList[i].state==ALIVE){
+        if(gameState.enemyList[i].state==ALIVE||gameState.enemyList[i].state==SHELL){
             if(doCollision){
             enemyCollision(&gameState.enemyList[i]);
             }
