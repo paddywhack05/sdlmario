@@ -55,6 +55,7 @@ int main(int argc, char* argv[]){
     initLevelTiles();
     initRenderer(renderer);
     InitGameState();
+    initPlayerScorePointer(&mario);
     //loadLevel(1,1);
     loadmap();
     bool running=true;

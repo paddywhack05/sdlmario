@@ -15,6 +15,7 @@ void addEnemy(int yIndex, int xIndex){
         .xSpeed=0,
         .ySpeed=0,
         .timer=0,
+        .combo=0,
         .x=(float)(xIndex*16),
         .y=(float)yIndex*16,
         .selectFrect=tileMap[yIndex][xIndex].tile_frect,
@@ -40,7 +41,7 @@ void stompEnemy(Player *mario,int index){
     int score=gameState.scoreCombo;
     if(mario->starTimer){
         addInstaDeathAnimation(index,mario->xSpeed < 0 ? Enemy_Left : Enemy_Right,score);
-        mario->score+=scoreArray[score];
+        //mario->score+=scoreArray[score];
         return;
     }
     if(gameState.enemyList[index].id==GOOMBA){
@@ -215,11 +216,11 @@ void enemyCollision(Enemy *enemy){
                 if(enemy->state==SLIDING){
                     //ptr are 64 on 64bit system ints are 32 but the subtraction should not be more then 32bit i ghould have just used indexes
                     //int index = enemy - &gameState.enemyList[0];
-                    if(gameState.shellScoreCombo<10){
-                    gameState.shellScoreCombo++;                     
+                    if(enemy->combo<10){
+                    enemy->combo++;                     
                     }
                     //gameState.shellScoreCombo++;
-                int score=gameState.shellScoreCombo;
+                int score=enemy->combo;
                     addInstaDeathAnimation(i,Enemy_Right,score);
                     //DestroyEnemy(i);
                     return;

@@ -35,6 +35,7 @@ typedef struct
     int state;
     int frames;
     int timer;
+    int combo;
     bool mirrored;
     int rotState;
     int direction;

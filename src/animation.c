@@ -6,6 +6,8 @@
 #include "../include/constants.h"
 #include "../include/power.h"
 #include "../include/enemyAnimation.h"
+#include "../include/mario.h"
+
 int runFrame=0;
 int flashFrame=0;
 int flashState=FLASHDEFAULT;
@@ -631,6 +633,7 @@ void addInstaDeathAnimation(int index,int direction,int score){//enemyanimation.
     gameState.enemyList[index].xSpeed=direction;
     gameState.enemyList[index].ySpeed=-2;
     addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+    (*PlayerScore)+=scoreArray[score];
 }
 void updateMarioStarEffect(Player *mario){
     static int starEffectUpdate=0;

@@ -56,6 +56,7 @@ void timerTick(){
 }
 game_t gameState;
 int scoreArray[11];
+
 void InitGameState(){
     gameState.frameCounter=0;
     gameState.timer=400;
