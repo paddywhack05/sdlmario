@@ -340,6 +340,11 @@ headerDone:
     gameState.levelPallete=fileLevelPallete;
     gameState.worldType=fileWorldType;
     gameState.specialPallete=fileSpecialPallete;
+    if(fileBgIndex==0){
+    gameState.backgroundColor=bgColor;
+    }else{
+        gameState.backgroundColor=tileColor;
+    }
 
     meta_tile **newMap = SDL_malloc(sizeof(meta_tile*)*rows);
     

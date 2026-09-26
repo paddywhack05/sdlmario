@@ -48,7 +48,7 @@ void renderText(SDL_Renderer *renderer,SDL_FRect *CharSelectFrects,int *IndexArr
         .h=8,
     };
     for(int i=0;i<size;i++){
-        SDL_RenderRect(renderer,&DestFrect);
+        //SDL_RenderRect(renderer,&DestFrect);
         if(!SDL_RenderTexture(renderer,miscTexture,&CharSelectFrects[IndexArray[i]],&DestFrect)){
             SDL_Log("%s",SDL_GetError());
         }
