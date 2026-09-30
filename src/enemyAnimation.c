@@ -130,7 +130,7 @@ void updateEnemy(){
         if(gameState.enemyList[i].id==GOOMBA){
         i+=updateGoomba(i);
         }
-        if(gameState.enemyList[i].id==GREENKOOPA){
+        if(gameState.enemyList[i].id==GREENKOOPA||gameState.enemyList[i].id==REDKOOPA){
         updateKoopa(i);
         }
         if(gameState.enemyList[i].id==BUZZYBEATLE){

@@ -692,6 +692,10 @@ LevelTiles[GREENKOOPA].tile_frect.h=24;
 LevelTiles[GREENKOOPA].tile_frect.x=96;
 LevelTiles[GREENKOOPA].tile_frect.y=8;
 
+//REDKOOPA
+LevelTiles[REDKOOPA]=LevelTiles[GREENKOOPA];
+LevelTiles[REDKOOPA].tile_type=REDKOOPA;
+
 //BUZZYBEATLE
 LevelTiles[BUZZYBEATLE].layer=1;
 LevelTiles[BUZZYBEATLE].tile_type=BUZZYBEATLE;

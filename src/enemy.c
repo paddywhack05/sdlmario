@@ -28,7 +28,7 @@ void addEnemy(int yIndex, int xIndex){
         .hitBox.x=(float)(xIndex*16)+2,
         .hitBox.y=(float)(yIndex*16)+4,
     };
-    if(enemy.id==GREENKOOPA){
+    if(enemy.id==GREENKOOPA||enemy.id==REDKOOPA){
         enemy.hitBox.y+=5;
     }
     SDL_Log("Enemy Current frag index %d enemy index %d",gameState.currentFragmentIndex,gameState.currentEnemyIndex);
@@ -52,7 +52,7 @@ void stompEnemy(Player *mario,int index){
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
     }
-    if(gameState.enemyList[index].id==GREENKOOPA){
+    if(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=SHELL;
@@ -77,7 +77,7 @@ void marioCollision(Player *mario,int index){
     if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
         return;
     }
-    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
+    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
         SDL_Log("enemy intersect");
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
             SDL_Log("mario damage");
@@ -87,7 +87,7 @@ void marioCollision(Player *mario,int index){
             //}
 
         }
-        if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
+        if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
         gameState.enemyList[index].frames--;
         }
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING&&!(gameState.enemyList[index].frames)){
@@ -95,7 +95,7 @@ void marioCollision(Player *mario,int index){
             return;
         }
         if(!mario->grounded&&mario->ySpeed>0){
-            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
+            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
                 gameState.enemyList[index].state=SLIDING;
                 mario->ySpeed=0;
                 gameState.enemyList[index].frames=16;
@@ -122,7 +122,7 @@ void marioCollision(Player *mario,int index){
             }
             return;
         }
-        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
+        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
             if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
                     gameState.enemyList[index].direction=Enemy_Right;
                 }else{
@@ -136,7 +136,7 @@ void marioCollision(Player *mario,int index){
             addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
             mario->score+=scoreArray[score];
         }
-        else if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING){
+        else if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING){
             //gameState.enemyList[index].frames=0;
             //gameState.enemyList[index].state=DEAD;
             if(!gameState.enemyList[index].frames){
@@ -241,7 +241,19 @@ void enemyCollision(Enemy *enemy){
         }
     }
 }
-
+void edgeDetection(int index){
+    Enemy *enemy = &gameState.enemyList[index];
+    SDL_Log("enemy height %f",enemy->h);
+    int enemyTileX = (int)SDL_floor((((enemy->x+(enemy->w/2))+enemy->direction)/ 16.0));
+    int enemyTileY = ((int)SDL_floor((enemy->y+enemy->h) / 16.0));
+    if(enemyTileY<0||enemyTileY>14) {SDL_Log("too low/high x:%d,y:%d",enemyTileX,enemyTileY);return;}
+    if(tileMap[enemyTileY][enemyTileX].isFloor){
+        SDL_Log("floor x:%d,y:%d",enemyTileX,enemyTileY);
+    }else{
+        SDL_Log("no floor x:%d,y:%d",enemyTileX,enemyTileY);
+        enemy->direction=(enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+    }
+}
 void moveEnemy(){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         if(gameState.enemyList[i].id==0){
@@ -294,6 +306,10 @@ void moveEnemy(){
             }
         }
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
+            //!will need to replace with function that makes enemy hitboxes
+            if(gameState.enemyList[i].id==REDKOOPA){
+                //edgeDetection(i);
+            }
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyTileCollision(&gameState.enemyList[i]);
@@ -320,9 +336,12 @@ void enemyGravity(){
         int enemyTileY = (int)SDL_floor((gameState.enemyList[i].y+gameState.enemyList[i].h) / 16.0);
         //SDL_Log("ety %d",enemyTileY);
         Enemy *enemy = &gameState.enemyList[i];
-        if(enemyTileY>14||enemy->layer==BACKGROUND){
+        if(enemy->layer==BACKGROUND){
             continue;
         }
+        if(enemyTileY>14){
+            goto gravgoto;
+        };
         gameState.enemyList[i].grounded=false;
         SDL_FPoint centerPoint;
         centerPoint.x=gameState.enemyList[i].x+(gameState.enemyList[i].w/2);
@@ -336,7 +355,7 @@ void enemyGravity(){
             //SDL_Log("floor block %d",j);
             //SDL_Log("floor");
             //enemy->y=enemyTileY*16-enemy->w+1;
-            if(centerPoint.x>=(enemyTileX+j)*16&&centerPoint.x<=(enemyTileX+j)*16+16){
+            if(centerPoint.x>(enemyTileX+j)*16&&centerPoint.x<(enemyTileX+j)*16+16){
                // enemy->y=enemyTileY*16-enemy->h+1;
                 //SDL_Log("the x is right %f",centerPoint.x);
                 //SDL_Log("ENEMY TILE Y:%d",enemyTileY*16);
@@ -361,6 +380,7 @@ void enemyGravity(){
         }
     }
     if(gameState.enemyList[i].grounded==false){
+        gravgoto:
         SDL_Log("not grounded %d",i);
         gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
         gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;

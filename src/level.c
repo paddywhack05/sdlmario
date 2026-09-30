@@ -86,7 +86,13 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[GOOMBA];
         }
         if(i==(height/16)-3&&j==78){
-        newMap[i][j]=pLevelTiles[GREENKOOPA];
+        newMap[i][j]=pLevelTiles[REDKOOPA];
+        }
+        if((i==(height/16)-2||i==(height/16)-1) && j==73){
+            memset(&newMap[i][j],0,sizeof(meta_tile));
+        }
+        if((i==(height/16)-2||i==(height/16)-1) && j==80){
+            memset(&newMap[i][j],0,sizeof(meta_tile));
         }
         if(i==(height/16)-3&&j==98){
         newMap[i][j]=pLevelTiles[BUZZYBEATLE];
