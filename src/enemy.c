@@ -244,7 +244,7 @@ void enemyCollision(Enemy *enemy){
 void edgeDetection(int index){
     Enemy *enemy = &gameState.enemyList[index];
     SDL_Log("enemy height %f",enemy->h);
-    int enemyTileX = (int)SDL_floor((((enemy->x+(enemy->w/2))+enemy->direction)/ 16.0));
+    int enemyTileX = (int)SDL_floor((((enemy->x+(enemy->w/2))/*+enemy->direction*/)/ 16.0));
     int enemyTileY = ((int)SDL_floor((enemy->y+enemy->h) / 16.0));
     if(enemyTileY<0||enemyTileY>14) {SDL_Log("too low/high x:%d,y:%d",enemyTileX,enemyTileY);return;}
     if(tileMap[enemyTileY][enemyTileX].isFloor){
@@ -308,7 +308,7 @@ void moveEnemy(){
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             //!will need to replace with function that makes enemy hitboxes
             if(gameState.enemyList[i].id==REDKOOPA){
-                //edgeDetection(i);
+                edgeDetection(i);
             }
             gameState.enemyList[i].x+=gameState.enemyList[i].direction;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
@@ -355,7 +355,7 @@ void enemyGravity(){
             //SDL_Log("floor block %d",j);
             //SDL_Log("floor");
             //enemy->y=enemyTileY*16-enemy->w+1;
-            if(centerPoint.x>(enemyTileX+j)*16&&centerPoint.x<(enemyTileX+j)*16+16){
+            if(centerPoint.x>=(enemyTileX+j)*16&&centerPoint.x<(enemyTileX+j)*16+16){//the >= makes the red koopa not fall before turning idk if smb1 did this but before we were 1 pixel short
                // enemy->y=enemyTileY*16-enemy->h+1;
                 //SDL_Log("the x is right %f",centerPoint.x);
                 //SDL_Log("ENEMY TILE Y:%d",enemyTileY*16);
