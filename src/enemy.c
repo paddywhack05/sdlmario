@@ -12,19 +12,55 @@ void addEnemy(int yIndex, int xIndex,Enemy enemy){
     }
 
     memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
-    memset((void *)&enemyMap[yIndex][xIndex],0,sizeof(Uint8));
+
     gameState.currentEnemyIndex++;
+}
+void frenzyEnemies(Enemy enemy, int numSpawn){
+    for(int i=0;i<numSpawn;i++){
+        addEnemy(0,0,enemy);
+        enemy.x+=24;
+        enemy.hitBox.x+=24;
+    }
 }
 void readEnemyData(){
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             if(enemyMap[i][j+mapOffSet]){
+                if(enemyMap[i][j+mapOffSet]>ENMEMYMULTIS){
+
+                Enemy enemy;
+                    switch (enemyMap[i][j+mapOffSet])
+                    {
+                    case TWOGOOMBAS:
+                    enemy = pEnemyStructArray[GOOMBA];
+                    enemy.x=(j+mapOffSet)*16;
+                    enemy.y=i*16;
+                    enemy.hitBox.x+=enemy.x;
+                    enemy.hitBox.y+=enemy.y;
+                    frenzyEnemies(enemy,2);
+                    memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
+                        break;
+                    case THREEGOOMBAS:
+                    enemy = pEnemyStructArray[GOOMBA];
+                    enemy.x=(j+mapOffSet)*16;
+                    enemy.y=i*16;
+                    enemy.hitBox.x+=enemy.x;
+                    enemy.hitBox.y+=enemy.y;
+                    frenzyEnemies(enemy,3);
+                    memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
+                    break;
+                    default:
+                        break;
+                    }
+                }else{
                 Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
                 enemy.x=(j+mapOffSet)*16;
                 enemy.y=i*16;
                 enemy.hitBox.x+=enemy.x;
                 enemy.hitBox.y+=enemy.y;
                 addEnemy(i,j+mapOffSet,enemy);
+                memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
+                }
             }
         }
     }

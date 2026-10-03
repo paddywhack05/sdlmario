@@ -24,6 +24,11 @@ enum enemyTexture{
     HAMMERBRO,
     BUZZYBEATLE,
 
+    ENMEMYMULTIS,
+
+    TWOGOOMBAS,
+    THREEGOOMBAS,
+
     ENEMYEND,
 };
 enum layer{

@@ -21,7 +21,7 @@ void loadcols(meta_tile **tileMap){
 void loadEnemyMap(){
     Uint8 **newEnemyMap = SDL_malloc(sizeof(Uint8*)*(rows));
 
-    for(size_t j = 0; j < (rows);j++){
+    for(int j = 0; j < (rows);j++){
         newEnemyMap[j]=SDL_calloc(cols,sizeof(Uint8));
     }
 
@@ -36,8 +36,11 @@ void loadEnemyMap(){
             newEnemyMap[i][j]=BUZZYBEATLE;
             }
 
-            if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
+            /*if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
             newEnemyMap[i][j]=GOOMBA;
+            }*/
+            if((i==(height/16)-3&&j==58)){
+                newEnemyMap[i][j]=THREEGOOMBAS;
             }
             if(i==(height/16)-3&&j==78){
             newEnemyMap[i][j]=REDKOOPA;
