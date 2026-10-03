@@ -50,7 +50,7 @@ tile_frect.y=8;
         .y=0,
         .selectFrect=tile_frect,
         .w=16,
-        .h=16,
+        .h=24,
         .direction=Enemy_Left,
 
         .hitBox.h=10,
@@ -77,7 +77,7 @@ tile_frect.y=8;
         .y=0,
         .selectFrect=tile_frect,
         .w=16,
-        .h=16,
+        .h=24,
         .direction=Enemy_Left,
 
         .hitBox.h=10,

@@ -97,6 +97,9 @@ void marioCollision(Player *mario,int index){
                     gameState.enemyList[index].direction=Enemy_Left;
                 }
                 gameState.scoreCombo+=2;
+                if(gameState.scoreCombo>10){
+                    gameState.scoreCombo=10;
+                }
                 int score = gameState.scoreCombo;
                 addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
                 mario->score+=scoreArray[score];
