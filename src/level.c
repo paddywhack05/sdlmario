@@ -3,7 +3,9 @@
 #include"../include/constants.h"
 #include"../include/level.h"
 #include"../include/tiles.h"
+#include "../include/enemy.h"
 meta_tile** tileMap;
+Uint8 **enemyMap;
 int rows=15;
 int cols=211;
 void loadcols(meta_tile **tileMap){
@@ -16,6 +18,34 @@ void loadcols(meta_tile **tileMap){
         }
     }
 }
+void loadEnemyMap(){
+    Uint8 **newEnemyMap = SDL_malloc(sizeof(Uint8*)*(rows));
+
+    for(size_t j = 0; j < (rows);j++){
+        newEnemyMap[j]=SDL_calloc(cols,sizeof(Uint8));
+    }
+
+    for(int i = 0;i<rows;i++){
+        for (int j = 0; j < cols; j++)
+        {
+            if(i==6&&j==35){
+            newEnemyMap[i][j]=GOOMBA;
+            }
+
+            if(i==(height/16)-3&&j==98){
+            newEnemyMap[i][j]=BUZZYBEATLE;
+            }
+
+            if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
+            newEnemyMap[i][j]=GOOMBA;
+            }
+            if(i==(height/16)-3&&j==78){
+            newEnemyMap[i][j]=REDKOOPA;
+            }
+        }
+    }
+    enemyMap = newEnemyMap;
+}
 void loadmap(){
     meta_tile **newMap = SDL_malloc(sizeof(meta_tile*)*rows);
     if(newMap==NULL){
@@ -23,6 +53,9 @@ void loadmap(){
         SDL_Quit();
     }
     loadcols(newMap);
+
+    loadEnemyMap();
+
 for(int i = 0;i<rows;i++){
     for (int j = 0; j < cols; j++)
     {
@@ -68,7 +101,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[POWERQUESTIONBLOCK];
         }
         if(i==6&&j==35){
-        newMap[i][j]=pLevelTiles[GOOMBA];
+        //newMap[i][j]=pLevelTiles[GOOMBA];
         }
         if((i==8&&j==25)||(i==8&&j==27)){
         newMap[i][j]=pLevelTiles[COINQUESTIONBLOCK];
@@ -83,10 +116,10 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[COIN];
         }
         if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
-        newMap[i][j]=pLevelTiles[GOOMBA];
+        //newMap[i][j]=pLevelTiles[GOOMBA];
         }
         if(i==(height/16)-3&&j==78){
-        newMap[i][j]=pLevelTiles[REDKOOPA];
+        //newMap[i][j]=pLevelTiles[REDKOOPA];
         }
         if((i==(height/16)-2||i==(height/16)-1) && j==73){
             memset(&newMap[i][j],0,sizeof(meta_tile));
@@ -95,7 +128,7 @@ for(int i = 0;i<rows;i++){
             memset(&newMap[i][j],0,sizeof(meta_tile));
         }
         if(i==(height/16)-3&&j==98){
-        newMap[i][j]=pLevelTiles[BUZZYBEATLE];
+        //newMap[i][j]=pLevelTiles[BUZZYBEATLE];
         }
         if(i == height / 16 - 3 &&j==52){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];

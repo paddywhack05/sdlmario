@@ -11,6 +11,7 @@
 #include "../include/mario.h"
 #include "../include/power.h"
 #include"../include/tiles.h"
+#include "../include/enemyData.h"
 const int targetFps = 60;
 const Uint64 DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
@@ -56,6 +57,7 @@ int main(int argc, char* argv[]){
     initRenderer(renderer);
     InitGameState();
     initPlayerScorePointer(&mario);
+    initEnemyArray();
     //loadLevel(1,1);
     loadmap();
     bool running=true;
@@ -112,6 +114,7 @@ int main(int argc, char* argv[]){
         //collisionCheck(&mario);
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
+        readEnemyData();
         enemyAI();
         FireBallAi();
             timerTick();

@@ -4,6 +4,7 @@
 #include "../include/camera.h"
 #include "../include/constants.h"
 #include "../include/animation.h"
+
 void fireBallCollision();
 void destroyFireball(int index){
     memset(&gameState.fireBalls[index],0,sizeof(fireBall));

@@ -22,6 +22,7 @@ add_executable(
                 src/power.c
                 src/enemyAnimation.c
                 src/tiles.c
+                src/enemyData.c
 )
 if(MSVC)
   target_compile_options(${PROJECT_NAME}  PRIVATE /W4 /WX)

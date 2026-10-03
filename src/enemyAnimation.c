@@ -2,7 +2,6 @@
 #include"../include/game.h"
 #include"../include/enemy.h"
 #include"../include/constants.h"
-
 int goombaUpdate=0;
 bool mirrored=false;
 int updateGoomba(int i){

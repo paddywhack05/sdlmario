@@ -17,16 +17,25 @@ enum enemyTexture{
     FIREFLOWER,
     STAR,
     ONEUP,
+    GOOMBA,
+    GREENKOOPA,
+    REDKOOPA,
+    PIRANHAPLANT,
+    HAMMERBRO,
+    BUZZYBEATLE,
+
+    ENEMYEND,
 };
 enum layer{
     BACKGROUND,
     FOREGROUND,
 };
 extern int powerUpIndex;
-void addEnemy(int xIndex, int yIndex);
+void addEnemy(int xIndex, int yIndex,Enemy enemy);
 void marioCollision(Player *mario,int index);
 void DestroyEnemy(int index);
 void enemyAI();
 void SpawnPowerUp(Player *mario,int tileY, int tileX);
 void SpawnStar(Player *mario,int tileY, int tileX);
+void readEnemyData();
 #endif

@@ -114,12 +114,12 @@ enum tileTypes{
     HILLSLOPERIGHT,
     HILLPEAK,
 //bad enemy enumsbad as in should have there own enum
-    GOOMBA,
+    /*GOOMBA,
     GREENKOOPA,
     REDKOOPA,
     PIRANHAPLANT,
     HAMMERBRO,
-    BUZZYBEATLE,
+    BUZZYBEATLE,*/
 
     LEVELTILE_MAX,
 };
@@ -142,6 +142,7 @@ typedef struct
 void loadmap();
 void loadLevel(int level,int world);
 extern meta_tile** tileMap;
+extern Uint8 **enemyMap;
 
 
 #endif

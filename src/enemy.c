@@ -3,39 +3,31 @@
 #include "../include/camera.h"
 #include "../include/animation.h"
 #include "../include/mario.h"
-void addEnemy(int yIndex, int xIndex){
+#include "../include/enemyData.h"
+#include "../include/level.h"
+void addEnemy(int yIndex, int xIndex,Enemy enemy){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
-    SDL_Log("Enemy Current frag index %d",gameState.currentFragmentIndex);
     if(gameState.currentEnemyIndex>4){
         return;
     }
-    Enemy enemy ={
-        .id=tileMap[yIndex][xIndex].tile_type,
-        .layer = FOREGROUND,
-        .xSpeed=0,
-        .ySpeed=0,
-        .timer=0,
-        .combo=0,
-        .x=(float)(xIndex*16),
-        .y=(float)yIndex*16,
-        .selectFrect=tileMap[yIndex][xIndex].tile_frect,
-        .w=tileMap[yIndex][xIndex].tile_frect.w,
-        .h=tileMap[yIndex][xIndex].tile_frect.h,
-        .direction=Enemy_Left,
 
-        .hitBox.h=10,
-        .hitBox.w=12,
-        .hitBox.x=(float)(xIndex*16)+2,
-        .hitBox.y=(float)(yIndex*16)+4,
-    };
-    if(enemy.id==GREENKOOPA||enemy.id==REDKOOPA){
-        enemy.hitBox.y+=5;
-    }
-    SDL_Log("Enemy Current frag index %d enemy index %d",gameState.currentFragmentIndex,gameState.currentEnemyIndex);
     memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
-    memset((void *)&tileMap[yIndex][xIndex],0,sizeof(meta_tile));
+    memset((void *)&enemyMap[yIndex][xIndex],0,sizeof(Uint8));
     gameState.currentEnemyIndex++;
-    SDL_Log("Enemy Current frag index %d",gameState.currentFragmentIndex);
+}
+void readEnemyData(){
+    for(int i = 0;i<15;i++){
+        for(int j = 0;j<18;j++){
+            if(enemyMap[i][j+mapOffSet]){
+                Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
+                enemy.x=(j+mapOffSet)*16;
+                enemy.y=i*16;
+                enemy.hitBox.x+=enemy.x;
+                enemy.hitBox.y+=enemy.y;
+                addEnemy(i,j+mapOffSet,enemy);
+            }
+        }
+    }
 }
 void stompEnemy(Player *mario,int index){
     int score=gameState.scoreCombo;

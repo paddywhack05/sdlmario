@@ -669,7 +669,7 @@ LevelTiles[HILLPEAK]=LevelTiles[HILLMIDDLE];
 LevelTiles[HILLPEAK].tile_type=HILLPEAK;
 LevelTiles[HILLPEAK].tile_frect.y-=17;
 //!should probly use another system for this
-
+/*
 //GOOMBA
 LevelTiles[GOOMBA].layer=1;
 LevelTiles[GOOMBA].tile_type=GOOMBA;
@@ -706,4 +706,5 @@ LevelTiles[BUZZYBEATLE].tile_frect.w=16;
 LevelTiles[BUZZYBEATLE].tile_frect.h=16;
 LevelTiles[BUZZYBEATLE].tile_frect.x=512;
 LevelTiles[BUZZYBEATLE].tile_frect.y=16;
+*/
 }
