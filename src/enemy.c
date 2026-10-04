@@ -184,10 +184,14 @@ void marioCollision(Player *mario,int index){
             }
         }
         marioPowerUp(mario);
+        addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),5);//5 is 1000
+        mario->score+=scoreArray[5];
         DestroyEnemy(index);
     }
     if(gameState.enemyList[index].id==STAR){
         marioSetStarPower(mario);
+        addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),5);//5 is 1000
+        mario->score+=scoreArray[5];
         DestroyEnemy(index);
     }
 }

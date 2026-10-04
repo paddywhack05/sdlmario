@@ -64,7 +64,7 @@ int main(int argc, char* argv[]){
     Uint64 startTicks;
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
-    //marioPowerUp(&mario);
+    marioPowerUp(&mario);
     marioPowerUp(&mario);
     //marioSetStarPower(&mario);
     bool spinLock=false;

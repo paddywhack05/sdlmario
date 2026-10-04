@@ -624,9 +624,6 @@ void addInstaDeathAnimation(int index,int direction,int score){//enemyanimation.
         SDL_Log("something deep in the code is feeding garbage data ");
         return;
     }
-    if(gameState.enemyList[index].state==SLIDING){
-        gameState.shellScoreCombo=0;
-    }
     gameState.enemyList[index].state=DEAD;
     gameState.enemyList[index].rotState=ROT_FLIPPED;
     gameState.enemyList[index].frames=0;
