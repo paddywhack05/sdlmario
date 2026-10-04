@@ -4,10 +4,22 @@
 #include"../include/level.h"
 #include"../include/tiles.h"
 #include "../include/enemy.h"
-meta_tile** tileMap;
-Uint8 **enemyMap;
+meta_tile** tileMap=NULL;
+Uint8 **enemyMap=NULL;
 int rows=15;
 int cols=211;
+void freeMap(meta_tile **tileMap){
+    for(int i=0;i<rows;i++){
+        if(tileMap[i]==NULL)return;
+        SDL_free(tileMap[i]);
+    }
+}
+void freeEnemyMap(Uint8 **tileMap){
+    for(int i=0;i<rows;i++){
+        if(tileMap[i]==NULL)return;
+        SDL_free(tileMap[i]);
+    }
+}
 void loadcols(meta_tile **tileMap){
     for (int i = 0; i < rows; i++)
     {
@@ -46,6 +58,10 @@ void loadEnemyMap(){
             newEnemyMap[i][j]=REDKOOPA;
             }
         }
+    }
+    if(enemyMap!=NULL){
+        freeEnemyMap(enemyMap);
+        SDL_free(enemyMap);
     }
     enemyMap = newEnemyMap;
 }
@@ -241,6 +257,10 @@ for(int i = 0;i<rows;i++){
         */
     }
 }
+if(tileMap!=NULL){
+    freeMap(tileMap);
+    SDL_free(tileMap);
+}
 tileMap = newMap;
 //return tileMap;
 }
@@ -395,7 +415,14 @@ headerDone:
     int rlMultiplier=1;
     int mapRow=0;
     int mapCol=0;
+
+    int enemyMapDataStart=0;
+
     for(size_t i = mapDataStart;i<size;i++){
+        if(stringData[i]=='e'){
+            enemyMapDataStart=i;
+            break;
+        }
         if(stringData[i]=='\0'){
             break;
         }
@@ -426,9 +453,60 @@ headerDone:
         }
 
     }
+    Uint8 **newEnemyMap = SDL_malloc(sizeof(Uint8*)*(rows));
+
+    for(int j = 0; j < (rows);j++){
+        newEnemyMap[j]=SDL_calloc(cols,sizeof(Uint8));
+    }
+    mapRow=0;
+    mapCol=0;
+    for(size_t i = enemyMapDataStart;i<size;i++){
+        if(stringData[i]=='e'){
+            continue;
+        }
+        if(stringData[i]=='\0'){
+            break;
+        }
+        if(stringData[i]=='\n'){
+            mapRow++;
+            mapCol=0;
+            continue;
+        }
+        char *currentNumString = getNumBlockData(stringData[i]);
+        if(currentNumString==NULL){
+            continue;
+        }
+        if(stringData[i]=='*'){
+            blockId = SDL_atoi(currentNumString);
+        }
+        if(stringData[i]==','){
+            if(blockId==-1){
+            blockId = SDL_atoi(currentNumString);
+            }else{
+                rlMultiplier = SDL_atoi(currentNumString);
+            }
+            for(int j = mapCol; j < mapCol+rlMultiplier;j++){//run length encode
+                newEnemyMap[mapRow][j] = blockId;
+            }
+            mapCol+=rlMultiplier;
+            blockId=-1;
+            rlMultiplier=1;
+        }
+
+    }
     if(data!=NULL){
         SDL_free(data);
         data=NULL;
     }
+    if(tileMap!=NULL){
+        freeMap(tileMap);
+        SDL_free(tileMap);
+    }
     tileMap=newMap;
+
+    if(enemyMap!=NULL){
+        freeEnemyMap(enemyMap);
+        SDL_free(enemyMap);
+    }
+    enemyMap = newEnemyMap;
 }
