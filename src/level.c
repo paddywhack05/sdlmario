@@ -40,6 +40,9 @@ void loadEnemyMap(){
     for(int i = 0;i<rows;i++){
         for (int j = 0; j < cols; j++)
         {
+            if(i==(height/16)-3&&j==5){
+                newEnemyMap[i][j]=PIRANHAPLANT;
+            }
             if(i==6&&j==35){
             newEnemyMap[i][j]=GOOMBA;
             }

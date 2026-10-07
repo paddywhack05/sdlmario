@@ -54,8 +54,8 @@ void readEnemyData(){
                     }
                 }else{
                 Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
-                enemy.x=(j+mapOffSet)*16;
-                enemy.y=i*16;
+                enemy.x+=(j+mapOffSet)*16;
+                enemy.y+=i*16;
                 enemy.hitBox.x+=enemy.x;
                 enemy.hitBox.y+=enemy.y;
                 addEnemy(i,j+mapOffSet,enemy);
@@ -104,6 +104,9 @@ void marioCollision(Player *mario,int index){
     //42
     if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
         return;
+    }
+    if(gameState.enemyList[index].id==PIRANHAPLANT){
+        marioDamage(mario,index);
     }
     if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
         SDL_Log("enemy intersect");
@@ -342,6 +345,12 @@ void moveEnemy(){
         }
         if(gameState.enemyList[i].state==ALIVE&& gameState.enemyList[i].frames>=1){
             //!will need to replace with function that makes enemy hitboxes
+            if(gameState.enemyList[i].id==PIRANHAPLANT){
+                //pirranahAi(i);this is temporary ai stuff i might need another struct field for this guy
+                gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
+                gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;  
+                return;
+            }
             if(gameState.enemyList[i].id==REDKOOPA){
                 edgeDetection(i);
             }

@@ -135,6 +135,9 @@ void updateEnemy(){
         if(gameState.enemyList[i].id==BUZZYBEATLE){
         updateWalkCycle(i,512);
         }
+        if(gameState.enemyList[i].id==PIRANHAPLANT){
+        updateWalkCycle(i,192);//maybe no the best function name
+        }
     }
 
     if(goombaUpdate==8){

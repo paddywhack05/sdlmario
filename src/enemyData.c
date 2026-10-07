@@ -114,9 +114,37 @@ tile_frect.y=16;
     };
     return enemy;
 }
+Enemy PirranahPlantInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=16;
+tile_frect.h=24;
+tile_frect.x=192;
+tile_frect.y=6;
+    Enemy enemy ={
+        .id=PIRANHAPLANT,
+        .layer = BACKGROUND,
+        .xSpeed=0,
+        .ySpeed=-0.5,//8 subpixels in smb1
+        .timer=0,
+        .combo=0,
+        .x=8,
+        .y=-8,
+        .selectFrect=tile_frect,
+        .w=16,
+        .h=24,
+        .direction=Enemy_Left,
+
+        .hitBox.h=10,
+        .hitBox.w=12,
+        .hitBox.x=2,
+        .hitBox.y=8,
+    };
+    return enemy;
+}
 void initEnemyArray(){
 enemyArray[GOOMBA]=GoombaInit();
 enemyArray[GREENKOOPA]=GreenKoopaInit();
 enemyArray[REDKOOPA]=RedKoopaInit();
 enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
+enemyArray[PIRANHAPLANT]=PirranahPlantInit();
 }
