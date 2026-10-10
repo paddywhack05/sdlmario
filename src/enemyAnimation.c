@@ -25,10 +25,11 @@ void updateKoopa(int i){
         gameState.enemyList[i].mirrored=false;
     }
         if(gameState.enemyList[i].state==SHELL){
+            ShellEnemy* koopa = (ShellEnemy *)(&gameState.enemyList[i]);
             if(!(*gameState.pFrameRuleCounter)){//get up works on frame rules
-                if(gameState.enemyList[i].timer){
-                    SDL_Log("timer tick koopa %d,frameruletimer %d",gameState.enemyList[i].timer,*gameState.pFrameRuleCounter);
-                    gameState.enemyList[i].timer--;
+                if(koopa->timer){
+                    SDL_Log("timer tick koopa %d,frameruletimer %d",koopa->timer,*gameState.pFrameRuleCounter);
+                    koopa->timer--;
                 }
             }
             //SDL_Log("koompa frames %d",gameState.enemyList[i].frames);
@@ -44,8 +45,9 @@ void updateKoopa(int i){
                     gameState.enemyList[i].selectFrect.x=176;
                     }
                 //}
-                if(/*gameState.enemyList[i].frames==240*/!gameState.enemyList[i].timer){
+                if(/*gameState.enemyList[i].frames==240*/!koopa->timer){
                     gameState.enemyList[i].state=ALIVE;
+                    gameState.enemyList[i].xSpeed=(0.5)*gameState.enemyList[i].direction;
                     gameState.enemyList[i].frames=0;
                     if(goombaUpdate==8){
                     //gameState.enemyList[i].mirrored = mirrored;
@@ -69,6 +71,39 @@ void updateKoopa(int i){
             gameState.enemyList[i].selectFrect.x=160;
         }
 }
+void updateBuzzyBeatle(int i){
+            
+    ShellEnemy* buzzy = (ShellEnemy *)(&gameState.enemyList[i]);
+    if(gameState.enemyList[i].state==SHELL){
+            if(!(*gameState.pFrameRuleCounter)){//get up works on frame rules
+                if(buzzy->timer){
+                    SDL_Log("timer tick buzzy %d,frameruletimer %d",buzzy->timer,*gameState.pFrameRuleCounter);
+                    buzzy->timer--;
+                }
+            }
+        }
+    if(gameState.enemyList[i].direction==Enemy_Right){
+        gameState.enemyList[i].mirrored=true;
+    }else{
+        gameState.enemyList[i].mirrored=false;
+    }
+    if(!buzzy->timer){
+        gameState.enemyList[i].state=ALIVE;
+        gameState.enemyList[i].xSpeed=(0.5)*gameState.enemyList[i].direction;
+        gameState.enemyList[i].frames=0;
+    }
+        if(goombaUpdate==8){
+            if(mirrored==true){
+                gameState.enemyList[i].selectFrect.x=512+gameState.enemyList[i].w;
+            }else{
+                gameState.enemyList[i].selectFrect.x=512;
+            }
+        }
+        if(gameState.enemyList[i].state==SLIDING||gameState.enemyList[i].state==DEAD||gameState.enemyList[i].state==SHELL){
+            gameState.enemyList[i].selectFrect.x=544;//5+gameState.enemyList[i].w*2;
+        }
+    }
+
 void updateWalkCycle(int i,int startPos){//512 for buzzybeate
     if(gameState.enemyList[i].direction==Enemy_Right){
         gameState.enemyList[i].mirrored=true;
@@ -133,7 +168,8 @@ void updateEnemy(){
         updateKoopa(i);
         }
         if(gameState.enemyList[i].id==BUZZYBEATLE){
-        updateWalkCycle(i,512);
+        //updateWalkCycle(i,512);
+        updateBuzzyBeatle(i);
         }
         if(gameState.enemyList[i].id==PIRANHAPLANT){
         updateWalkCycle(i,192);//maybe no the best function name

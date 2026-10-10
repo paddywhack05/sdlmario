@@ -81,17 +81,21 @@ void stompEnemy(Player *mario,int index){
         mario->score+=scoreArray[score];
     }
     if(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA){
+        ShellEnemy* koopa = (ShellEnemy*)&gameState.enemyList[index];
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=SHELL;
-        gameState.enemyList[index].timer=16;
+        //gameState.enemyList[index].timer=16;
+        koopa->timer=16;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
     }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
+        ShellEnemy* buzzy = (ShellEnemy*)&gameState.enemyList[index];
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
         gameState.enemyList[index].state=SHELL;
+        buzzy->timer=16;
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
     }
@@ -164,7 +168,7 @@ void marioCollision(Player *mario,int index){
                     gameState.enemyList[index].xSpeed = 3.0;
                 }else{
                     gameState.enemyList[index].direction=Enemy_Left;
-                    gameState.enemyList[index].direction = -3.0;
+                    gameState.enemyList[index].xSpeed = -3.0;
                 }
             gameState.enemyList[index].state = SLIDING;
             gameState.enemyList[index].frames=16;
@@ -259,39 +263,31 @@ void enemyCollision(Enemy *enemy){
                 if(enemy->state==SLIDING){
                     //ptr are 64 on 64bit system ints are 32 but the subtraction should not be more then 32bit i ghould have just used indexes
                     //int index = enemy - &gameState.enemyList[0];
-                    if(enemy->combo<10){
-                    enemy->combo++;                     
+                    ShellEnemy* shellEnemy = (ShellEnemy*)enemy;
+                    if(shellEnemy->combo<10){
+                    shellEnemy->combo++;
                     }
                     //gameState.shellScoreCombo++;
-                int score=enemy->combo;
+                int score=shellEnemy->combo;
                     addInstaDeathAnimation(i,Enemy_Right,score);
-                    //DestroyEnemy(i);
                     return;
                 }
                 if(gameState.enemyList[i].state==SLIDING){
                     return;
                 }
                 if(enemy->hitBox.x<gameState.enemyList[i].hitBox.x){
-                    //if(gameState.enemyList[i].direction==Enemy_Left){
-                    //    gameState.enemyList[i].xSpeed = -(gameState.enemyList->xSpeed);
-                    //}
                     gameState.enemyList[i].direction=Enemy_Right;
                     gameState.enemyList[i].xSpeed=0.5;
                 }else{
-                    //if(gameState.enemyList[i].direction==Enemy_Right){
-                    //    gameState.enemyList[i].xSpeed = -(gameState.enemyList->xSpeed);
-                    //}
                     gameState.enemyList[i].direction=Enemy_Left;
                     gameState.enemyList[i].xSpeed = -0.5;
                 }
-                //enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
-                //gameState.enemyList[i].direction=(enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
-                //gameState.enemyList[i].direction=(gameState.enemyList[i].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 return; 
             }
         }
     }
 }
+
 void edgeDetection(int index){
     Enemy *enemy = &gameState.enemyList[index];
     SDL_Log("enemy height %f",enemy->h);
@@ -300,18 +296,27 @@ void edgeDetection(int index){
     if(enemyTileY<0||enemyTileY>14) {SDL_Log("too low/high x:%d,y:%d",enemyTileX,enemyTileY);return;}
     if(tileMap[enemyTileY][enemyTileX].isFloor){
         SDL_Log("floor x:%d,y:%d",enemyTileX,enemyTileY);
-        if((int)(enemy->x+(enemy->w/2))%16==15&& tileMap[enemyTileY][enemyTileX+1].isFloor==false){//this is just so it looks better with grav smb1 prolly not
-            goto flip;
-        }
     }else{
-        flip:
         SDL_Log("no floor x:%d,y:%d",enemyTileX,enemyTileY);
-        //enemy->xSpeed=(enemy->direction==Enemy_Left) ? (enemy->xSpeed) : (enemy->xSpeed);//idk why this works i dont think it even should
         enemy->xSpeed=-enemy->xSpeed;
         enemy->direction=(enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
-        //if(enemy->direction==Ene)
-        //enemy->xSpeed=(enemy->xSpeed < 0) ? -(enemy->xSpeed) : enemy->xSpeed;
     }
+}
+void slideShellAi(int i, bool doCollision){
+    //gameState.enemyList[i].x+=(gameState.enemyList[i].direction)*3;
+    gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
+    gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
+    enemyTileCollision(&gameState.enemyList[i]);
+    if(doCollision){
+    enemyCollision(&gameState.enemyList[i]);
+    }
+    //gameState.enemyList[i].frames=0;
+}
+void pirranahPlantAi(int i){
+        gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
+        gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
+        return;
+        //continue;
 }
 void moveEnemy(){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
@@ -355,14 +360,7 @@ void moveEnemy(){
         }
         
         if(gameState.enemyList[i].state==SLIDING){
-            //gameState.enemyList[i].x+=(gameState.enemyList[i].direction)*3;
-            gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
-            gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
-            enemyTileCollision(&gameState.enemyList[i]);
-            if(doCollision){
-            enemyCollision(&gameState.enemyList[i]);
-            }
-            //gameState.enemyList[i].frames=0;
+            slideShellAi(i,doCollision);
         }
         if(gameState.enemyList[i].state==ALIVE||gameState.enemyList[i].state==SHELL){
             if(doCollision){
@@ -372,24 +370,18 @@ void moveEnemy(){
         if(gameState.enemyList[i].state==ALIVE/*&& gameState.enemyList[i].frames>=1*/){
             //!will need to replace with function that makes enemy hitboxes
             if(gameState.enemyList[i].id==PIRANHAPLANT){
-                //pirranahAi(i);this is temporary ai stuff i might need another struct field for this guy
-                gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
-                gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;  
-                continue;
+                pirranahPlantAi(i);
             }
-            if(gameState.enemyList[i].id==REDKOOPA&&doCollision){
+            if(gameState.enemyList[i].id==REDKOOPA/*&&doCollision*/){
                 edgeDetection(i);
             }
-            //gameState.enemyList[i].x+=gameState.enemyList[i].direction;
-            //gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
+
             gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyTileCollision(&gameState.enemyList[i]);
             gameState.enemyList[i].frames=0;
             gameState.enemyList[i].frames++;
-        }//else if(gameState.enemyList[i].state==ALIVE){
-        //    gameState.enemyList[i].frames++;
-        //}
+        }
     }
 }
 
@@ -415,7 +407,7 @@ void enemyGravity(){
         if(enemyTileY>14){
             goto gravgoto;
         };
-        gameState.enemyList[i].grounded=false;
+        bool grounded=false;
         SDL_FPoint centerPointF;
         SDL_Point centerPoint;
         
@@ -434,10 +426,11 @@ void enemyGravity(){
 
                 if(centerPoint.y >= (enemyTileY*16)&&centerPoint.y<=(enemyTileY*16)+16){
 
-                    enemy->grounded=true;
+                    grounded=true;
                     gameState.enemyList[i].ySpeed=0;
                     if(enemy->id==STAR){
-                        enemy->grounded=false;
+                        //enemy->grounded=false;
+                        grounded=false;
                         enemy->ySpeed=-4;
                     }
                     float offset = enemy->hitBox.y-enemy->y;
@@ -451,7 +444,7 @@ void enemyGravity(){
             }
         }
     }
-    if(gameState.enemyList[i].grounded==false){
+    if(grounded==false){
         gravgoto:
         SDL_Log("not grounded %d",i);
         gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;

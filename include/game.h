@@ -40,19 +40,67 @@ typedef struct
     SDL_FRect selectFrect;
     SDL_FRect hitBox;
 
-    bool grounded;
     bool mirrored;
     int layer;
     int state;
-//
-    int health;
-    int frames;
-    int timer;
-    int combo;
     int rotState;
+    int frames;
     int direction;
+//
+    int data1;
+    int data2;
+    int data3;
 }Enemy;
 
+typedef struct
+{
+    int id;
+    float ySpeed;
+    float xSpeed;
+    float x;
+    float y;
+    float w;
+    float h;
+
+    SDL_FRect selectFrect;
+    SDL_FRect hitBox;
+
+    bool mirrored;
+    int layer;
+    int state;
+    int rotState;
+    int frames;
+    int direction;
+//
+    int timer;
+    int combo;
+    int data3;
+}ShellEnemy;
+
+typedef struct
+{
+    int id;
+    float ySpeed;
+    float xSpeed;
+    float x;
+    float y;
+    float w;
+    float h;
+
+    SDL_FRect selectFrect;
+    SDL_FRect hitBox;
+
+    bool mirrored;
+    int layer;
+    int state;
+    int rotState;
+    int frames;
+    int direction;
+//
+    int maxY;
+    int data2;
+    int data3;
+}PirranahPlant;
 
 typedef struct
 {
