@@ -30,25 +30,29 @@ enum specialTypes{
 typedef struct
 {
     int id;
-    int health;
-    int layer;
-    int state;
-    int frames;
-    int timer;
-    int combo;
-    bool mirrored;
-    int rotState;
-    int direction;
-    bool grounded;
     float ySpeed;
     float xSpeed;
     float x;
     float y;
     float w;
     float h;
+
     SDL_FRect selectFrect;
     SDL_FRect hitBox;
+
+    bool grounded;
+    bool mirrored;
+    int layer;
+    int state;
+//
+    int health;
+    int frames;
+    int timer;
+    int combo;
+    int rotState;
+    int direction;
 }Enemy;
+
 
 typedef struct
 {
