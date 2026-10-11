@@ -40,7 +40,7 @@ void loadEnemyMap(){
     for(int i = 0;i<rows;i++){
         for (int j = 0; j < cols; j++)
         {
-            if(i==(height/16)-3&&j==5){
+            if(i==8&&j==7){
                 newEnemyMap[i][j]=PIRANHAPLANT;
             }
             if(i==6&&j==35){
@@ -179,14 +179,15 @@ for(int i = 0;i<rows;i++){
         if(i==10&&j==91){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
+        if(i==height / 16 -5 && j==75){
+        newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
+        }
+        /*
         if(i==8&&j==5){
         newMap[i][j]=pLevelTiles[MULTICOINBLOCK];
         }
         if(i==11&&j==2){
             newMap[i][j]=pLevelTiles[BOWSERBRIDGE];
-        }
-        if(i==height / 16 -5 && j==75){
-        newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
         }
         if(i==8&&j==5){
         newMap[i][j]=pLevelTiles[CORAL];
@@ -197,6 +198,7 @@ for(int i = 0;i<rows;i++){
         if(i==10&&j==5){
         newMap[i][j]=pLevelTiles[SIDEPIPETOP];
         }
+        */
 /*BIGHILL
         if(i==10&&j==6){
         newMap[i][j]=pLevelTiles[HILLSLOPELEFT];            
@@ -226,7 +228,26 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[HILLSLOPERIGHT];            
         }
         */
-       /* SIDEPIPE
+       //normal pipe
+        if(i==10&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
+        }
+        if(i==11&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
+        }
+        if(i==10&&j==7){
+        newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
+        }
+        if(i==11&&j==7){
+        newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
+        }
+        if(i==9&&j==7){
+        newMap[i][j]=pLevelTiles[PIPELEFTTOP];
+        }
+        if(i==9&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
+        }
+        /*SIDEPIPE
         if(i==10&&j==5){
         newMap[i][j]=pLevelTiles[SIDEPIPETOP];
         }
@@ -258,6 +279,7 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
         */
+        
     }
 }
 if(tileMap!=NULL){

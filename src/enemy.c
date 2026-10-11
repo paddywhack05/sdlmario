@@ -58,6 +58,9 @@ void readEnemyData(){
                 enemy.y+=i*16;
                 enemy.hitBox.x+=enemy.x;
                 enemy.hitBox.y+=enemy.y;
+                if(enemy.id==PIRANHAPLANT){
+                    enemy.data1=enemy.y-24;//data 1 is maxy and not bothered casting
+                }
                 addEnemy(i,j+mapOffSet,enemy);
                 memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
                 }
@@ -232,7 +235,7 @@ void enemyTileCollision(Enemy *enemy){
     int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
     int enemyTileY = (int)SDL_floor((enemy->hitBox.y) / 16.0);
         for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
-    if(enemyTileY>14)continue;
+    if(enemyTileY>14||enemyTileY<0)continue;
         if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
         int etx = (enemyTileX+i)*16;
         int ety = (enemyTileY)*16;
@@ -312,9 +315,39 @@ void slideShellAi(int i, bool doCollision){
     }
     //gameState.enemyList[i].frames=0;
 }
-void pirranahPlantAi(int i){
-        gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
-        gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
+void piranahPlantAi(int i){
+    PiranahPlant *piranah=(PiranahPlant*)&gameState.enemyList[i];
+        //gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
+        //gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
+        if(piranah->timer){
+            piranah->timer--;
+            if(piranah->timer==0){
+                piranah->direction=(piranah->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+                piranah->ySpeed= 0.5*piranah->direction;
+            }
+            //return;
+        }
+        //if(piranah->y>=piranah->maxY){
+        piranah->y+=piranah->ySpeed;
+        piranah->hitBox.y+=piranah->ySpeed;
+        if(piranah->y==piranah->maxY&&piranah->direction==Enemy_Left){
+            piranah->ySpeed=0;  
+        if(!piranah->timer){
+            piranah->timer=64;
+        }
+        }
+        if(piranah->direction==Enemy_Right){
+            SDL_Log("were checking");
+            if(piranah->y==(float)(piranah->maxY+24)){
+                SDL_Log("check passed");
+                piranah->ySpeed=0;
+                //piranah->direction=Enemy_Left;
+        if(!piranah->timer){
+            piranah->timer=64;
+        }
+            }
+        }
+        //}
         return;
         //continue;
 }
@@ -370,7 +403,7 @@ void moveEnemy(){
         if(gameState.enemyList[i].state==ALIVE/*&& gameState.enemyList[i].frames>=1*/){
             //!will need to replace with function that makes enemy hitboxes
             if(gameState.enemyList[i].id==PIRANHAPLANT){
-                pirranahPlantAi(i);
+                piranahPlantAi(i);
             }
             if(gameState.enemyList[i].id==REDKOOPA/*&&doCollision*/){
                 edgeDetection(i);
@@ -404,7 +437,7 @@ void enemyGravity(){
         if(enemy->layer==BACKGROUND){
             continue;
         }
-        if(enemyTileY>14){
+        if(enemyTileY>14||enemyTileY<0){
             goto gravgoto;
         };
         bool grounded=false;

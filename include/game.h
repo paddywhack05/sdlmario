@@ -98,9 +98,9 @@ typedef struct
     int direction;
 //
     int maxY;
-    int data2;
+    int timer;
     int data3;
-}PirranahPlant;
+}PiranahPlant;
 
 typedef struct
 {

@@ -121,10 +121,12 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 SDL_Log("%s",SDL_GetError());
             }
             drawColor(renderer,greenColor);
+        if(gameState.enemyList[i].id){
             SDL_RenderRect(renderer,&hitbox);
             if(!SDL_RenderPoint(renderer,(float)((gameState.enemyList[i].x+(gameState.enemyList[i].w/2))-RcameraPos),(float)(gameState.enemyList[i].y+gameState.enemyList[i].h))){
                 SDL_Log("failure");
             }
+        }
             //SDL_RenderTexture(renderer,enemyTexture,&gameState.enemyList[i].selectFrect,&destFrect);
         }
     //}
