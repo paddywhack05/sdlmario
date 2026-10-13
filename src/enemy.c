@@ -317,8 +317,10 @@ void slideShellAi(int i, bool doCollision){
 }
 void piranahPlantAi(int i){
     PiranahPlant *piranah=(PiranahPlant*)&gameState.enemyList[i];
-        //gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
-        //gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
+    //this works
+        float midpointPx=piranah->x+(piranah->w/2);//88
+        SDL_Log("%f",(*pMarioX_RO+RcameraPos)-midpointPx);//realMarioX;
+        float stopDist = (*pMarioX_RO+RcameraPos)-midpointPx;
         if(piranah->timer){
             piranah->timer--;
             if(piranah->timer==0){
@@ -328,6 +330,24 @@ void piranahPlantAi(int i){
             //return;
         }
         //if(piranah->y>=piranah->maxY){
+        if(piranah->direction==Enemy_Left){
+            if(piranah->y!=(float)(piranah->maxY+24)){
+                goto skipDistCheck;
+            }
+        }
+        if(piranah->direction==Enemy_Right){
+            goto skipDistCheck;
+        }
+        if(stopDist>0){//diff numbers prolly becuse mario x is measure form left corner i just went off visual;
+            if(stopDist<25){
+                return;
+            }
+        }else{
+            if(stopDist>-40){
+                return;
+            }
+        }
+        skipDistCheck:
         piranah->y+=piranah->ySpeed;
         piranah->hitBox.y+=piranah->ySpeed;
         if(piranah->y==piranah->maxY&&piranah->direction==Enemy_Left){
@@ -396,15 +416,16 @@ void moveEnemy(){
             slideShellAi(i,doCollision);
         }
         if(gameState.enemyList[i].state==ALIVE||gameState.enemyList[i].state==SHELL){
+            if(gameState.enemyList[i].id==PIRANHAPLANT){
+                piranahPlantAi(i);
+                continue;
+            }
             if(doCollision){
             enemyCollision(&gameState.enemyList[i]);
             }
         }
         if(gameState.enemyList[i].state==ALIVE/*&& gameState.enemyList[i].frames>=1*/){
             //!will need to replace with function that makes enemy hitboxes
-            if(gameState.enemyList[i].id==PIRANHAPLANT){
-                piranahPlantAi(i);
-            }
             if(gameState.enemyList[i].id==REDKOOPA/*&&doCollision*/){
                 edgeDetection(i);
             }

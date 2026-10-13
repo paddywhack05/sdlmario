@@ -3,7 +3,7 @@
 #include"game.h"
 
 extern int *PlayerScore;
-
+extern const float *pMarioX_RO;
 void marioLoseLife(Player *mario);
 void marioDamage(Player *mario,int enemyIndex);
 void incrementCoins(Player *mario);

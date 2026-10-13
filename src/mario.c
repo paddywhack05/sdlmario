@@ -181,6 +181,8 @@ int getMarioPoints(Player *mario,SDL_FPoint *pointArray){
     }
 }
 int *PlayerScore;
+const float *pMarioX_RO;
 void initPlayerScorePointer(Player *mario){
     PlayerScore = &mario->score;
+    pMarioX_RO = &mario->x;
 }
