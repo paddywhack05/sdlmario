@@ -248,6 +248,13 @@ void renderGame(SDL_Renderer *renderer,Player mario){
         int tilediff=(int)RcameraPos%16;
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
+/*            SDL_FRect grid={
+                .x=j*16,
+                .y=i*16,
+                .w=16,
+                .h=16,
+            };
+            SDL_RenderRect(renderer,&grid);*/
             if(tileMap[i][j+mapOffSet].tile_type==NONE){
                 continue;
             }

@@ -40,7 +40,7 @@ void loadEnemyMap(){
     for(int i = 0;i<rows;i++){
         for (int j = 0; j < cols; j++)
         {
-            if(i==8&&j==7){
+            if(i==9&&j==7){
                 newEnemyMap[i][j]=PIRANHAPLANT;
             }
             if(i==6&&j==35){
@@ -131,7 +131,7 @@ for(int i = 0;i<rows;i++){
         if((i==8&&j==26)||(i==8&&j==28)||(i==8&&j==29)){
         newMap[i][j]=pLevelTiles[COINQUESTIONBLOCK];
         }
-        if((i==12&&j==7)||(i==12&&j==8)){
+        if((i==13&&j==7)||(i==13&&j==8)){
         newMap[i][j]=pLevelTiles[COIN];
         }
         if((i==11&&j==14)||(i==11&&j==15)){
@@ -229,22 +229,22 @@ for(int i = 0;i<rows;i++){
         }
         */
        //normal pipe
-        if(i==10&&j==8){
-        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
-        }
         if(i==11&&j==8){
         newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
         }
-        if(i==10&&j==7){
-        newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
+        if(i==12&&j==8){
+        newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
         }
         if(i==11&&j==7){
         newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
         }
-        if(i==9&&j==7){
+        if(i==12&&j==7){
+        newMap[i][j]=pLevelTiles[PIPELEFTBOTTOM];
+        }
+        if(i==10&&j==7){
         newMap[i][j]=pLevelTiles[PIPELEFTTOP];
         }
-        if(i==9&&j==8){
+        if(i==10&&j==8){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
         /*SIDEPIPE
@@ -322,7 +322,7 @@ void loadLevel(int level,int world){
         //return;
 
     char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
+    SDL_snprintf(levelPath,1024,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
     size_t size;
     void *data = SDL_LoadFile(&levelPath[0],&size);
     SDL_free(levelPath);
@@ -335,7 +335,7 @@ void loadLevel(int level,int world){
     for(size_t i=0;i<(size);i++){
         //SDL_Log("%c",stringData[i]);
     }
-    
+
     //int rows=15; line 0
     //int cols=211; line 1
     //gameState.levelPallete=CASTLE; line 2
@@ -458,6 +458,9 @@ headerDone:
         }
         char *currentNumString = getNumBlockData(stringData[i]);
         if(currentNumString==NULL){
+            continue;
+        }
+        if(stringData[i]==':'){
             continue;
         }
         if(stringData[i]=='*'){
