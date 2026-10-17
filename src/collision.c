@@ -7,6 +7,7 @@
 #include "../include/collision.h"
 #include "../include/enemy.h"
 #include "../include/mario.h"
+#include "../include/tiles.h"
 #include <SDL3/SDL.h>
     int marioTileX = 0;
     int marioTileY = 0;
@@ -42,7 +43,28 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
 }
 
 void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
-    int y=yIndex*16, x=xIndex*16;   
+    int y=yIndex*16, x=xIndex*16;
+    if(tile_hit->tile_type==INVBLOCK||tile_hit->tile_type==INVCOINBLOCK||tile_hit->tile_type==INVPOWERBLOCK||tile_hit->tile_type==INVSTARBLOCK||tile_hit->tile_type==INVONEUPBLOCK){
+        if(tile_hit->tile_type==INVCOINBLOCK){
+            incrementCoins(mario);
+            addCoinAnimation(y-16,x+4);
+            mario->score+=200;
+        }
+        if(tile_hit->tile_type==INVPOWERBLOCK){
+            SpawnPowerUp(mario,yIndex,xIndex);
+            //incrementCoins(mario);
+            //addCoinAnimation(y-16,x+4);
+            //mario->score+=200;
+        }
+        if(tile_hit->tile_type==INVSTARBLOCK){
+            SpawnStar(mario,yIndex,xIndex);
+        }
+        if(tile_hit->tile_type==INVONEUPBLOCK){
+            SpawnOneUp(mario,yIndex,xIndex);
+        }
+        (*tile_hit) = pLevelTiles[EMPTYBLOCK];
+        AddBlockBounce(tile_hit,y,x);
+    }
     if(tile_hit->tile_type==QUESTIONBLOCK||tile_hit->tile_type==COINQUESTIONBLOCK||tile_hit->tile_type==POWERQUESTIONBLOCK||tile_hit->tile_type==STARQUESTIONBLOCK){
             if(tileMap[yIndex-1][xIndex].tile_type==COIN){
                 incrementCoins(mario);
@@ -65,15 +87,17 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
         if(tile_hit->tile_type==STARQUESTIONBLOCK){
             SpawnStar(mario,yIndex,xIndex);
         }
-        tile_hit->tile_type=EMPTYQUESTIONBLOCK;
-        tile_hit->tile_frect.x=349;
-        tile_hit->tile_frect.y=78;
+        (*tile_hit) = pLevelTiles[EMPTYQUESTIONBLOCK];
+        //memcpy(tile_hit,&pLevelTiles[EMPTYQUESTIONBLOCK],sizeof(meta_tile));
+        //tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+        //tile_hit->tile_frect.x=349;
+        //tile_hit->tile_frect.y=78;
         AddBlockBounce(tile_hit,y,x);
     }
     if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK||
         tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||
         tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||
-        tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK){
+        tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||tile_hit->tile_type==ONEUPBLOCK){
 
         if((tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK)){
             /*
@@ -86,9 +110,10 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
                 gameState.multiCoin.timer=11;
                 gameState.multiCoin.blockPointer=tile_hit;
             }else if(!gameState.multiCoin.timer){
-                tile_hit->tile_type=EMPTYQUESTIONBLOCK;
-                tile_hit->tile_frect.x=51;
-                tile_hit->tile_frect.y=16;
+                //tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+                //tile_hit->tile_frect.x=51;
+                //tile_hit->tile_frect.y=16;
+                (*tile_hit) = pLevelTiles[EMPTYBLOCK];
 
                 incrementCoins(mario);//bad but works
                 addCoinAnimation(y-16,x+4);
@@ -101,18 +126,25 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
             }
     }
         if(tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK){
-                tile_hit->tile_type=EMPTYQUESTIONBLOCK;
-                tile_hit->tile_frect.x=51;
-                tile_hit->tile_frect.y=16;
+                //tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+                //tile_hit->tile_frect.x=51;
+                //tile_hit->tile_frect.y=16;
+                (*tile_hit) = pLevelTiles[EMPTYBLOCK];
                 SpawnPowerUp(mario,yIndex,xIndex);
         }
         if(tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK){
-                tile_hit->tile_type=EMPTYQUESTIONBLOCK;
-                tile_hit->tile_frect.x=51;
-                tile_hit->tile_frect.y=16;
+                //tile_hit->tile_type=EMPTYQUESTIONBLOCK;
+                //tile_hit->tile_frect.x=51;
+                //tile_hit->tile_frect.y=16;
+                (*tile_hit) = pLevelTiles[EMPTYBLOCK];
                 SpawnStar(mario,yIndex,xIndex);
         }
-        if(!mario->isBig||(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||tile_hit->tile_type==EMPTYQUESTIONBLOCK)){
+        if(tile_hit->tile_type==ONEUPBLOCK){
+            SDL_Log("sdsdsasaada");
+                (*tile_hit) = pLevelTiles[EMPTYBLOCK];
+                SpawnOneUp(mario,yIndex,xIndex);
+        }
+        if(!mario->isBig||(tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||tile_hit->tile_type==EMPTYQUESTIONBLOCK||tile_hit->tile_type==EMPTYBLOCK)){
             AddBlockBounce(tile_hit,y,x);
             SDL_Log("dont break");
         }else{
@@ -181,7 +213,7 @@ bool headHitCheck(Player *mario,SDL_FPoint headPoint){
     }
     //setPoints(mario);
     for(int i = -2;i<3;i++){
-        if(tileMap[marioTileY][marioTileX+i].isFloor){
+        if(tileMap[marioTileY][marioTileX+i].isFloor||((tileMap[marioTileY][marioTileX+i].tile_type>=INVBLOCK&&tileMap[marioTileY][marioTileX+i].tile_type<=INVONEUPBLOCK)&&mario->ySpeed<0)){
             if(headPoint.x > (marioTileX+i)*16 && headPoint.x < (((marioTileX+i)*16)+16) /*|| realMarioX+16 >= (marioTileX+i)*16 && realMarioX+16 <= (((marioTileX+i)*16)+16)*/){
             if(headPoint.y > (marioTileY*16)&&headPoint.y < (marioTileY*16)+16){
             if(tileMap[marioTileY][marioTileX+i].interactable){

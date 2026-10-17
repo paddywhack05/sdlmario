@@ -62,7 +62,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         for(int i = 0; i<6/*gameState.currentEnemyIndex*/;i++){
             if(gameState.enemyList[i].layer!=layer) continue;
             SDL_Texture *texture = enemyTexture;
-            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR){
+            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP){
                 texture = spriteTexture;
             }
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;

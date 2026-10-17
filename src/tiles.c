@@ -53,6 +53,10 @@ LevelTiles[POWERUPBLOCK].tile_type=POWERUPBLOCK;
 LevelTiles[POWERUPFULLBLOCK]=LevelTiles[FULLBRICKBLOCK];
 LevelTiles[POWERUPFULLBLOCK].tile_type=POWERUPFULLBLOCK;
 
+//ONEUPBLOCK
+LevelTiles[ONEUPBLOCK]=LevelTiles[FULLBRICKBLOCK];
+LevelTiles[ONEUPBLOCK].tile_type=ONEUPBLOCK;
+
 //STARBLOCK
 LevelTiles[STARBLOCK]=LevelTiles[BRICKBLOCK];
 LevelTiles[STARBLOCK].tile_type=STARBLOCK;
@@ -105,6 +109,34 @@ LevelTiles[EMPTYQUESTIONBLOCK].interactable=false;
 
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.x=349;
 LevelTiles[EMPTYQUESTIONBLOCK].tile_frect.y=78;
+
+//INVBLOCK
+LevelTiles[INVBLOCK].layer=1;
+LevelTiles[INVBLOCK].isFloor=false;
+LevelTiles[INVBLOCK].tile_Pallete=TILE_COINS;
+LevelTiles[INVBLOCK].tile_type=INVBLOCK;
+LevelTiles[INVBLOCK].interactable=true;
+
+LevelTiles[INVBLOCK].tile_frect.x=365;
+LevelTiles[INVBLOCK].tile_frect.y=78;
+LevelTiles[INVBLOCK].tile_frect.w=16;
+LevelTiles[INVBLOCK].tile_frect.h=16;
+
+//INVCOINBLOCK
+LevelTiles[INVCOINBLOCK] = LevelTiles[INVBLOCK];
+LevelTiles[INVCOINBLOCK].tile_type=INVCOINBLOCK;
+
+//INVPOWERBLOCK
+LevelTiles[INVPOWERBLOCK] = LevelTiles[INVBLOCK];
+LevelTiles[INVPOWERBLOCK].tile_type=INVPOWERBLOCK;
+
+//INVSTARBLOCK
+LevelTiles[INVSTARBLOCK] = LevelTiles[INVBLOCK];
+LevelTiles[INVSTARBLOCK].tile_type=INVSTARBLOCK;
+
+//INVONEUPBLOCK
+LevelTiles[INVONEUPBLOCK] = LevelTiles[INVBLOCK];
+LevelTiles[INVONEUPBLOCK].tile_type=INVONEUPBLOCK;
 
 //EMPTYBLOCK
 LevelTiles[EMPTYBLOCK].layer=1;

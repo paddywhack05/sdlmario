@@ -247,6 +247,12 @@ for(int i = 0;i<rows;i++){
         if(i==10&&j==8){
         newMap[i][j]=pLevelTiles[PIPERIGHTTOP];
         }
+        if(i==9&&j==2){
+        newMap[i][j]=pLevelTiles[ONEUPBLOCK];
+        }
+        if(i==9&&j==3){
+        newMap[i][j]=pLevelTiles[INVCOINBLOCK];
+        }
         /*SIDEPIPE
         if(i==10&&j==5){
         newMap[i][j]=pLevelTiles[SIDEPIPETOP];

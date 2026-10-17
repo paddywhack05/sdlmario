@@ -42,5 +42,6 @@ void DestroyEnemy(int index);
 void enemyAI();
 void SpawnPowerUp(Player *mario,int tileY, int tileX);
 void SpawnStar(Player *mario,int tileY, int tileX);
+void SpawnOneUp(Player *mario,int tileY, int tileX);
 void readEnemyData();
 #endif
