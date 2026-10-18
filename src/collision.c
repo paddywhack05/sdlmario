@@ -396,7 +396,7 @@ void checkEnemyCollision(Player *mario){
     mario->marioEnemyHitbox.x = mario->x+3;
     mario->marioEnemyHitbox.y = mario->y+2;*/
 
-    for(int i = 0;i<gameState.currentEnemyIndex;i++){
+    for(int i = 0;i<SPECIAL_SLOT;i++){
         if(!(gameState.frameCounter % 2)/*&& gameState.enemyList[i] != FIREBAR*/){//only check on even frames except fire bars
             continue;
         }

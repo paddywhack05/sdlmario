@@ -63,7 +63,7 @@ void InitGameState(){
     gameState.pFrameRuleCounter=&frameRule;
     gameState.world=1;
     gameState.level=1;
-    gameState.currentEnemyIndex=0;
+    //gameState.currentEnemyIndex=SPECIAL_SLOT;
     gameState.currentSpriteIndex=0;
     gameState.currentFragmentIndex=0;
     gameState.currentFireBallIndex=0;

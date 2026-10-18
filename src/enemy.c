@@ -6,14 +6,20 @@
 #include "../include/enemyData.h"
 #include "../include/level.h"
 void addEnemy(int yIndex, int xIndex,Enemy enemy){
-    SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
+/*    SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
     if(gameState.currentEnemyIndex>4){
         return;
+    }*/
+    for(int i=0;i<SPECIAL_SLOT;i++){
+        if(gameState.enemyList[i].id==0){
+        memcpy(&gameState.enemyList[i],&enemy,sizeof(Enemy));
+        return;
+        }
     }
+    SDL_Log("enemylist full");
+   // memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
 
-    memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
-
-    gameState.currentEnemyIndex++;
+    //gameState.currentEnemyIndex++;
 }
 void frenzyEnemies(Enemy enemy, int numSpawn){
     for(int i=0;i<numSpawn;i++){
@@ -214,7 +220,7 @@ void marioCollision(Player *mario,int index){
         DestroyEnemy(index);
     }
 }
-void fillEnemyGaps(int removedIndex){
+/*void fillEnemyGaps(int removedIndex){
     if(removedIndex==gameState.currentEnemyIndex-1||gameState.currentEnemyIndex-1==0){
         return;
     }
@@ -223,18 +229,19 @@ void fillEnemyGaps(int removedIndex){
         memcpy(&gameState.enemyList[i-1],&gameState.enemyList[i],sizeof(Enemy));
         memset(&gameState.enemyList[i],0,sizeof(Enemy));
     }
-}
+}*/
 meta_tile* powerUpPointer;
 int powerUpIndex=-1;
 
 void DestroyEnemy(int index){
-    if(index==powerUpIndex||index==SPECIAL_SLOT){
+    memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
+    /*if(index==powerUpIndex||index==SPECIAL_SLOT){
         memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
         return;
     }
         memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
         fillEnemyGaps(index);
-        gameState.currentEnemyIndex--;
+        gameState.currentEnemyIndex--;*/
 }
 void enemyTileCollision(Enemy *enemy){
     int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
@@ -258,7 +265,7 @@ void enemyTileCollision(Enemy *enemy){
     }
 }
 void enemyCollision(Enemy *enemy){
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
+    for(int i=0;i<SPECIAL_SLOT;i++){
         if(enemy==&gameState.enemyList[i]) continue;
         if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED){
         continue;
@@ -641,7 +648,6 @@ void SpawnStar(Player *mario,int tileY, int tileX){
     gameState.enemyList[SPECIAL_SLOT].direction=Enemy_Right;
     powerUpPointer=&tileMap[tileY][tileX];
     powerUpIndex=SPECIAL_SLOT;
-    SDL_Log("enemy index on star %d",gameState.currentEnemyIndex);
 }
 void SpawnOneUp(Player *mario,int tileY, int tileX){
     SDL_Log("Destroying enemy");

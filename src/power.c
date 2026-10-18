@@ -111,7 +111,7 @@ void fireBallCollision(){
         }
     }
 }
-    for(int j=0;j<gameState.currentEnemyIndex;j++){
+    for(int j=0;j<SPECIAL_SLOT;j++){
         //if(enemy==&gameState.enemyList[i]) continue;
         if(gameState.enemyList[j].id==FIREFLOWER||gameState.enemyList[j].id==MUSHROOM||gameState.enemyList[j].state==DEAD){
             continue;

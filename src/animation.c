@@ -628,7 +628,7 @@ void addInstaDeathAnimation(int index,int direction,int score){//enemyanimation.
 
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         (*PlayerScore)+=scoreArray[score];
-        DestroyEnemy(index);//bad cause this changes the loop size and is run in a loop i see why smb1 devs just looked for an empty spot not worth hassle probably worse performance
+        DestroyEnemy(index);
         return;
     }
     gameState.enemyList[index].state=DEAD;

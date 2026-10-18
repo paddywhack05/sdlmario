@@ -4,7 +4,7 @@
 #include"../include/constants.h"
 int goombaUpdate=0;
 bool mirrored=false;
-int updateGoomba(int i){
+void updateGoomba(int i){
         if(goombaUpdate==8){
             gameState.enemyList[i].mirrored = mirrored;
         }
@@ -12,10 +12,10 @@ int updateGoomba(int i){
             gameState.enemyList[i].frames++;
             if(gameState.enemyList[i].frames>=42){
                 DestroyEnemy(i);
-                return -1;
+                return;
             }
         }
-        return 0;
+        return;
 
 }
 void updateKoopa(int i){
@@ -123,19 +123,19 @@ void updateWalkCycle(int i,int startPos){//512 for buzzybeate
     }
     //int instaDeathIndexArray[6];
     //int instaDeathIndexSize=0;
-int instantDeathAnimation(int i){//do not pass go
+void instantDeathAnimation(int i){//do not pass go
         if(gameState.enemyList[i].y > height){
             DestroyEnemy(i);
             //memset(&gameState.fragmentList[i],0,sizeof(brickFragments));
             //amountReduce++;
-            return -1;
+            return;
         }
         gameState.enemyList[i].frames=0;
         if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED)
         gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
         gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
         gameState.enemyList[i].ySpeed+=0.1875;
-        return 0;
+        return;
         //gameState.fragmentList[i].frames++;
         //0.1875
 }
@@ -143,26 +143,16 @@ void updateEnemy(){
     if(goombaUpdate==8){
         mirrored = (mirrored) ? false : true;
     }
-     //condition should exit after the last element needed (current enemy index is 1 ahead of the actual final index)
-     //i=4 cei = 5 condition
-     //i=3 cei = 4 after body
-     //i=4 cei = 4 increment (false)
 
-    //say an enemy is destroyed the i += makes this happen instead of skipping a value
-     // i=2; cei=4 condition (true)
-     //i=1; cei=3; after body
-     //i=2; cei=3; after inc
-     //the destroy function moves values back instead of loop moving forward in case of destruction
-     
-    for(int i=0;i<gameState.currentEnemyIndex;i++){
+    for(int i=0;i<SPECIAL_SLOT;i++){
         if(gameState.enemyList[i].state==DEAD&&gameState.enemyList[i].rotState==ROT_FLIPPED){
             if(gameState.enemyList[i].id==GREENKOOPA)gameState.enemyList[i].selectFrect.x=160;
             if(gameState.enemyList[i].id==BUZZYBEATLE)gameState.enemyList[i].selectFrect.x=544;
-            i += instantDeathAnimation(i);//this is super dumb but i just realised i fucked up making the function fill gaps it might cause a skip if i dont
+            instantDeathAnimation(i);
             continue;
         }
         if(gameState.enemyList[i].id==GOOMBA){
-        i+=updateGoomba(i);
+        updateGoomba(i);
         }
         if(gameState.enemyList[i].id==GREENKOOPA||gameState.enemyList[i].id==REDKOOPA){
         updateKoopa(i);
