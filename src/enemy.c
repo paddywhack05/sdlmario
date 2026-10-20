@@ -383,7 +383,7 @@ void piranahPlantAi(int i){
         return;
         //continue;
 }
-void YPlatformAI(int i){
+void YPlatformAI(Player *mario,int i){
     Enemy *platform = &gameState.enemyList[i];
     if(platform->direction==Enemy_Left&&platform->y<0){
         platform->y=256;
@@ -394,14 +394,17 @@ void YPlatformAI(int i){
     }
         platform->y+=platform->ySpeed;
         platform->hitBox.y+=platform->ySpeed;
+        if(mario->groundPlatform==i){
+            mario->y+=platform->ySpeed;
+        }
 }
-void moveEnemy(){
+void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         if(gameState.enemyList[i].id==0){
             continue;
         }
         if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
-            YPlatformAI(i);
+            YPlatformAI(mario,i);
             continue;
         }
         //enemyCollision(&gameState.enemyList[i]);
@@ -704,8 +707,8 @@ void SpawnOneUp(Player *mario,int tileY, int tileX){
     powerUpPointer=&tileMap[tileY][tileX];
     powerUpIndex=SPECIAL_SLOT;//specialslot just for powerups and such
 }
-void enemyAI(){
-    moveEnemy();
+void enemyAI(Player *mario){
+    moveEnemy(mario);
     PowerUpAi();
     enemyGravity();
 }

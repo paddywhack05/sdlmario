@@ -116,7 +116,7 @@ int main(int argc, char* argv[]){
         manageInput(&mario,keyboardState);
         collisionCheck(&mario);
         readEnemyData();
-        enemyAI();
+        enemyAI(&mario);//:( seperate from mario for so long
         FireBallAi();
             timerTick();
         if(*gameState.pFrameRuleCounter==0){

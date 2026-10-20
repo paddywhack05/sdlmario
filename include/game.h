@@ -181,6 +181,7 @@ typedef struct
     int invincible;
     int starTimer;
     bool grounded;
+    int groundPlatform;
     bool crouched;
 }Player;
 typedef struct

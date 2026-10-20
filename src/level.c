@@ -184,6 +184,9 @@ for(int i = 0;i<rows;i++){
         if(i==height / 16 -5 && j==75){
         newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
         }
+        if(j==4||j==5||j==6){
+        newMap[i][j]=pLevelTiles[0];   
+        }
         /*
         if(i==8&&j==5){
         newMap[i][j]=pLevelTiles[MULTICOINBLOCK];

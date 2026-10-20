@@ -206,6 +206,38 @@ bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint)
     }
     return false;
 }
+bool platformCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
+    for(int i = 0; i<SPECIAL_SLOT;i++){
+        if((gameState.enemyList[i].id!=YPLATFORMD&&gameState.enemyList[i].id!=YPLATFORMU)){
+            continue;
+        }
+        //SDL_Log("passed");
+        Enemy *platform = &gameState.enemyList[i];
+    if((leftLegPoint.x > platform->x && leftLegPoint.x < platform->x+platform->w) || (rightLegPoint.x > platform->x && rightLegPoint.x < platform->x+platform->w)){
+            if((mario->y+mario->h < 5+(platform->y))&&(mario->y+mario->h > (platform->y))){
+
+            //SDL_Log("cooliding with da floor");
+            int RealMarioHeight=mario->h;
+        if(mario->crouched){
+            RealMarioHeight = 32;
+        }
+            mario->y=(platform->y)-RealMarioHeight+1;
+            //mario->ySpeed=0;
+            mario->grounded=true;
+            mario->groundPlatform=i;
+            if(mario->ySpeed>0){
+                mario->ySpeed=0;
+            }
+            gameState.scoreCombo=0;
+            return true;
+            }
+        }
+        if(mario->groundPlatform==i){
+            mario->groundPlatform=-1;
+            mario->grounded=false;
+        }
+    }
+}
 bool headHitCheck(Player *mario,SDL_FPoint headPoint){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
     if(!mario->isBig||mario->crouched){
@@ -430,12 +462,16 @@ void collisionCheck(Player *mario){
     if(pointArrSize==5){
     groundCheck(mario,pointArray[3],pointArray[4]);
     pointArrSize = setPoints(mario);
+    platformCheck(mario,pointArray[3],pointArray[4]);
+    pointArrSize = setPoints(mario);
     headHitCheck(mario,pointArray[0]);
     pointArrSize = setPoints(mario);
     bumpCheck(mario,pointArray[1],pointArray[2]);
     }else{
         //big mario
     groundCheck(mario,pointArray[5],pointArray[6]);
+    pointArrSize = setPoints(mario);
+    platformCheck(mario,pointArray[5],pointArray[6]);
     pointArrSize = setPoints(mario);
     headHitCheck(mario,pointArray[0]);
     pointArrSize = setPoints(mario);
