@@ -153,18 +153,27 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
            // yIndex-1  xIndex;
            int xPindex=xIndex*16;
            int yPindex=(yIndex-1)*16;
-           for(int i = 0; i<gameState.currentEnemyIndex;i++){
+           for(int i = 0; i<SPECIAL_SLOT+1;i++){
             if(gameState.enemyList[i].state==DEAD) continue;
             if(xPindex < gameState.enemyList[i].hitBox.x + gameState.enemyList[i].hitBox.w && xPindex + 16 > gameState.enemyList[i].hitBox.x){
                 if(yPindex < gameState.enemyList[i].hitBox.y + gameState.enemyList[i].hitBox.h && yPindex + 16 > gameState.enemyList[i].hitBox.y){
                     //if(!(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER)){ dont need check because powerups wont be in these index
                         int direction;
+                        int xSpeed;
                         if(xPindex<gameState.enemyList[i].hitBox.x){
                         direction=Enemy_Right;
+                        xSpeed=1;
                         }else{
                         direction=Enemy_Left;
+                        xSpeed=-1;
                         }
+                    if(gameState.enemyList[i].id==ONEUP){
+                        gameState.enemyList[i].ySpeed=-3;
+                        gameState.enemyList[i].direction=direction;
+                        gameState.enemyList[i].xSpeed=xSpeed;
+                    }else{
                     addInstaDeathAnimation(i,direction,gameState.scoreCombo);
+                    }
                     //}
                 }
             }

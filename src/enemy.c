@@ -383,9 +383,25 @@ void piranahPlantAi(int i){
         return;
         //continue;
 }
+void YPlatformAI(int i){
+    Enemy *platform = &gameState.enemyList[i];
+    if(platform->direction==Enemy_Left&&platform->y<0){
+        platform->y=256;
+        platform->hitBox.y=256;
+    }else if(platform->direction==Enemy_Right&&platform->y>256){
+        platform->y=0;
+        platform->hitBox.y=0;
+    }
+        platform->y+=platform->ySpeed;
+        platform->hitBox.y+=platform->ySpeed;
+}
 void moveEnemy(){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         if(gameState.enemyList[i].id==0){
+            continue;
+        }
+        if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+            YPlatformAI(i);
             continue;
         }
         //enemyCollision(&gameState.enemyList[i]);
@@ -458,6 +474,9 @@ void enemyGravity(){
             continue;
          }
          if(gameState.enemyList[i].id==FIREFLOWER){
+            continue;
+         }
+         if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
             continue;
          }
          if(gameState.enemyList[i].state==DEAD){

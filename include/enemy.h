@@ -23,6 +23,8 @@ enum enemyTexture{
     PIRANHAPLANT,
     HAMMERBRO,
     BUZZYBEATLE,
+    YPLATFORMU,
+    YPLATFORMD,
 
     ENMEMYMULTIS,
 

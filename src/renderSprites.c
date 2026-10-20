@@ -62,7 +62,10 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         for(int i = 0; i<6/*gameState.currentEnemyIndex*/;i++){
             if(gameState.enemyList[i].layer!=layer) continue;
             SDL_Texture *texture = enemyTexture;
-            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP){
+            if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||
+                gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP||
+                gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU
+            ){
                 texture = spriteTexture;
             }
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
@@ -114,7 +117,9 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 }
                 //selectFrect.y+=32*gameState.levelPallete;
             }else{
+                if(!(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU)){
                 selectFrect.y+=108*gameState.levelPallete;
+                }
             }
             bool success = SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){

@@ -50,7 +50,9 @@ void loadEnemyMap(){
             if(i==(height/16)-3&&j==98){
             newEnemyMap[i][j]=BUZZYBEATLE;
             }
-
+            if(i==4&&j==4){
+               newEnemyMap[i][j] = YPLATFORMU;
+            }
             /*if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
             newEnemyMap[i][j]=GOOMBA;
             }*/
