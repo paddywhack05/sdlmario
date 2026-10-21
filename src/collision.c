@@ -206,7 +206,7 @@ bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint)
     }
     return false;
 }
-bool platformCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
+bool platformGroundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint){
     for(int i = 0; i<SPECIAL_SLOT;i++){
         if((gameState.enemyList[i].id!=YPLATFORMD&&gameState.enemyList[i].id!=YPLATFORMU)){
             continue;
@@ -284,6 +284,33 @@ bool headHitCheck(Player *mario,SDL_FPoint headPoint){
 
     }
     return false;
+}
+bool platformHeadHitCheck(Player *mario,SDL_FPoint headPoint){
+        for(int i =0;i<SPECIAL_SLOT;i++){
+        if((gameState.enemyList[i].id!=YPLATFORMD&&gameState.enemyList[i].id!=YPLATFORMU)){
+            continue;
+        }
+        Enemy *platform = &gameState.enemyList[i];
+            if(headPoint.x > platform->x && headPoint.x < (platform->x+platform->w)){
+            if(headPoint.y > platform->y &&headPoint.y < platform->y+platform->h){
+            SDL_Log("head hit");
+            cancelJump();
+            if(!mario->crouched){
+                if(headPoint.y>(marioTileY*16)+4){
+                    SDL_Log("moved mario");
+                mario->y=platform->y+platform->h;
+                }else{
+                    SDL_Log("didnt move mario");
+                }
+            }
+            
+            mario->ySpeed=0;
+            //mario->grounded=true;
+            return true;
+            }
+            }
+        }
+        return false;
 }
 void pushOut(Player *mario,int direction){
     SDL_Log("inside block");
@@ -375,6 +402,41 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
     }
     return false;//this function does not need to be bool
 }
+bool platformBumpCheck(Player *mario){
+    makeMarioHitbox(mario);
+    SDL_FRect mHitbox = mario->marioEnemyHitbox;
+    mHitbox.x+=cameraPos;
+for(int i=0;i<SPECIAL_SLOT;i++){
+    if((gameState.enemyList[i].id!=YPLATFORMD&&gameState.enemyList[i].id!=YPLATFORMU)){
+    continue;
+    }
+
+        SDL_FRect eHitbox = gameState.enemyList[i].hitBox;
+    //Enemy *platform =&gameState.enemyList[i];
+    if(pointArray[0].y>=eHitbox.y+4){//keep xspeed after bonk
+        continue;
+    }
+        if((int)mHitbox.x < (int)eHitbox.x + (int)eHitbox.w && (int)mHitbox.x + (int)mHitbox.w > (int)eHitbox.x){
+            if((int)mHitbox.y < (int)eHitbox.y+4 + (int)eHitbox.h && (int)mHitbox.y + (int)mHitbox.h > (int)eHitbox.y+4){
+                //if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+                    if(mario->groundPlatform==i){
+                        //return false;
+                        continue;
+                    }
+                    mario->xSpeed=0;
+                    if((int)mHitbox.x<(int)eHitbox.x){
+                    pushOut(mario,1);
+                    }else{
+                    pushOut(mario,0);
+                    }
+                    cameraLock=16;//i think this is more correct
+                    //return true;
+                    //continue;
+                //}
+            }
+        }
+    }
+}
 void checkCoin(Player *mario){
     //float realMarioX = (mario->x+cameraPos);
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
@@ -418,8 +480,8 @@ void enemyIntersect(Player *mario,int i){
 
         SDL_FRect eHitbox = gameState.enemyList[i].hitBox;
         //also usable SDL_HasRectIntersectionFloat();
-        if(mHitbox.x < eHitbox.x + eHitbox.w && mHitbox.x + mHitbox.w > eHitbox.x){
-            if(mHitbox.y < eHitbox.y + eHitbox.h && mHitbox.y + mHitbox.h > eHitbox.y){
+        if((int)mHitbox.x < (int)eHitbox.x + (int)eHitbox.w && (int)mHitbox.x + (int)mHitbox.w > (int)eHitbox.x){
+            if((int)mHitbox.y < (int)eHitbox.y + (int)eHitbox.h && (int)mHitbox.y + (int)mHitbox.h > (int)eHitbox.y){
                 SDL_Log("Intersection");
                 marioCollision(mario,i);
                 /*if(mario->grounded){
@@ -447,11 +509,31 @@ void checkEnemyCollision(Player *mario){
         //if(gameState.enemyList[i].state==DEAD){
         //    continue;
         //}
+        if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+            continue;
+        }
         enemyIntersect(mario,i);
     }
             enemyIntersect(mario,SPECIAL_SLOT);
 }
-
+void platformCheck(Player *mario){
+    int pointArrSize = setPoints(mario);
+    if(pointArrSize==5){
+    platformGroundCheck(mario,pointArray[3],pointArray[4]);
+    pointArrSize = setPoints(mario);
+    platformHeadHitCheck(mario,pointArray[0]);
+  
+    pointArrSize = setPoints(mario);
+    platformBumpCheck(mario);
+    }else{
+        //big mario
+    platformGroundCheck(mario,pointArray[5],pointArray[6]);
+    pointArrSize = setPoints(mario);
+    platformHeadHitCheck(mario,pointArray[0]);
+    pointArrSize = setPoints(mario);
+    platformBumpCheck(mario);
+    }
+}
 void collisionCheck(Player *mario){
     //int pointArrSize = getMarioPoints(mario,&pointArray);
     if(mario->x+cameraPos<cameraPos){
@@ -462,7 +544,7 @@ void collisionCheck(Player *mario){
     if(pointArrSize==5){
     groundCheck(mario,pointArray[3],pointArray[4]);
     pointArrSize = setPoints(mario);
-    platformCheck(mario,pointArray[3],pointArray[4]);
+    //platformGroundCheck(mario,pointArray[3],pointArray[4]);
     pointArrSize = setPoints(mario);
     headHitCheck(mario,pointArray[0]);
     pointArrSize = setPoints(mario);
@@ -471,7 +553,7 @@ void collisionCheck(Player *mario){
         //big mario
     groundCheck(mario,pointArray[5],pointArray[6]);
     pointArrSize = setPoints(mario);
-    platformCheck(mario,pointArray[5],pointArray[6]);
+    //platformGroundCheck(mario,pointArray[5],pointArray[6]);
     pointArrSize = setPoints(mario);
     headHitCheck(mario,pointArray[0]);
     pointArrSize = setPoints(mario);
@@ -479,7 +561,7 @@ void collisionCheck(Player *mario){
     pointArrSize = setPoints(mario);
     bumpCheck(mario,pointArray[3],pointArray[4]);
     }
-
+    platformCheck(mario);
     makeMarioHitbox(mario);
 
     checkCoin(mario);
