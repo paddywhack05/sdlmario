@@ -40,6 +40,9 @@ void loadEnemyMap(){
     for(int i = 0;i<rows;i++){
         for (int j = 0; j < cols; j++)
         {
+            if(i==0&&j==5){
+            newEnemyMap[i][j]=GOOMBA;        
+            }
             if(i==9&&j==7){
                 newEnemyMap[i][j]=PIRANHAPLANT;
             }
@@ -333,7 +336,11 @@ void loadLevel(int level,int world){
         //return;
 
     char *levelPath = SDL_malloc(1024);
+    if(level==1&&world==1){
     SDL_snprintf(levelPath,1024,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
+    }else{
+        SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
+    }
     size_t size;
     void *data = SDL_LoadFile(&levelPath[0],&size);
     SDL_free(levelPath);
@@ -456,7 +463,7 @@ headerDone:
 
     for(size_t i = mapDataStart;i<size;i++){
         if(stringData[i]=='e'){
-            enemyMapDataStart=i;
+            enemyMapDataStart=i+2;//+2 is to get past the e and the \n
             break;
         }
         if(stringData[i]=='\0'){
@@ -497,6 +504,7 @@ headerDone:
     for(int j = 0; j < (rows);j++){
         newEnemyMap[j]=SDL_calloc(cols,sizeof(Uint8));
     }
+    //goto skipeBull;
     mapRow=0;
     mapCol=0;
     for(size_t i = enemyMapDataStart;i<size;i++){
@@ -509,6 +517,9 @@ headerDone:
         if(stringData[i]=='\n'){
             mapRow++;
             mapCol=0;
+            if(mapRow>=15){
+                goto endELoop;
+            }
             continue;
         }
         char *currentNumString = getNumBlockData(stringData[i]);
@@ -524,7 +535,7 @@ headerDone:
             }else{
                 rlMultiplier = SDL_atoi(currentNumString);
             }
-            for(int j = mapCol; j < mapCol+rlMultiplier;j++){//run length encode
+            for(size_t j = mapCol; j < mapCol+rlMultiplier;j++){//run length encode
                 newEnemyMap[mapRow][j] = blockId;
             }
             mapCol+=rlMultiplier;
@@ -533,6 +544,7 @@ headerDone:
         }
 
     }
+    endELoop:
     if(data!=NULL){
         SDL_free(data);
         data=NULL;
@@ -548,4 +560,44 @@ headerDone:
         SDL_free(enemyMap);
     }
     enemyMap = newEnemyMap;
+}
+
+void mapToLevelData(){
+    size_t totalSize = ((((rows*cols)*2)*2)*3)+10;//the size is idk the biggest possible is all 3 digit nums which are represented as 111, so 4 chars total this is stupid
+    char *LevelText = SDL_calloc(totalSize,sizeof(char));
+    size_t curChar=0;
+    SDL_Log("got past allocate");
+    //make header
+    //int rows=15; line 0
+    //int cols=211; line 1
+    //gameState.levelPallete=CASTLE; line 2
+    //gameState.worldType=CASTLE; line 3
+    //gameState.specialPallete=NONE_SPECIAL; line 4
+    //gameState.backgroundColor=tileColor; line 5
+    curChar += SDL_snprintf(LevelText,100,"%d\n%d\n%d\n%d\n%d\n%d\n",rows,cols,gameState.levelPallete,gameState.worldType,gameState.specialPallete,0);
+    //do level data
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            //tileMap[i][j].tile_type;
+            curChar +=SDL_snprintf(&LevelText[curChar],10,"%d,",tileMap[i][j].tile_type);
+        }
+        curChar += SDL_snprintf(&LevelText[curChar],10,"\n");
+        //SDL_Log("i %d",i);
+    }
+    //enemy start
+    LevelText[curChar]='e';curChar++;LevelText[curChar]='\n';
+    curChar++;
+    for(int i=0;i<rows;i++){
+        for(int j=0;j<cols;j++){
+            //tileMap[i][j].tile_type;
+            curChar +=SDL_snprintf(&LevelText[curChar],10,"%d,",enemyMap[i][j]);
+        }
+        curChar += SDL_snprintf(&LevelText[curChar],10,"\n");
+        //SDL_Log("i %d",i);
+    }
+    char *levelPath = SDL_malloc(1024);
+    SDL_snprintf(levelPath,1024,"%slevels/0-0.txt",SDL_GetBasePath());
+    SDL_IOStream *file = SDL_IOFromFile(levelPath,"w");
+    SDL_WriteIO(file,LevelText,(curChar*sizeof(char))-sizeof(char));
+    SDL_CloseIO(file);
 }

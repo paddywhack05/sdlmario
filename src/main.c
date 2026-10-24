@@ -60,6 +60,8 @@ int main(int argc, char* argv[]){
     initEnemyArray();
     //loadLevel(1,1);
     loadmap();
+    mapToLevelData();
+    loadLevel(0,0);
     bool running=true;
     Uint64 startTicks;
     Uint64 ticksElapsed;

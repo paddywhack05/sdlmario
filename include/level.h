@@ -149,6 +149,7 @@ typedef struct
 
 void loadmap();
 void loadLevel(int level,int world);
+void mapToLevelData();//im scared
 extern meta_tile** tileMap;
 extern Uint8 **enemyMap;
 
