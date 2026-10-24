@@ -707,8 +707,16 @@ void SpawnOneUp(Player *mario,int tileY, int tileX){
     powerUpPointer=&tileMap[tileY][tileX];
     powerUpIndex=SPECIAL_SLOT;//specialslot just for powerups and such
 }
+void enemyCleanup(){
+    for(int i=0;i<SPECIAL_SLOT;i++){
+        if((gameState.enemyList[i].x+gameState.enemyList[i].w)<RcameraPos){
+            DestroyEnemy(i);
+        }
+    }
+}
 void enemyAI(Player *mario){
     moveEnemy(mario);
     PowerUpAi();
     enemyGravity();
+    enemyCleanup();
 }
