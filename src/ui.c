@@ -5,6 +5,7 @@
 #include "../include/rendering.h"
 #include "../include/ui.h"
 #include "../include/textures.h"
+#include "../include/camera.h"
 //SDL_Surface *miscSurface;
 //SDL_Texture *miscTexture;
 enum TextValues{
@@ -49,9 +50,11 @@ void renderText(SDL_Renderer *renderer,SDL_FRect *CharSelectFrects,int *IndexArr
     };
     for(int i=0;i<size;i++){
         //SDL_RenderRect(renderer,&DestFrect);
+        if(!(IndexArray[i]==-1)){
         if(!SDL_RenderTexture(renderer,miscTexture,&CharSelectFrects[IndexArray[i]],&DestFrect)){
             SDL_Log("%s",SDL_GetError());
         }
+    }
         DestFrect.x+=8;
     }
 }
@@ -65,7 +68,7 @@ for (int i = 0;i<40;i++){
     int yPadding=8;
     int xPadding=(i*8)+264 + i;
     //+9
-    if(i>15&&i<31){
+    if(i>15&&i<32){
         yPadding+=9;
         xPadding-=(16*8)+16;
     }else if(i>31){
@@ -132,4 +135,65 @@ CoinNumIndex[0]=COINx;
     //SDL_RenderRect(renderer,&coinDestFrect);
     SDL_RenderTexture(renderer,miscTexture,&coinSrcFrect,&coinDestFrect);
     renderText(renderer,CharSelectFrects,CoinNumIndex,3,96,24);
+}
+void renderSelectUi(SDL_Renderer *renderer){
+    //x 40, y 140
+    //w 176, h 88
+    SDL_FRect MarioLogoSelect = {
+        .x=40,
+        .y=144,
+        .w=176,
+        .h=88,
+    };
+
+    //x40 y32
+    SDL_FRect MarioLogoDst={
+        .x=40-RcameraPos,
+        .y=32,
+        .w=176,
+        .h=88,
+    };
+    SDL_RenderTexture(renderer,miscTexture,&MarioLogoSelect,&MarioLogoDst);
+    //x88 y256
+    int onePlayerText[13]={N1,-1,P,L,A,Y,E,R,-1,G,A,M,E};
+SDL_FRect CharSelectFrects[41];
+for (int i = 0;i<40;i++){
+        //SDL_Log("aaaaa");
+    int yPadding=8;
+    int xPadding=(i*8)+264 + i;
+    //+9
+    if(i>15&&i<32){
+        yPadding+=9;
+        xPadding-=(16*8)+16;
+    }else if(i>31){
+        yPadding+=18;
+        xPadding-=(32*8)+32;
+    }
+    CharSelectFrects[i].x=(float)xPadding;
+    CharSelectFrects[i].y=(float)yPadding;
+    CharSelectFrects[i].w=8;
+    CharSelectFrects[i].h=8;
+} 
+    renderText(renderer,CharSelectFrects,&onePlayerText[0],13,(88-RcameraPos),144);
+    onePlayerText[0]=N2;
+    renderText(renderer,CharSelectFrects,&onePlayerText[0],13,(88-RcameraPos),160);
+
+    int LevelEditorText[12]={L,E,V,E,L,-1,E,D,I,T,O,R};
+    renderText(renderer,CharSelectFrects,&LevelEditorText[0],12,(88-RcameraPos),176);
+    //x0,y360
+    //10*gameState.levelPallete
+    SDL_FRect mushroomSelectFrect = {
+        .x=10*gameState.levelPallete,
+        .y=360,
+        .w=8,
+        .h=8,
+    };
+    SDL_FRect mushDstFrect={
+        .x=(72-RcameraPos),
+        .y=144+(gameState.menuMode*16),
+        .w=8,
+        .h=8,
+    };
+    //(72-RcameraPos);
+    SDL_RenderTexture(renderer,miscTexture,&mushroomSelectFrect,&mushDstFrect);
 }

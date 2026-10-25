@@ -188,6 +188,7 @@ typedef struct
 {
     bool playerPause;
     bool gamePause;
+    bool inMenu;
     Uint8 frameCounter;
     Uint8 *pFrameRuleCounter;
     int timer;
@@ -203,6 +204,7 @@ typedef struct
     int specialPallete;
     int shellScoreCombo;
     int scoreCombo;
+    int menuMode;
     SDL_Color backgroundColor;
     Enemy enemyList[6];
     tempSprite tempSprites[3];
@@ -219,6 +221,11 @@ enum marioPallete{
     PALLETE_INV1,
     PALLETE_INV2OW,
     PALLETE_INV3OW,
+};
+enum menuSelect{
+    ONEPLAYER,
+    TWOPLAYER,
+    LEVELEDITOR,
 };
 extern game_t gameState;
 extern int scoreArray[11];

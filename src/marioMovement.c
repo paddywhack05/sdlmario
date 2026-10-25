@@ -21,6 +21,18 @@ void manageInput(Player *mario,const bool *state){
    // bool isInput=false;
     float speedAdded=0;
     int inputScancode=0;
+   static bool backspaceHeld=false;
+    if(gameState.inMenu){
+        if(state[SDL_SCANCODE_BACKSPACE]){
+            if(backspaceHeld==false){
+            gameState.menuMode=(gameState.menuMode==LEVELEDITOR) ? ONEPLAYER : gameState.menuMode+1;
+        }
+            backspaceHeld=true;
+        }else{
+            backspaceHeld=false;
+        }
+        goto SkipInput;
+    }
     if(mario->grounded){
     if(state[SDL_SCANCODE_LSHIFT] == true){
         runstate=RUNNING;
@@ -148,6 +160,7 @@ void manageInput(Player *mario,const bool *state){
    }else{
     nineHeld=false;
    }
+   SkipInput:
     updateMapOffSet();
     gravity(mario);
     acclerate(mario);

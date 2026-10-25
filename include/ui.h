@@ -4,5 +4,5 @@
 #include <SDL3_image/SDL_image.h>
 #include"../include/game.h"
 void renderUI(SDL_Renderer *renderer,Player *mario);
-
+void renderSelectUi(SDL_Renderer *renderer);
 #endif

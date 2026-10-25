@@ -84,7 +84,11 @@ int main(int argc, char* argv[]){
             running = false;
             }else if(event.key.key == SDLK_RETURN){
                 //gameState.playerPause=!gameState.playerPause;
+                if(gameState.inMenu){
+                    gameState.inMenu=false;
+                }else{
                 gameState.gamePause=!gameState.gamePause;
+                }
                 //SDL_Log("PLAYER PAUSED");
             }
             if(event.key.key == SDLK_I){

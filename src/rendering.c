@@ -305,4 +305,7 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     //no green border
     drawColor(renderer,tileColor);
     renderUI(renderer,&mario);
+    if(gameState.inMenu){
+    renderSelectUi(renderer);
+    }
 }

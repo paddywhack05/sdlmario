@@ -74,6 +74,8 @@ void InitGameState(){
     gameState.backgroundColor=tileColor;
     gameState.scoreCombo=0;
     gameState.shellScoreCombo=0;
+    gameState.menuMode=ONEPLAYER;
+    gameState.inMenu=true;
     memset((void *)&gameState.bouncingBlock,0,sizeof(BouncyBlock));
     memset((void *)&gameState.enemyList[0],0,sizeof(Enemy)*6);
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
