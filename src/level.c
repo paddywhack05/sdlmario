@@ -40,6 +40,15 @@ void loadEnemyMap(){
     for(int i = 0;i<rows;i++){
         for (int j = 0; j < cols; j++)
         {
+
+        
+        if(i==8&&j==2){
+            newEnemyMap[i][j]=SCALEPLATFORM;
+        }
+        if(i==8&&j==8){
+            newEnemyMap[i][j]=SCALEPLATFORM;            
+        }
+/*
             if(i==0&&j==5){
             newEnemyMap[i][j]=GOOMBA;        
             }
@@ -56,15 +65,13 @@ void loadEnemyMap(){
             if(i==4&&j==4){
                newEnemyMap[i][j] = YPLATFORMU;
             }
-            /*if((i==(height/16)-3&&j==58)||(i==(height/16)-3&&j==60)){
-            newEnemyMap[i][j]=GOOMBA;
-            }*/
             if((i==(height/16)-3&&j==58)){
                 newEnemyMap[i][j]=THREEGOOMBAS;
             }
             if(i==(height/16)-3&&j==78){
             newEnemyMap[i][j]=REDKOOPA;
             }
+*/
         }
     }
     if(enemyMap!=NULL){
@@ -188,7 +195,16 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[POWERUPFULLBLOCK];
         }
         if(j==4||j==5||j==6){
-        newMap[i][j]=pLevelTiles[0];   
+        //newMap[i][j]=pLevelTiles[0];   
+        }
+        if(i==2&&j==2){
+            newMap[i][j]=pLevelTiles[PULLEYLEFT];
+        }
+        if(i==2&&j==8){
+            newMap[i][j]=pLevelTiles[PULLEYRIGHT];
+        }
+        if((j>2&&j<8)&&i==2){
+        newMap[i][j]=pLevelTiles[PULLEYMIDDLE]; 
         }
         /*
         if(i==8&&j==5){
@@ -207,7 +223,8 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[SIDEPIPETOP];
         }
         */
-/*BIGHILL
+/*
+// !BIGHILL
         if(i==10&&j==6){
         newMap[i][j]=pLevelTiles[HILLSLOPELEFT];            
         }
@@ -236,8 +253,8 @@ for(int i = 0;i<rows;i++){
         newMap[i][j]=pLevelTiles[HILLSLOPERIGHT];            
         }
         */
-       //normal pipe
-        if(i==11&&j==8){
+       //!normal pipe
+       /* if(i==11&&j==8){
         newMap[i][j]=pLevelTiles[PIPERIGHTBOTTOM];
         }
         if(i==12&&j==8){
@@ -260,8 +277,9 @@ for(int i = 0;i<rows;i++){
         }
         if(i==9&&j==3){
         newMap[i][j]=pLevelTiles[INVCOINBLOCK];
-        }
-        /*SIDEPIPE
+        }*/
+        /*
+        //!SIDEPIPE
         if(i==10&&j==5){
         newMap[i][j]=pLevelTiles[SIDEPIPETOP];
         }

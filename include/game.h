@@ -104,6 +104,31 @@ typedef struct
 
 typedef struct
 {
+    int id;
+    float ySpeed;
+    float xSpeed;
+    float x;
+    float y;
+    float w;
+    float h;
+
+    SDL_FRect selectFrect;
+    SDL_FRect hitBox;
+
+    bool mirrored;
+    int layer;
+    int state;
+    int rotState;
+    int frames;
+    int direction;
+//
+    int linkedPlat;
+    int data2;
+    int data3;
+}ScalePlat;
+
+typedef struct
+{
     int state;
     int frames;
     int y;

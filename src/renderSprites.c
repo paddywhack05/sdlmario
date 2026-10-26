@@ -68,6 +68,9 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             ){
                 texture = spriteTexture;
             }
+            if(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND){
+                texture=spriteTexture;
+            }
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
             hitbox.x-=RcameraPos;
             SDL_FRect destFrect;
@@ -117,7 +120,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 }
                 //selectFrect.y+=32*gameState.levelPallete;
             }else{
-                if(!(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU)){
+                if((!(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU||gameState.enemyList[i].id==SCALEPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
                 selectFrect.y+=108*gameState.levelPallete;
                 }
             }

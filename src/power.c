@@ -113,7 +113,7 @@ void fireBallCollision(){
 }
     for(int j=0;j<SPECIAL_SLOT;j++){
         //if(enemy==&gameState.enemyList[i]) continue;
-        if(gameState.enemyList[j].id==FIREFLOWER||gameState.enemyList[j].id==MUSHROOM||gameState.enemyList[j].state==DEAD||gameState.enemyList[j].id==YPLATFORMD||gameState.enemyList[j].id==YPLATFORMU){
+        if(gameState.enemyList[j].id==FIREFLOWER||gameState.enemyList[j].id==MUSHROOM||gameState.enemyList[j].state==DEAD||gameState.enemyList[j].id==YPLATFORMD||gameState.enemyList[j].id==YPLATFORMU||(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
             continue;
         }
         if(fireball->x < gameState.enemyList[j].hitBox.x + gameState.enemyList[j].hitBox.w && fireball->x + fireball->w > gameState.enemyList[j].hitBox.x){

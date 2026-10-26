@@ -6,10 +6,8 @@
 #include "../include/enemyData.h"
 #include "../include/level.h"
 void addEnemy(int yIndex, int xIndex,Enemy enemy){
-/*    SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
-    if(gameState.currentEnemyIndex>4){
-        return;
-    }*/
+    SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
+
     for(int i=0;i<SPECIAL_SLOT;i++){
         if(gameState.enemyList[i].id==0){
         memcpy(&gameState.enemyList[i],&enemy,sizeof(Enemy));
@@ -17,9 +15,6 @@ void addEnemy(int yIndex, int xIndex,Enemy enemy){
         }
     }
     SDL_Log("enemylist full");
-   // memcpy(&gameState.enemyList[gameState.currentEnemyIndex],&enemy,sizeof(Enemy));
-
-    //gameState.currentEnemyIndex++;
 }
 void frenzyEnemies(Enemy enemy, int numSpawn){
     for(int i=0;i<numSpawn;i++){
@@ -398,13 +393,39 @@ void YPlatformAI(Player *mario,int i){
             mario->y+=platform->ySpeed;
         }
 }
+void ScalePlatformAi(Player *mario,int i){
+    ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
+    if(platform->linkedPlat==-1){
+        for(int j=0;j<SPECIAL_SLOT;j++){//find brother platform
+            if(gameState.enemyList[j].id==SCALEPLATFORM&&j!=i){
+                gameState.enemyList[j].data1=i;//data 1 is linked plat
+                platform->linkedPlat=j;
+                break;
+            }
+        }
+    }
+        if(mario->groundPlatform==i){
+            gameState.enemyList[platform->linkedPlat].y+=-1;
+            gameState.enemyList[platform->linkedPlat].hitBox.y=gameState.enemyList[platform->linkedPlat].y;
+            mario->y+=1;
+            platform->y+=1;
+            platform->hitBox.y=platform->y;
+        }
+}
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
+        SDL_Log("enemy id %d",gameState.enemyList[i].id);
         if(gameState.enemyList[i].id==0){
             continue;
         }
         if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
             YPlatformAI(mario,i);
+            continue;
+        }
+        if(gameState.enemyList[i].id==SCALEPLATFORM){
+            SDL_Log("scale ai");
+            ScalePlatformAi(mario,i);
+            SDL_Log("scale ai");
             continue;
         }
         //enemyCollision(&gameState.enemyList[i]);
@@ -479,7 +500,7 @@ void enemyGravity(){
          if(gameState.enemyList[i].id==FIREFLOWER){
             continue;
          }
-         if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+         if(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND){
             continue;
          }
          if(gameState.enemyList[i].state==DEAD){

@@ -23,9 +23,13 @@ enum enemyTexture{
     PIRANHAPLANT,
     HAMMERBRO,
     BUZZYBEATLE,
+    PLATFORMSTART,
+    
     YPLATFORMU,
     YPLATFORMD,
+    SCALEPLATFORM,
 
+    PLATFORMEND,
     ENMEMYMULTIS,
 
     TWOGOOMBAS,
@@ -41,7 +45,7 @@ extern int powerUpIndex;
 void addEnemy(int xIndex, int yIndex,Enemy enemy);
 void marioCollision(Player *mario,int index);
 void DestroyEnemy(int index);
-void enemyAI();
+void enemyAI(Player *mario);
 void SpawnPowerUp(Player *mario,int tileY, int tileX);
 void SpawnStar(Player *mario,int tileY, int tileX);
 void SpawnOneUp(Player *mario,int tileY, int tileX);

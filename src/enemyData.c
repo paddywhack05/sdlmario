@@ -202,6 +202,35 @@ tile_frect.y=64;
     };
     return enemy;
 }
+Enemy ScalePlatformInit(){
+        SDL_FRect tile_frect;
+tile_frect.w=48;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
+tile_frect.h=8;
+tile_frect.x=116;
+tile_frect.y=64;
+    Enemy enemy ={
+        .id=SCALEPLATFORM,
+        .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=0,
+        .data1=-1,//this is for linked Plat which might always be its index +1 idk
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=48,
+        .h=8,
+        .direction=Enemy_Left,
+
+        .hitBox.h=8,
+        .hitBox.w=48,
+        .hitBox.x=0,
+        .hitBox.y=0,
+    };
+    return enemy;
+}
+
 void initEnemyArray(){
 enemyArray[GOOMBA]=GoombaInit();
 enemyArray[GREENKOOPA]=GreenKoopaInit();
@@ -210,4 +239,5 @@ enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
 enemyArray[PIRANHAPLANT]=PirranahPlantInit();
 enemyArray[YPLATFORMD]=YPlatformDInit();
 enemyArray[YPLATFORMU]=YPlatformUInit();
+enemyArray[SCALEPLATFORM]=ScalePlatformInit();
 }
