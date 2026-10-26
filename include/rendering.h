@@ -7,6 +7,7 @@ bool drawColor(SDL_Renderer *renderer,SDL_Color color);
 SDL_FRect FRectToFlooredFRect(SDL_FRect Frect);
 void initRenderer(SDL_Renderer *renderer);
 void renderGame(SDL_Renderer *renderer,Player mario);
+void renderLevelEditor(SDL_Renderer *renderer);
 void endRenderer(SDL_Renderer *renderer);
 SDL_FRect getBlockFrect(SDL_FRect tile_frect,int tile_Pallete);
 #endif

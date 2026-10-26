@@ -5,4 +5,5 @@
 #include"../include/game.h"
 void renderUI(SDL_Renderer *renderer,Player *mario);
 void renderSelectUi(SDL_Renderer *renderer);
+void renderWipText(SDL_Renderer *renderer);
 #endif

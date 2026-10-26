@@ -12,6 +12,9 @@
 #include "../include/power.h"
 #include"../include/tiles.h"
 #include "../include/enemyData.h"
+void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_Texture *windowTexture,SDL_Window *window);
+void renderToWindow(SDL_Renderer *renderer,SDL_Texture *windowTexture,SDL_Window *window);
+void renderEditor(SDL_Renderer *renderer);
 const int targetFps = 60;
 const Uint64 DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
@@ -58,15 +61,16 @@ int main(int argc, char* argv[]){
     InitGameState();
     initPlayerScorePointer(&mario);
     initEnemyArray();
-    //loadLevel(1,1);
-    loadmap();
-    mapToLevelData();
-    loadLevel(0,0);
     bool running=true;
     Uint64 startTicks;
     Uint64 ticksElapsed;
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
-    marioPowerUp(&mario);
+    //loadLevel(1,1);
+    loadmap();
+    mapToLevelData();
+    loadLevel(0,0);
+
+    //marioPowerUp(&mario);
     marioPowerUp(&mario);
     marioSetStarPower(&mario);
     //marioSetStarPower(&mario);
@@ -111,18 +115,44 @@ int main(int argc, char* argv[]){
             }
         }
         exit:
-        if(gameState.playerPause) continue;
+        if(gameState.inMenu||gameState.menuMode==ONEPLAYER){
+        runGame(&mario,renderer,keyboardState,windowTexture,window);
+        }else{
+            renderLevelEditor(renderer);
+        renderToWindow(renderer,windowTexture,window);
+        }
+
+
+//      end of frame
+        ticksElapsed=SDL_GetTicksNS()-startTicks;
+        //delays if frame is done before rendering
+        if(DELAY > ticksElapsed){
+        //SDL_Delay(DELAY-ticksElapsed);
+        SDL_DelayPrecise(DELAY-ticksElapsed);
+        }else{
+            //SDL_Log("frame stutter");
+        }
+    }
+    SDL_DestroyWindow(window);
+    endRenderer(renderer);
+    //SDL_DestroyTexture(marioTexture);
+    SDL_Quit();
+    return 0;
+}
+
+void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_Texture *windowTexture,SDL_Window *window){
+    if(gameState.playerPause) return;
         SDL_PumpEvents();
         //frameRuleTick();
         gameState.frameCounter++;
         updateFlashState();
-        marioInvincibleTick(&mario);
+        marioInvincibleTick(mario);
         if(!gameState.gamePause){
         //collisionCheck(&mario);
-        manageInput(&mario,keyboardState);
-        collisionCheck(&mario);
+        manageInput(mario,keyboardState);
+        collisionCheck(mario);
         readEnemyData();
-        enemyAI(&mario);//:( seperate from mario for so long
+        enemyAI(mario);//:( seperate from mario for so long
         FireBallAi();
             timerTick();
         if(*gameState.pFrameRuleCounter==0){
@@ -130,27 +160,28 @@ int main(int argc, char* argv[]){
             gameState.multiCoin.timer--;
             SDL_Log("multi coin timer %d",gameState.multiCoin.timer);
             }
-            if(mario.starTimer){
-                mario.starTimer--;
-                if(!mario.starTimer){
-                    mario.pallete = mario.hasFire ? PALLETE_FIRE : PALLETE_MARIO;
+            if(mario->starTimer){
+                mario->starTimer--;
+                if(!mario->starTimer){
+                    mario->pallete = mario->hasFire ? PALLETE_FIRE : PALLETE_MARIO;
                 }
             }
             //star power 35 frame rules
         }
         frameRuleTick();
-        //11 frame rules
-        //collisionCheck(&mario);
         }
-        updateAnimations(&mario);
-        //SDL_Log("sprite index %d",gameState.currentSpriteIndex);
+        updateAnimations(mario);
                 //for enemy collision
-            mario.marioEnemyHitbox.w = mario.w-4;
-            mario.marioEnemyHitbox.h = mario.h-4;
-            mario.marioEnemyHitbox.x = mario.x-4;
-            mario.marioEnemyHitbox.y = mario.y-4;
+            mario->marioEnemyHitbox.w = mario->w-4;
+            mario->marioEnemyHitbox.h = mario->h-4;
+            mario->marioEnemyHitbox.x = mario->x-4;
+            mario->marioEnemyHitbox.y = mario->y-4;
             //SDL_RenderClear(renderer);
-            renderGame(renderer,mario);
+        renderGame(renderer,*mario);
+        renderToWindow(renderer,windowTexture,window);
+
+}
+void renderToWindow(SDL_Renderer *renderer,SDL_Texture *windowTexture,SDL_Window *window){
             SDL_SetRenderTarget(renderer,NULL);
             SDL_RenderClear(renderer);
             SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
@@ -159,18 +190,7 @@ int main(int argc, char* argv[]){
             SDL_RenderPresent(renderer);
             SDL_UpdateWindowSurface(window);
             SDL_SetRenderTarget(renderer,windowTexture);
-            ticksElapsed=SDL_GetTicksNS()-startTicks;
-            //delays if frame is done before rendering
-            if(DELAY > ticksElapsed){
-            //SDL_Delay(DELAY-ticksElapsed);
-            SDL_DelayPrecise(DELAY-ticksElapsed);
-            }else{
-                //SDL_Log("frame stutter");
-            }
-    }
-    SDL_DestroyWindow(window);
-    endRenderer(renderer);
-    //SDL_DestroyTexture(marioTexture);
-    SDL_Quit();
-    return 0;
+}
+void renderEditor(SDL_Renderer *renderer){
+    renderLevelEditor(renderer);
 }

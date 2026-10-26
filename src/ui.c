@@ -197,3 +197,25 @@ for (int i = 0;i<40;i++){
     //(72-RcameraPos);
     SDL_RenderTexture(renderer,miscTexture,&mushroomSelectFrect,&mushDstFrect);
 }
+void renderWipText(SDL_Renderer *renderer){
+SDL_FRect CharSelectFrects[41];
+    for (int i = 0;i<40;i++){
+        //SDL_Log("aaaaa");
+    int yPadding=8;
+    int xPadding=(i*8)+264 + i;
+    //+9
+    if(i>15&&i<32){
+        yPadding+=9;
+        xPadding-=(16*8)+16;
+    }else if(i>31){
+        yPadding+=18;
+        xPadding-=(32*8)+32;
+    }
+    CharSelectFrects[i].x=(float)xPadding;
+    CharSelectFrects[i].y=(float)yPadding;
+    CharSelectFrects[i].w=8;
+    CharSelectFrects[i].h=8;
+} 
+    int wipText[7]={W,I,P,-1,E,S,C};
+    renderText(renderer,CharSelectFrects,&wipText[0],7,100,120);
+}

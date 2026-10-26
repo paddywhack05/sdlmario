@@ -309,3 +309,15 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     renderSelectUi(renderer);
     }
 }
+void renderLevelEditor(SDL_Renderer *renderer){
+    SDL_FRect bg_frect={
+        .w=width,
+        .h=height,
+        .x=0,
+        .y=0,
+    };
+    //SDL_RenderPoint();
+    drawColor(renderer,tileColor);
+    SDL_RenderFillRect(renderer,&bg_frect);
+    renderWipText(renderer);
+}
