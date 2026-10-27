@@ -8,6 +8,7 @@
 #include "../include/renderSprites.h"
 #include "../include/textures.h"
 #include "../include/enemy.h"
+#include "../include/tiles.h"
 SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
     //bouncyBlock->copyTile.tile_type;
     SDL_FRect selectFrect={
@@ -124,6 +125,31 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 selectFrect.y+=108*gameState.levelPallete;
                 }
             }
+            if(gameState.enemyList[i].id==SCALEPLATFORM){//draw rope
+                ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
+                int xIndex=(int)(platform->x)+16;
+                
+                xIndex/=16;
+                int yIndex=0;
+                for(int i=14/*(int)(platform->y)%16*/; i>0; i--){
+                    SDL_Log("looping xindex %d",xIndex);
+                    if(tileMap[i][xIndex].tile_type==PULLEYLEFT||tileMap[i][xIndex].tile_type==PULLEYRIGHT){
+                        SDL_Log("found it %d",i);
+                        yIndex=i;
+                        break;
+                    }
+                }
+                SDL_FRect pulleyLine;
+                int xStart = (xIndex*16);
+                pulleyLine.x=xStart-RcameraPos;
+                pulleyLine.w=16;
+                pulleyLine.y=(yIndex*16)+16;
+                pulleyLine.h=(platform->y)-((yIndex*16)+16);
+                SDL_FRect pulleySelect;
+                pulleySelect = getBlockFrect(pLevelTiles[PULLEYROPE].tile_frect,pLevelTiles[PULLEYROPE].tile_Pallete);
+                SDL_RenderTexture(renderer,blockTexture,&pulleySelect,&pulleyLine);
+            }
+            
             bool success = SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){
                 SDL_Log("%s",SDL_GetError());

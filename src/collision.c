@@ -287,7 +287,7 @@ bool platformHeadHitCheck(Player *mario,SDL_FPoint headPoint,int i){
         SDL_Log("head hit");
         cancelJump();
         if(!mario->crouched){
-            if(headPoint.y>(marioTileY*16)+4){
+            if(headPoint.y>(platform->y)+4){
                 SDL_Log("moved mario");
             mario->y=platform->y+platform->h;
             }else{
@@ -404,7 +404,7 @@ bool platformBumpCheck(Player *mario,int i){
         return false;
     }
     if((int)mHitbox.x < (int)eHitbox.x + (int)eHitbox.w && (int)mHitbox.x + (int)mHitbox.w > (int)eHitbox.x){
-        if((int)mHitbox.y < (int)eHitbox.y+4 + (int)eHitbox.h && (int)mHitbox.y + (int)mHitbox.h > (int)eHitbox.y+4){
+        if((int)mHitbox.y < (int)eHitbox.y+4 + (int)eHitbox.h-4 && (int)mHitbox.y + (int)mHitbox.h-4 > (int)eHitbox.y+4){
                 if(mario->groundPlatform==i){
                     return false;
                     //continue;

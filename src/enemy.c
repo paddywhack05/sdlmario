@@ -414,7 +414,7 @@ void ScalePlatformAi(Player *mario,int i){
 }
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
-        SDL_Log("enemy id %d",gameState.enemyList[i].id);
+        //SDL_Log("enemy id %d",gameState.enemyList[i].id);
         if(gameState.enemyList[i].id==0){
             continue;
         }
@@ -423,9 +423,7 @@ void moveEnemy(Player *mario){
             continue;
         }
         if(gameState.enemyList[i].id==SCALEPLATFORM){
-            SDL_Log("scale ai");
             ScalePlatformAi(mario,i);
-            SDL_Log("scale ai");
             continue;
         }
         //enemyCollision(&gameState.enemyList[i]);
