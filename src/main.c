@@ -28,7 +28,7 @@ int main(int argc, char* argv[]){
         .lives=3,
         .animationState=0,
         .x=10,
-        .y=height-240,
+        .y=height-48,
         .w=16,
         .h=16,
         .score = 8032,

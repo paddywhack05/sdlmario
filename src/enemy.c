@@ -5,6 +5,7 @@
 #include "../include/mario.h"
 #include "../include/enemyData.h"
 #include "../include/level.h"
+#include"../include/constants.h"
 void addEnemy(int yIndex, int xIndex,Enemy enemy){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
 
@@ -404,13 +405,35 @@ void ScalePlatformAi(Player *mario,int i){
             }
         }
     }
-        if(mario->groundPlatform==i){
-            gameState.enemyList[platform->linkedPlat].y+=-1;
-            gameState.enemyList[platform->linkedPlat].hitBox.y=gameState.enemyList[platform->linkedPlat].y;
-            mario->y+=1;
-            platform->y+=1;
-            platform->hitBox.y=platform->y;
+    if(mario->groundPlatform!=i&&mario->groundPlatform!=platform->linkedPlat){
+        if((platform->ySpeed!=0)){
+            if(platform->ySpeed>0){
+                platform->ySpeed-=subsubpixel*5;
+            }else{
+                platform->ySpeed+=subsubpixel*5;
+            }
         }
+        //platform->ySpeed=0;
+    }
+          /*  if(mario->groundPlatform==i){
+            platform->ySpeed+=(5*subsubpixel);//05 is added to move force subpixel byte 5/256
+            gameState.enemyList[platform->linkedPlat].y+=-platform->ySpeed;
+            gameState.enemyList[platform->linkedPlat].hitBox.y=gameState.enemyList[platform->linkedPlat].y;
+            mario->y+=platform->ySpeed;
+            platform->y+=platform->ySpeed;
+            platform->hitBox.y=platform->y;
+        }*/
+
+        if(mario->groundPlatform==i){
+            platform->ySpeed+=(5*subsubpixel);//05 is added to move force subpixel byte 5/256
+            gameState.enemyList[platform->linkedPlat].ySpeed=-platform->ySpeed;
+            platform->direction=Enemy_Right;
+            gameState.enemyList[platform->linkedPlat].direction=Enemy_Left;
+            mario->y+=platform->ySpeed;
+        }
+        
+            platform->y+=platform->ySpeed;
+            platform->hitBox.y=platform->y;
 }
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
