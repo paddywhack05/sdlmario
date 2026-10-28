@@ -123,7 +123,7 @@ typedef struct
     int direction;
 //
     int linkedPlat;
-    int data2;
+    int maxY;
     int data3;
 }ScalePlat;
 

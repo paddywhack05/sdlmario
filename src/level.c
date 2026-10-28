@@ -45,7 +45,7 @@ void loadEnemyMap(){
         if(i==8&&j==2){
             newEnemyMap[i][j]=SCALEPLATFORM;
         }
-        if(i==8&&j==8){
+        if(i==5&&j==8){
             newEnemyMap[i][j]=SCALEPLATFORM;            
         }
 /*

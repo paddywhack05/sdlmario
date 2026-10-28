@@ -6,12 +6,31 @@
 #include "../include/enemyData.h"
 #include "../include/level.h"
 #include"../include/constants.h"
+#include"../include/tiles.h"
+void initScalePlatform(ScalePlat *platform){
+int xIndex=(int)(platform->x)+16;
+xIndex/=16;
+    int yIndex=0;
+    for(int i=14/*(int)(platform->y)%16*/; i>0; i--){
+        SDL_Log("looping xindex %d",xIndex);
+        if(tileMap[i][xIndex].tile_type==PULLEYLEFT||tileMap[i][xIndex].tile_type==PULLEYRIGHT){
+            SDL_Log("found it %d",i);
+            yIndex=i;
+            break;
+        }
+    }
+    platform->maxY=(yIndex*16)+16;
+}
 void addEnemy(int yIndex, int xIndex,Enemy enemy){
     SDL_Log("adddddd ennemmyy y:%d,x:%d",yIndex,xIndex);
 
     for(int i=0;i<SPECIAL_SLOT;i++){
         if(gameState.enemyList[i].id==0){
         memcpy(&gameState.enemyList[i],&enemy,sizeof(Enemy));
+        if(enemy.id==SCALEPLATFORM){
+            ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
+            initScalePlatform(platform);
+        }
         return;
         }
     }
@@ -216,28 +235,12 @@ void marioCollision(Player *mario,int index){
         DestroyEnemy(index);
     }
 }
-/*void fillEnemyGaps(int removedIndex){
-    if(removedIndex==gameState.currentEnemyIndex-1||gameState.currentEnemyIndex-1==0){
-        return;
-    }
-    for(int i = removedIndex+1;i<gameState.currentEnemyIndex;i++){
-        //gameState.tempSprites[i-1]=gameState.tempSprites[i];
-        memcpy(&gameState.enemyList[i-1],&gameState.enemyList[i],sizeof(Enemy));
-        memset(&gameState.enemyList[i],0,sizeof(Enemy));
-    }
-}*/
+
 meta_tile* powerUpPointer;
 int powerUpIndex=-1;
 
 void DestroyEnemy(int index){
     memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
-    /*if(index==powerUpIndex||index==SPECIAL_SLOT){
-        memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
-        return;
-    }
-        memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
-        fillEnemyGaps(index);
-        gameState.currentEnemyIndex--;*/
 }
 void enemyTileCollision(Enemy *enemy){
     int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
@@ -395,7 +398,21 @@ void YPlatformAI(Player *mario,int i){
         }
 }
 void ScalePlatformAi(Player *mario,int i){
+
     ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
+    if(platform->state==DEAD){
+        SDL_Log("DEAD plat");
+        platform->ySpeed+=0.1875;
+        platform->y+=platform->ySpeed;
+        platform->hitBox.y=platform->y;
+        if(mario->groundPlatform==i){
+            mario->y+=platform->ySpeed;
+        }
+        if(platform->ySpeed>4){
+            platform->ySpeed=4;
+        }
+        return;
+    }
     if(platform->linkedPlat==-1){
         for(int j=0;j<SPECIAL_SLOT;j++){//find brother platform
             if(gameState.enemyList[j].id==SCALEPLATFORM&&j!=i){
@@ -405,6 +422,7 @@ void ScalePlatformAi(Player *mario,int i){
             }
         }
     }
+    ScalePlat *brotherPlatform = (ScalePlat *)&gameState.enemyList[platform->linkedPlat];
     if(mario->groundPlatform!=i&&mario->groundPlatform!=platform->linkedPlat){
         if((platform->ySpeed!=0)){
             if(platform->ySpeed>0){
@@ -415,25 +433,40 @@ void ScalePlatformAi(Player *mario,int i){
         }
         //platform->ySpeed=0;
     }
-          /*  if(mario->groundPlatform==i){
-            platform->ySpeed+=(5*subsubpixel);//05 is added to move force subpixel byte 5/256
-            gameState.enemyList[platform->linkedPlat].y+=-platform->ySpeed;
-            gameState.enemyList[platform->linkedPlat].hitBox.y=gameState.enemyList[platform->linkedPlat].y;
-            mario->y+=platform->ySpeed;
-            platform->y+=platform->ySpeed;
-            platform->hitBox.y=platform->y;
-        }*/
 
         if(mario->groundPlatform==i){
             platform->ySpeed+=(5*subsubpixel);//05 is added to move force subpixel byte 5/256
-            gameState.enemyList[platform->linkedPlat].ySpeed=-platform->ySpeed;
+            brotherPlatform->ySpeed=-platform->ySpeed;
             platform->direction=Enemy_Right;
-            gameState.enemyList[platform->linkedPlat].direction=Enemy_Left;
+            brotherPlatform->direction=Enemy_Left;
             mario->y+=platform->ySpeed;
+
+            if(brotherPlatform->y<brotherPlatform->maxY){
+                brotherPlatform->state=DEAD;
+                platform->state=DEAD;
+                platform->ySpeed=0;
+                brotherPlatform->ySpeed=0;
+
+                int finalIndex = platform->maxY/16;
+                int startIndex = ((int)platform->y)/16;
+                int xIndex=((int)(platform->x)+16)/16;
+                for(int i = startIndex-1;i > finalIndex-1;i--){
+                    tileMap[i][xIndex]=pLevelTiles[PULLEYROPE];//this is bad but i dont want to make it an 8x8 tile map
+                }
+                addScoreBox((int)(platform->y),(int)(platform->x),5);
+                mario->score+=scoreArray[5];
+            }
         }
         
             platform->y+=platform->ySpeed;
             platform->hitBox.y=platform->y;
+
+            if(platform->y<platform->maxY&&platform->linkedPlat!=mario->groundPlatform){
+                platform->ySpeed=0;
+                platform->y+=2;
+                brotherPlatform->ySpeed=0;
+                brotherPlatform->y-=2;
+            }
 }
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
@@ -752,6 +785,16 @@ void SpawnOneUp(Player *mario,int tileY, int tileX){
 void enemyCleanup(){
     for(int i=0;i<SPECIAL_SLOT;i++){
         if((gameState.enemyList[i].x+gameState.enemyList[i].w)<RcameraPos){
+            if(gameState.enemyList[i].id==SCALEPLATFORM){
+                ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
+
+                if(!((gameState.enemyList[platform->linkedPlat].x+gameState.enemyList[platform->linkedPlat].w)<RcameraPos)){
+                    if(gameState.enemyList[platform->linkedPlat].id==SCALEPLATFORM){
+                        return;
+                    }
+                }
+            }
+
             DestroyEnemy(i);
         }
     }
