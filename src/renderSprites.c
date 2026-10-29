@@ -64,8 +64,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             if(gameState.enemyList[i].layer!=layer) continue;
             SDL_Texture *texture = enemyTexture;
             if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||
-                gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP||
-                gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU
+                gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP
             ){
                 texture = spriteTexture;
             }
@@ -121,7 +120,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 }
                 //selectFrect.y+=32*gameState.levelPallete;
             }else{
-                if((!(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU||gameState.enemyList[i].id==SCALEPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
+                if((!(gameState.enemyList[i].id==YPLATFORM||gameState.enemyList[i].id==SCALEPLATFORM||gameState.enemyList[i].id==DROPPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
                 selectFrect.y+=108*gameState.levelPallete;
                 }
             }

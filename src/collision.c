@@ -491,7 +491,7 @@ void checkEnemyCollision(Player *mario){
         //if(gameState.enemyList[i].state==DEAD){
         //    continue;
         //}
-        if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+        if((gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
             continue;
         }
         enemyIntersect(mario,i);

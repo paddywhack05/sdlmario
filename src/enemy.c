@@ -468,19 +468,37 @@ void ScalePlatformAi(Player *mario,int i){
                 brotherPlatform->y-=2;
             }
 }
+void DropPlatformAi(Player *mario,int i){
+    Enemy *platform = &gameState.enemyList[i];
+    if(mario->groundPlatform==i){
+        mario->y+=platform->ySpeed;
+        platform->y+=platform->ySpeed;
+        platform->hitBox.y=platform->y;
+
+        platform->ySpeed+=0.5;
+        if(platform->ySpeed>2.25){
+            platform->ySpeed=2.25;
+        }
+    }else{
+        platform->ySpeed=0;
+    }
+}
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         //SDL_Log("enemy id %d",gameState.enemyList[i].id);
         if(gameState.enemyList[i].id==0){
             continue;
         }
-        if(gameState.enemyList[i].id==YPLATFORMD||gameState.enemyList[i].id==YPLATFORMU){
+        if(gameState.enemyList[i].id==YPLATFORM){
             YPlatformAI(mario,i);
             continue;
         }
         if(gameState.enemyList[i].id==SCALEPLATFORM){
             ScalePlatformAi(mario,i);
             continue;
+        }
+        if(gameState.enemyList[i].id==DROPPLATFORM){
+            DropPlatformAi(mario,i);
         }
         //enemyCollision(&gameState.enemyList[i]);
         bool doCollision=true;
