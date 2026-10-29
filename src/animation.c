@@ -470,6 +470,9 @@ void fillFragmentGaps(){
     for(int i = 0; i<size;i++){
         if(!gameState.fragmentList[i].w){
             //for(int j=i;j<size;j++){
+            if(i+1>7){
+                continue;
+            }
             memcpy(&gameState.fragmentList[i],&gameState.fragmentList[i+1],sizeof(brickFragments));
             memset(&gameState.fragmentList[i+1],0,sizeof(brickFragments));
             //}

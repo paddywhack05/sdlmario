@@ -200,6 +200,9 @@ bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint)
     //setPoints(mario);
     mario->grounded=false;
     for(int i = -2;i<3;i++){
+        if(marioTileX+i<0){
+            continue;
+        }
         if(tileMap[marioTileY][marioTileX+i].isFloor){
             checkMarioFloorPos(mario,i,leftLegPoint,rightLegPoint);
         }
@@ -295,7 +298,7 @@ bool platformHeadHitCheck(Player *mario,SDL_FPoint headPoint,int i){
             }
         }
         
-        mario->ySpeed=0;
+        mario->ySpeed=1;
         //mario->grounded=true;
         return true;
         }

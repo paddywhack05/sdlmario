@@ -422,6 +422,9 @@ void ScalePlatformAi(Player *mario,int i){
             }
         }
     }
+    if(platform->linkedPlat==-1){
+        return;
+    }
     ScalePlat *brotherPlatform = (ScalePlat *)&gameState.enemyList[platform->linkedPlat];
     if(mario->groundPlatform!=i&&mario->groundPlatform!=platform->linkedPlat){
         if((platform->ySpeed!=0)){

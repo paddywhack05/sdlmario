@@ -43,10 +43,10 @@ void loadEnemyMap(){
 
         
         if(i==8&&j==2){
-            newEnemyMap[i][j]=SMALLDROPPLATFORM;
+            newEnemyMap[i][j]=SMALLYPLATFORMD;
         }
         if(i==5&&j==8){
-            newEnemyMap[i][j]=DROPPLATFORM;            
+            newEnemyMap[i][j]=SMALLYPLATFORMU;            
         }
 /*
             if(i==0&&j==5){

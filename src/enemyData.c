@@ -202,6 +202,62 @@ tile_frect.y=64;
     };
     return enemy;
 }
+Enemy SmallYPlatformDInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=32;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
+tile_frect.h=8;
+tile_frect.x=116;
+tile_frect.y=64;
+    Enemy enemy ={
+        .id=YPLATFORM,
+        .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=1,//8 subpixels in smb1
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=32,
+        .h=8,
+        .direction=Enemy_Right,
+
+        .hitBox.h=8,
+        .hitBox.w=32,
+        .hitBox.x=0,
+        .hitBox.y=0,
+    };
+    return enemy;
+}
+Enemy SmallYPlatformUInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=32;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
+tile_frect.h=8;
+tile_frect.x=116;
+tile_frect.y=64;
+    Enemy enemy ={
+        .id=YPLATFORM,
+        .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=-1,//8 subpixels in smb1
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=32,
+        .h=8,
+        .direction=Enemy_Left,
+
+        .hitBox.h=8,
+        .hitBox.w=32,
+        .hitBox.x=0,
+        .hitBox.y=0,
+    };
+    return enemy;
+}
 Enemy ScalePlatformInit(){
         SDL_FRect tile_frect;
 tile_frect.w=48;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
@@ -322,6 +378,8 @@ enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
 enemyArray[PIRANHAPLANT]=PirranahPlantInit();
 enemyArray[YPLATFORMD]=YPlatformDInit();
 enemyArray[YPLATFORMU]=YPlatformUInit();
+enemyArray[SMALLYPLATFORMD]=SmallYPlatformDInit();
+enemyArray[SMALLYPLATFORMU]=SmallYPlatformUInit();
 enemyArray[SCALEPLATFORM]=ScalePlatformInit();
 enemyArray[SMALLSCALEPLATFORM]=SmallScalePlatformInit();
 enemyArray[DROPPLATFORM]=DropPlatformInit();
