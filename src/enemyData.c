@@ -212,7 +212,7 @@ tile_frect.y=64;
         .id=YPLATFORM,
         .layer = FOREGROUND,
         .xSpeed=0,
-        .ySpeed=1,//8 subpixels in smb1
+        .ySpeed=1,//16 subpixels in smb1
         .data1=0,
         .data2=0,
         .data3=0,
@@ -240,7 +240,7 @@ tile_frect.y=64;
         .id=YPLATFORM,
         .layer = FOREGROUND,
         .xSpeed=0,
-        .ySpeed=-1,//8 subpixels in smb1
+        .ySpeed=-1,//16 subpixels in smb1
         .data1=0,
         .data2=0,
         .data3=0,
@@ -253,6 +253,62 @@ tile_frect.y=64;
 
         .hitBox.h=8,
         .hitBox.w=32,
+        .hitBox.x=0,
+        .hitBox.y=0,
+    };
+    return enemy;
+}
+Enemy SmallRailYPlatUInit(){
+        SDL_FRect tile_frect;
+tile_frect.w=24;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
+tile_frect.h=8;
+tile_frect.x=116;
+tile_frect.y=64;
+    Enemy enemy ={
+        .id=RAILPLATFORM,
+        .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=-1,
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=-4,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=24,
+        .h=8,
+        .direction=Enemy_Left,
+
+        .hitBox.h=8,
+        .hitBox.w=24,
+        .hitBox.x=0,
+        .hitBox.y=0,
+    };
+    return enemy;
+}
+Enemy SmallRailYPlatDInit(){
+        SDL_FRect tile_frect;
+tile_frect.w=24;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
+tile_frect.h=8;
+tile_frect.x=116;
+tile_frect.y=64;
+    Enemy enemy ={
+        .id=RAILPLATFORM,
+        .layer = FOREGROUND,
+        .xSpeed=0,
+        .ySpeed=1,
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=-4,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=24,
+        .h=8,
+        .direction=Enemy_Right,
+
+        .hitBox.h=8,
+        .hitBox.w=24,
         .hitBox.x=0,
         .hitBox.y=0,
     };
@@ -376,12 +432,21 @@ enemyArray[GREENKOOPA]=GreenKoopaInit();
 enemyArray[REDKOOPA]=RedKoopaInit();
 enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
 enemyArray[PIRANHAPLANT]=PirranahPlantInit();
+
+//plat
 enemyArray[YPLATFORMD]=YPlatformDInit();
 enemyArray[YPLATFORMU]=YPlatformUInit();
 enemyArray[SMALLYPLATFORMD]=SmallYPlatformDInit();
 enemyArray[SMALLYPLATFORMU]=SmallYPlatformUInit();
+
+enemyArray[SMALLRAILPLATFORMD]=SmallRailYPlatDInit();//2plats per
+enemyArray[SMALLRAILPLATFORMU]=SmallRailYPlatUInit();//2plats per
+
 enemyArray[SCALEPLATFORM]=ScalePlatformInit();
 enemyArray[SMALLSCALEPLATFORM]=SmallScalePlatformInit();
+
 enemyArray[DROPPLATFORM]=DropPlatformInit();
 enemyArray[SMALLDROPPLATFORM]=SmallDropPlatformInit();
+//platend
+
 }

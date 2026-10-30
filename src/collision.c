@@ -209,9 +209,9 @@ bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint)
     }
     return false;
 }
-bool platformGroundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint,int i){
+bool platformGroundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint,Enemy *platform,int i){
 
-        Enemy *platform = &gameState.enemyList[i];
+        //Enemy *platform = &gameState.enemyList[i];
     if((leftLegPoint.x > platform->x && leftLegPoint.x < platform->x+platform->w) || (rightLegPoint.x > platform->x && rightLegPoint.x < platform->x+platform->w)){
             if((mario->y+mario->h < 5+(platform->y))&&(mario->y+mario->h > (platform->y))){
 
@@ -234,7 +234,9 @@ bool platformGroundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightL
         if(mario->groundPlatform==i){
             mario->groundPlatform=-1;
             mario->grounded=false;
+            return false;
         }
+        return false;
 }
 bool headHitCheck(Player *mario,SDL_FPoint headPoint){
     marioTileX = (int)SDL_floor((mario->x/ 16.0)) + mapOffSet;
@@ -283,8 +285,8 @@ bool headHitCheck(Player *mario,SDL_FPoint headPoint){
     }
     return false;
 }
-bool platformHeadHitCheck(Player *mario,SDL_FPoint headPoint,int i){
-    Enemy *platform = &gameState.enemyList[i];
+bool platformHeadHitCheck(Player *mario,SDL_FPoint headPoint,Enemy *platform,int i){
+    //Enemy *platform = &gameState.enemyList[i];
         if(headPoint.x > platform->x && headPoint.x < (platform->x+platform->w)){
         if(headPoint.y > platform->y &&headPoint.y < platform->y+platform->h){
         SDL_Log("head hit");
@@ -395,12 +397,11 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
     }
     return false;//this function does not need to be bool
 }
-bool platformBumpCheck(Player *mario,int i){
+bool platformBumpCheck(Player *mario,Enemy *platform,int i){
     makeMarioHitbox(mario);
     SDL_FRect mHitbox = mario->marioEnemyHitbox;
     mHitbox.x+=cameraPos;
-
-        SDL_FRect eHitbox = gameState.enemyList[i].hitBox;
+    SDL_FRect eHitbox = platform->hitBox;
     //Enemy *platform =&gameState.enemyList[i];
     if(pointArray[0].y>=eHitbox.y+4){//keep xspeed after bonk
         //continue;
@@ -408,7 +409,7 @@ bool platformBumpCheck(Player *mario,int i){
     }
     if((int)mHitbox.x < (int)eHitbox.x + (int)eHitbox.w && (int)mHitbox.x + (int)mHitbox.w > (int)eHitbox.x){
         if((int)mHitbox.y < (int)eHitbox.y+4 + (int)eHitbox.h-4 && (int)mHitbox.y + (int)mHitbox.h-4 > (int)eHitbox.y+4){
-                if(mario->groundPlatform==i){
+                if(mario->groundPlatform==i/*&&platform->id!=RAILPLATFORM*/){
                     return false;
                     //continue;
                 }
@@ -501,27 +502,57 @@ void checkEnemyCollision(Player *mario){
     }
             enemyIntersect(mario,SPECIAL_SLOT);
 }
+bool checkPlat(Player *mario,Enemy *platform,int i){
+    int pointArrSize = setPoints(mario);
+    bool wasGrounded=false;
+    if(pointArrSize==5){
+        wasGrounded = platformGroundCheck(mario,pointArray[3],pointArray[4],platform,i);
+        pointArrSize = setPoints(mario);
+        platformHeadHitCheck(mario,pointArray[0],platform,i);
+
+        pointArrSize = setPoints(mario);
+        platformBumpCheck(mario,platform,i);
+    }else{
+            //big mario
+        wasGrounded = platformGroundCheck(mario,pointArray[5],pointArray[6],platform,i);
+        pointArrSize = setPoints(mario);
+        platformHeadHitCheck(mario,pointArray[0],platform,i);
+        pointArrSize = setPoints(mario);
+        platformBumpCheck(mario,platform,i);
+    }
+    return wasGrounded;
+}
 void platformCheck(Player *mario){
     for(int i=0;i<SPECIAL_SLOT;i++){
         if(!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
         continue;
         }
-        int pointArrSize = setPoints(mario);
-        if(pointArrSize==5){
-        platformGroundCheck(mario,pointArray[3],pointArray[4],i);
-        pointArrSize = setPoints(mario);
-        platformHeadHitCheck(mario,pointArray[0],i);
-    
-        pointArrSize = setPoints(mario);
-        platformBumpCheck(mario,i);
-        }else{
-            //big mario
-        platformGroundCheck(mario,pointArray[5],pointArray[6],i);
-        pointArrSize = setPoints(mario);
-        platformHeadHitCheck(mario,pointArray[0],i);
-        pointArrSize = setPoints(mario);
-        platformBumpCheck(mario,i);
+        Enemy *platform = &gameState.enemyList[i];
+        bool dontCheckOther=false;
+        if(platform->id==RAILPLATFORM){//ik this is pretty weird but 1 index for 2 platforms is weird the comments are for if i want to do other plat collision while standing on 1 also prolly uncomment platbumpcheck thing
+                Enemy clonePlatform = gameState.enemyList[i];
+                Uint8 clonePy= (Uint8)clonePlatform.y;
+                clonePy+=128;
+                clonePlatform.y=(float)clonePy;
+                clonePlatform.hitBox.y=clonePlatform.y;
+
+                dontCheckOther = checkPlat(mario,&clonePlatform,i);
+
+                if(dontCheckOther==true){
+                //checkPlat(mario,platform,i);
+                //mario->groundPlatform=i;
+                //mario->grounded=true;
+                }else if(dontCheckOther==false){
+                dontCheckOther=checkPlat(mario,platform,i);
+                }
+                /*if(dontCheckOther==true){
+                mario->groundPlatform=i;
+                mario->grounded=true;  
+                }*/
+                continue;
         }
+
+        checkPlat(mario,platform,i);
     }
 }
 void collisionCheck(Player *mario){

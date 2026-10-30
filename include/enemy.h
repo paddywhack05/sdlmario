@@ -23,12 +23,19 @@ enum enemyTexture{
     PIRANHAPLANT,
     HAMMERBRO,
     BUZZYBEATLE,
+
     PLATFORMSTART,
+
     YPLATFORM,
     YPLATFORMU,
     YPLATFORMD,
     SMALLYPLATFORMU,
     SMALLYPLATFORMD,
+
+    RAILPLATFORM,//1 railplatform is actually 2 rail platforms i wish i was joking
+    SMALLRAILPLATFORMU,
+    SMALLRAILPLATFORMD,
+
     SCALEPLATFORM,
     SMALLSCALEPLATFORM,
     DROPPLATFORM,

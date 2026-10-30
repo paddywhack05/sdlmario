@@ -397,6 +397,21 @@ void YPlatformAI(Player *mario,int i){
             mario->y+=platform->ySpeed;
         }
 }
+void RailPlatformAI(Player *mario,int i){
+    Enemy *platform = &gameState.enemyList[i];
+    if(platform->direction==Enemy_Left&&platform->y<0){
+        platform->y=256;
+        platform->hitBox.y=256;
+    }else if(platform->direction==Enemy_Right&&platform->y>256){
+        platform->y=0;
+        platform->hitBox.y=0;
+    }
+        platform->y+=platform->ySpeed;
+        platform->hitBox.y+=platform->ySpeed;
+        if(mario->groundPlatform==i){
+            mario->y+=platform->ySpeed;
+        }
+}
 void ScalePlatformAi(Player *mario,int i){
 
     ScalePlat *platform = (ScalePlat*)&gameState.enemyList[i];
@@ -491,6 +506,9 @@ void moveEnemy(Player *mario){
         //SDL_Log("enemy id %d",gameState.enemyList[i].id);
         if(gameState.enemyList[i].id==0){
             continue;
+        }
+        if(gameState.enemyList[i].id==RAILPLATFORM){
+            RailPlatformAI(mario,i);
         }
         if(gameState.enemyList[i].id==YPLATFORM){
             YPlatformAI(mario,i);

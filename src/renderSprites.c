@@ -120,7 +120,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 }
                 //selectFrect.y+=32*gameState.levelPallete;
             }else{
-                if((!(gameState.enemyList[i].id==YPLATFORM||gameState.enemyList[i].id==SCALEPLATFORM||gameState.enemyList[i].id==DROPPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
+                if((!(gameState.enemyList[i].id==YPLATFORM||gameState.enemyList[i].id==SCALEPLATFORM||gameState.enemyList[i].id==DROPPLATFORM||gameState.enemyList[i].id==RAILPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
                 selectFrect.y+=108*gameState.levelPallete;
                 }
             }
@@ -139,7 +139,21 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 pulleySelect = getBlockFrect(pLevelTiles[PULLEYROPE].tile_frect,pLevelTiles[PULLEYROPE].tile_Pallete);
                 SDL_RenderTexture(renderer,blockTexture,&pulleySelect,&pulleyLine);
             }
-            
+            if(gameState.enemyList[i].id==RAILPLATFORM){
+                //128 y offset
+                Enemy clonePlatform = gameState.enemyList[i];
+                Uint8 clonePy= (Uint8)clonePlatform.y;
+                clonePy+=128;
+                clonePlatform.y=(float)clonePy;
+                clonePlatform.hitBox.y=clonePlatform.y;
+                SDL_FRect CloneDestFrect;
+                CloneDestFrect.h=(float)clonePlatform.h;
+                CloneDestFrect.w=(float)clonePlatform.w;
+                CloneDestFrect.x=(float)(clonePlatform.x)-RcameraPos;
+                CloneDestFrect.y=(float)(clonePlatform.y);
+                CloneDestFrect=FRectToFlooredFRect(CloneDestFrect);
+                SDL_RenderTextureRotated(renderer,texture,&selectFrect,&CloneDestFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+            }
             bool success = SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){
                 SDL_Log("%s",SDL_GetError());
