@@ -152,8 +152,23 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 CloneDestFrect.x=(float)(clonePlatform.x)-RcameraPos;
                 CloneDestFrect.y=(float)(clonePlatform.y);
                 CloneDestFrect=FRectToFlooredFRect(CloneDestFrect);
-                SDL_RenderTextureRotated(renderer,texture,&selectFrect,&CloneDestFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+                int PlatYindex=((int)clonePlatform.y)/16;
+                int PlatXindex=((int)clonePlatform.x+4)/16;
+                if(PlatYindex>=0&&PlatYindex<15){
+                    if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
+                        SDL_RenderTextureRotated(renderer,texture,&selectFrect,&CloneDestFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+                    }
+                }
+                    PlatYindex=((int)gameState.enemyList[i].y)/16;
+                    PlatXindex=((int)gameState.enemyList[i].x+4)/16;
+                    if(PlatYindex>=0&&PlatYindex<15){
+                        if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
+                            SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
+                        }
+                    }
+                    continue;
             }
+
             bool success = SDL_RenderTextureRotated(renderer,texture,&selectFrect,&destFrect,angle,&center,(SDL_FlipMode)gameState.enemyList[i].mirrored);
             if(!success){
                 SDL_Log("%s",SDL_GetError());

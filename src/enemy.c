@@ -407,7 +407,7 @@ void RailPlatformAI(Player *mario,int i){
         platform->hitBox.y=0;
     }
         platform->y+=platform->ySpeed;
-        platform->hitBox.y+=platform->ySpeed;
+        platform->hitBox.y=platform->y;
         if(mario->groundPlatform==i){
             mario->y+=platform->ySpeed;
         }

@@ -536,14 +536,28 @@ void platformCheck(Player *mario){
                 clonePlatform.y=(float)clonePy;
                 clonePlatform.hitBox.y=clonePlatform.y;
 
-                dontCheckOther = checkPlat(mario,&clonePlatform,i);
+                int PlatYindex=((int)clonePlatform.y)/16;
+                int PlatXindex=((int)clonePlatform.x+4)/16;
+                if(PlatYindex>=0&&PlatYindex<15){
+                    SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
+                    if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
+                    dontCheckOther = checkPlat(mario,&clonePlatform,i);
+                    }  
+                }
 
                 if(dontCheckOther==true){
                 //checkPlat(mario,platform,i);
                 //mario->groundPlatform=i;
                 //mario->grounded=true;
                 }else if(dontCheckOther==false){
-                dontCheckOther=checkPlat(mario,platform,i);
+                    PlatYindex=((int)platform->y)/16;
+                    PlatXindex=((int)platform->x+4)/16;
+                    if(PlatYindex>=0&&PlatYindex<15){
+                        SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
+                        if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
+                            dontCheckOther=checkPlat(mario,platform,i);
+                        }
+                    }
                 }
                 /*if(dontCheckOther==true){
                 mario->groundPlatform=i;

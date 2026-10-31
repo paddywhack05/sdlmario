@@ -197,14 +197,16 @@ for(int i = 0;i<rows;i++){
         if(j==4||j==5||j==6){
         //newMap[i][j]=pLevelTiles[0];   
         }
-        if(i==2&&j==2){
-            newMap[i][j]=pLevelTiles[PULLEYLEFT];
+        if(i>1&&j==2){
+            //newMap[i][j]=pLevelTiles[PULLEYLEFT];
+            newMap[i][j]=pLevelTiles[PULLEYROPE];
         }
-        if(i==2&&j==8){
-            newMap[i][j]=pLevelTiles[PULLEYRIGHT];
+        if(i>1&&j==8){
+            //newMap[i][j]=pLevelTiles[PULLEYRIGHT];
+            newMap[i][j]=pLevelTiles[PULLEYROPE];
         }
         if((j>2&&j<8)&&i==2){
-        newMap[i][j]=pLevelTiles[PULLEYMIDDLE]; 
+        //newMap[i][j]=pLevelTiles[PULLEYMIDDLE]; 
         }
         /*
         if(i==8&&j==5){
