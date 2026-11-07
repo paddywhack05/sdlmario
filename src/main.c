@@ -72,7 +72,7 @@ int main(int argc, char* argv[]){
 
     //marioPowerUp(&mario);
     marioPowerUp(&mario);
-    marioSetStarPower(&mario);
+    //marioSetStarPower(&mario);
     //marioSetStarPower(&mario);
     bool spinLock=false;
     while (running) {

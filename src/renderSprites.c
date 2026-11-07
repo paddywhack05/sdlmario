@@ -96,6 +96,8 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                     
                 case GREENKOOPA:
                     //same as piranha
+                case GREENPARATROOPAJUMP:
+                    //also same
                 case PIRANHAPLANT:
                     if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
                         selectFrect.y+=32*UNDERWORLD;
@@ -175,7 +177,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             }
             drawColor(renderer,greenColor);
         if(gameState.enemyList[i].id){
-            //SDL_RenderRect(renderer,&hitbox);
+            SDL_RenderRect(renderer,&hitbox);
             if(!SDL_RenderPoint(renderer,(float)((gameState.enemyList[i].x+(gameState.enemyList[i].w/2))-RcameraPos),(float)(gameState.enemyList[i].y+gameState.enemyList[i].h))){
                 SDL_Log("failure");
             }

@@ -48,7 +48,10 @@ void loadEnemyMap(){
         if(i==5&&j==8){
             newEnemyMap[i][j]=SMALLRAILPLATFORMD;
         }
-/*
+        if(i==9&&j==23){
+            newEnemyMap[i][j]=GREENPARATROOPAJUMP;
+        }
+
             if(i==0&&j==5){
             newEnemyMap[i][j]=GOOMBA;        
             }
@@ -71,7 +74,7 @@ void loadEnemyMap(){
             if(i==(height/16)-3&&j==78){
             newEnemyMap[i][j]=REDKOOPA;
             }
-*/
+
         }
     }
     if(enemyMap!=NULL){
@@ -102,7 +105,7 @@ for(int i = 0;i<rows;i++){
         if((i == height / 16 - 4 && j==35 )|| (i == height / 16 - 4 &&j==37 )|| (i == height / 16 - 4 &&j==40) || (i == height / 16 - 4 &&j==41)){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
-        if(i == height / 16 - 3 &&j==12){
+        if((i <= height / 16 - 3&&i>=7) &&j==12){
         newMap[i][j]=pLevelTiles[GROUNDBLOCK];
         }
 //Cloud

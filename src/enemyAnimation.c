@@ -49,14 +49,14 @@ void updateKoopa(int i){
                     gameState.enemyList[i].state=ALIVE;
                     gameState.enemyList[i].xSpeed=(0.5)*gameState.enemyList[i].direction;
                     gameState.enemyList[i].frames=0;
-                    if(goombaUpdate==8){
+                    //if(goombaUpdate==8){
                     //gameState.enemyList[i].mirrored = mirrored;
                     if(mirrored==true){
                     gameState.enemyList[i].selectFrect.x=112;
                     }else{
                     gameState.enemyList[i].selectFrect.x=96;
                     }
-                    }
+                    //}
                 }
             }
         }else if(goombaUpdate==8){
@@ -163,6 +163,9 @@ void updateEnemy(){
         }
         if(gameState.enemyList[i].id==PIRANHAPLANT){
         updateWalkCycle(i,192);//maybe no the best function name
+        }
+        if(gameState.enemyList[i].id==GREENPARATROOPAJUMP){
+            updateWalkCycle(i,128);
         }
     }
 

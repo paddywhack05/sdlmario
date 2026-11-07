@@ -114,6 +114,14 @@ void stompEnemy(Player *mario,int index){
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
     }
+    if(gameState.enemyList[index].id==GREENPARATROOPAJUMP){
+
+        mario->ySpeed = -4;
+        gameState.enemyList[index].id=GREENKOOPA;
+        addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
+        gameState.enemyList[index].frames=0;
+    }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
         ShellEnemy* buzzy = (ShellEnemy*)&gameState.enemyList[index];
         mario->ySpeed = -4;
@@ -136,19 +144,22 @@ void marioCollision(Player *mario,int index){
     if(gameState.enemyList[index].id==PIRANHAPLANT){
         marioDamage(mario,index);
     }
-    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE){
+    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE||gameState.enemyList[index].id==GREENPARATROOPAJUMP){
         SDL_Log("enemy intersect");
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
+
             SDL_Log("mario damage");
             //if(!(gameState.enemyList[index].state==SLIDING&&gameState.enemyList[index].frames)){
-            marioDamage(mario,index);
+            //if(gameState.enemyList[index].id!=GREENKOOPA||gameState.enemyList[index].frames==0){
+                marioDamage(mario,index);
+            //}
            // return;
             //}
 
         }
-        if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
-        gameState.enemyList[index].frames--;
-        }
+        /*if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
+        gameState.enemyList[index].frames--;this is not called every frame its dumb i need a diff way to make mario not get hurt after stomping paratroopa or shell like a variable
+        }*/
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING&&!(gameState.enemyList[index].frames)){
             marioDamage(mario,index);
             return;
@@ -501,6 +512,9 @@ void DropPlatformAi(Player *mario,int i){
         platform->ySpeed=0;
     }
 }
+void paratroopaJumpAI(int i){
+    
+}
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         //SDL_Log("enemy id %d",gameState.enemyList[i].id);
@@ -509,6 +523,7 @@ void moveEnemy(Player *mario){
         }
         if(gameState.enemyList[i].id==RAILPLATFORM){
             RailPlatformAI(mario,i);
+            continue;
         }
         if(gameState.enemyList[i].id==YPLATFORM){
             YPlatformAI(mario,i);
@@ -520,6 +535,7 @@ void moveEnemy(Player *mario){
         }
         if(gameState.enemyList[i].id==DROPPLATFORM){
             DropPlatformAi(mario,i);
+            continue;
         }
         //enemyCollision(&gameState.enemyList[i]);
         bool doCollision=true;
@@ -560,6 +576,9 @@ void moveEnemy(Player *mario){
         if(gameState.enemyList[i].state==SLIDING){
             slideShellAi(i,doCollision);
         }
+        if(gameState.enemyList[i].id==GREENPARATROOPAJUMP){
+            paratroopaJumpAI(i);
+        }
         if(gameState.enemyList[i].state==ALIVE||gameState.enemyList[i].state==SHELL){
             if(gameState.enemyList[i].id==PIRANHAPLANT){
                 piranahPlantAi(i);
@@ -578,8 +597,8 @@ void moveEnemy(Player *mario){
             gameState.enemyList[i].x+=gameState.enemyList[i].xSpeed;
             gameState.enemyList[i].hitBox.x=gameState.enemyList[i].x+2;
             enemyTileCollision(&gameState.enemyList[i]);
-            gameState.enemyList[i].frames=0;
-            gameState.enemyList[i].frames++;
+            //gameState.enemyList[i].frames=0; i think this is a remnant of a different time in my movement code
+            //gameState.enemyList[i].frames++;
         }
     }
 }
@@ -630,13 +649,13 @@ void enemyGravity(){
 
                     grounded=true;
                     gameState.enemyList[i].ySpeed=0;
-                    if(enemy->id==STAR){
+                    if(enemy->id==STAR||enemy->id==GREENPARATROOPAJUMP){
                         //enemy->grounded=false;
                         grounded=false;
                         enemy->ySpeed=-4;
                     }
                     float offset = enemy->hitBox.y-enemy->y;
-                    if(enemy->id!=STAR){
+                    if(enemy->id!=STAR&&enemy->id!=GREENPARATROOPAJUMP){
                     enemy->y=(enemyTileY*16)-enemy->h+1;
                     enemy->hitBox.y=enemy->y+offset;
                 }

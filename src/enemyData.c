@@ -90,6 +90,34 @@ tile_frect.y=8;
     };
     return enemy;
 }
+Enemy GreenParatroopaJumpInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=16;
+tile_frect.h=24;
+tile_frect.x=128;
+tile_frect.y=8;
+    Enemy enemy ={
+        .id=GREENPARATROOPAJUMP,
+        .layer = FOREGROUND,
+        .xSpeed=-0.5,
+        .ySpeed=-4,//0xFC smb1 does diff with seperate ymf var for decimal
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=16,
+        .h=24,
+        .direction=Enemy_Left,
+
+        .hitBox.h=10,
+        .hitBox.w=12,
+        .hitBox.x=2,
+        .hitBox.y=9,
+    };
+    return enemy;
+}
 Enemy BuzzyBeatleInit(){
     SDL_FRect tile_frect;
 tile_frect.w=16;
@@ -429,6 +457,7 @@ tile_frect.y=64;
 void initEnemyArray(){
 enemyArray[GOOMBA]=GoombaInit();
 enemyArray[GREENKOOPA]=GreenKoopaInit();
+enemyArray[GREENPARATROOPAJUMP]=GreenParatroopaJumpInit();
 enemyArray[REDKOOPA]=RedKoopaInit();
 enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
 enemyArray[PIRANHAPLANT]=PirranahPlantInit();
