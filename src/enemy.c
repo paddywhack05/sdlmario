@@ -690,7 +690,8 @@ void enemyGravity(){
 
         //ahhhh this code is so ass they use different grave values its so annoying and move force isnt exactly like float 
         //! note all these need * subsubpixel and are in hex not decimal MOVEFORCES which are weird fixed point decimals sort of but kinda not i think
-        //hammer:0x10 maxvel 2  ,star/jumpingparatroopa/podoboo/flyincheepcheep/deadbulletbill/deadblooper:0x1c,max vel 3,shells/bowser/deadswimmingcheepcheeps and lifts might be 0x0f idk max 2,
+        //hammer:0x10 maxvel 2  ,star/jumpingparatroopa/podoboo/deadflyincheepcheep/deadbulletbill/deadblooper:0x1c max vel 3,
+        //shells/bowser/deadswimmingcheepcheeps and lifts might be 0x0f idk max 2,
         //drop plat 0x7f max 2, normal enemies 0x3d max 3, spinyeggs/fallingplat 0x20 max 3,
         //importan routines SetMdMax SetHiMax ImposeGravity you follow them you find the numbers
         //gameState.enemyList[i].ySpeed+=28*subsubpixel;//0.1875; //pixels//0.4375;
