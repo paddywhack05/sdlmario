@@ -566,7 +566,9 @@ void animateFragments(){
         }
         gameState.fragmentList[i].x+=gameState.fragmentList[i].xSpeed;
         gameState.fragmentList[i].y+=gameState.fragmentList[i].ySpeed;
-        gameState.fragmentList[i].ySpeed+=0.1875;
+        //80 or 0x50 might be it for bricks and fire balls and 3 is max yvel
+        gameState.fragmentList[i].ySpeed+=80*subsubpixel;
+        //gameState.fragmentList[i].ySpeed+=0.1875;
         gameState.fragmentList[i].frames++;
         //0.1875
     }

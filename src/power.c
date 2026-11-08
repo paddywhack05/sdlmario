@@ -68,10 +68,12 @@ void FireBallAi(){
         }
         gameState.fireBalls[i].x+=gameState.fireBalls[i].xSpeed;
         gameState.fireBalls[i].y+=gameState.fireBalls[i].ySpeed;
-        if(gameState.fireBalls[i].ySpeed<4){
-            gameState.fireBalls[i].ySpeed+=0.5;
+        if(gameState.fireBalls[i].ySpeed<3){
+            //0x50 or 80*subsubpixel is in asm max is 3
+            //gameState.fireBalls[i].ySpeed+=0.5;
+            gameState.fireBalls[i].ySpeed+=80*subsubpixel;
         }else{
-            gameState.fireBalls[i].ySpeed=4;
+            gameState.fireBalls[i].ySpeed=3;
         }
     }
     fireBallCollision();
@@ -105,7 +107,7 @@ void fireBallCollision(){
                     return;
                 }
                 SDL_Log("good x");
-                fireball->ySpeed=-4;
+                fireball->ySpeed=-3;//probably since 3 is max speed
                 return;
             }
         }

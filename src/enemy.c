@@ -118,9 +118,13 @@ void stompEnemy(Player *mario,int index){
 
         mario->ySpeed = -4;
         gameState.enemyList[index].id=GREENKOOPA;
+        gameState.enemyList[index].direction= (gameState.enemyList[index].direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
+        gameState.enemyList[index].xSpeed=-gameState.enemyList[index].xSpeed;
+            score=gameState.scoreCombo+2;//might always give 400 to hard to find out does not increment score couner im sure
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
         mario->score+=scoreArray[score];
         gameState.enemyList[index].frames=0;
+        return;//no inc
     }
     if(gameState.enemyList[index].id==BUZZYBEATLE){
         ShellEnemy* buzzy = (ShellEnemy*)&gameState.enemyList[index];
@@ -652,7 +656,7 @@ void enemyGravity(){
                     if(enemy->id==STAR||enemy->id==GREENPARATROOPAJUMP){
                         //enemy->grounded=false;
                         grounded=false;
-                        enemy->ySpeed=-4;
+                        enemy->ySpeed=-3;
                     }
                     float offset = enemy->hitBox.y-enemy->y;
                     if(enemy->id!=STAR&&enemy->id!=GREENPARATROOPAJUMP){
@@ -670,11 +674,27 @@ void enemyGravity(){
         SDL_Log("not grounded %d",i);
         gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
         gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
-        if(gameState.enemyList[i].ySpeed>=4){
-            gameState.enemyList[i].ySpeed=4;
+        //major issue here diff values for diff enemies
+
+        //this is set hi max impose grav in asm used for most
+        if(gameState.enemyList[i].ySpeed>=3){
+            gameState.enemyList[i].ySpeed=3;
+            continue;//maybe no continue and maybe keep decimal instead of reseting
+        }
+
+        if(gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==GREENPARATROOPAJUMP){
+            gameState.enemyList[i].ySpeed+=28*subsubpixel;
             continue;
         }
-        gameState.enemyList[i].ySpeed+=0.1875; //pixels//0.4375;
+        //if(gameState.enemyList[i].ySpeed>=4){
+
+        //ahhhh this code is so ass they use different grave values its so annoying and move force isnt exactly like float 
+        //! note all these need * subsubpixel and are in hex not decimal MOVEFORCES which are weird fixed point decimals sort of but kinda not i think
+        //hammer:0x10 maxvel 2  ,star/jumpingparatroopa/podoboo/flyincheepcheep/deadbulletbill/deadblooper:0x1c,max vel 3,shells/bowser/deadswimmingcheepcheeps and lifts might be 0x0f idk max 2,
+        //drop plat 0x7f max 2, normal enemies 0x3d max 3, spinyeggs/fallingplat 0x20 max 3,
+        //importan routines SetMdMax SetHiMax ImposeGravity you follow them you find the numbers
+        //gameState.enemyList[i].ySpeed+=28*subsubpixel;//0.1875; //pixels//0.4375;
+        gameState.enemyList[i].ySpeed+=0x3d * subsubpixel;//standard enemygrav
     }
     }
 
