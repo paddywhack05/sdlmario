@@ -1,0 +1,213 @@
+#include "../include/game.h"
+#include "../include/animation.h"
+#include "../include/camera.h"
+#include "../include/collision.h"
+#include "../include/power.h"
+#include "../include/waterMovement.h"
+#include"../include/marioMovement.h"
+#include "../include/constants.h"
+   float swimSpeed = 1;
+    void waterSpeedCheck(Player *mario);
+    void waterFriction(Player *mario);
+    void waterGravity(Player *mario);
+void waterInput(Player *mario,const bool *state){
+    float speedAdded=0;
+    int inputScancode=0;
+   static bool backspaceHeld=false;
+    if(gameState.inMenu){
+        if(state[SDL_SCANCODE_BACKSPACE]){
+            if(backspaceHeld==false){
+            gameState.menuMode=(gameState.menuMode==LEVELEDITOR) ? ONEPLAYER : gameState.menuMode+1;
+        }
+            backspaceHeld=true;
+        }else{
+            backspaceHeld=false;
+        }
+        goto SkipInput;
+    }
+    if(mario->grounded){
+    
+        //runstate=WALKING;
+        //runSpeed=1.5;
+    }
+        if(state[SDL_SCANCODE_S] == true){
+
+            if(!mario->crouched&&!mario->grounded){
+                        //mario->crouched=true;
+            }else if(mario->isBig){
+                mario->crouched=true;
+            }else{
+                mario->crouched=false;
+            }
+        }else{
+        if(mario->grounded){
+            mario->crouched=false;
+        }
+        //mario->crouched=false;
+    }
+    if(state[SDL_SCANCODE_D] == true){
+        if(mario->crouched&&mario->grounded){
+            mario->crouched=false;
+            waterFriction(mario);
+        }else{
+            if(mario->xSpeed<0){
+            speedAdded+=subsubpixel*24/*subpixel*/;
+            mario->xSpeed+=subsubpixel*24/*subpixel*/;
+            //friction(mario);
+        }else{
+            speedAdded+=subsubpixel*12;
+            mario->xSpeed+=subsubpixel*12;
+        }
+        }
+        //mario->x = mario->x-cameraPos;
+        inputScancode = SDL_SCANCODE_D;
+        
+    }
+    if(state[SDL_SCANCODE_A] == true){
+        if(mario->crouched&&mario->grounded){
+        
+            mario->crouched=false;
+            waterFriction(mario);
+        }else{
+          //  speedAdded-=subsubpixel*12;
+          //  mario->xSpeed-=subsubpixel*12;
+        if(mario->xSpeed>0){
+            speedAdded-=subsubpixel*24;
+            mario->xSpeed-=subsubpixel*24;
+            //friction(mario);
+        }else{
+            speedAdded-=subsubpixel*12;
+            mario->xSpeed-=subsubpixel*12;
+        }
+        }
+        //mario->xSpeed-=subpixel*3;
+        if(inputScancode==SDL_SCANCODE_D){
+            inputScancode=LplusR;
+        }else{
+            inputScancode=SDL_SCANCODE_A;
+        }
+    }
+    if(state[SDL_SCANCODE_W] == true){
+        if(mario->grounded){
+            mario->crouched=false;
+        }
+        //mario->animationState=IDLE;
+    }
+    static bool swimPressed=false;
+    if(state[SDL_SCANCODE_SPACE] == true){
+        if(!swimPressed){
+        mario->ySpeed=-2.5;
+        swimPressed=true;
+        mario->grounded=false;
+        }
+    }else{
+        swimPressed=false;
+    }
+    static bool firePressed=false;
+    if(state[SDL_SCANCODE_E]==true&&mario->hasFire){
+        if(!firePressed&&!mario->crouched){
+            bool success = spawnFireBall(mario);
+            if(success){
+                throwingAnimation();
+            }
+            firePressed=true;
+        }
+    }else{
+        firePressed=false;
+    }
+    /*    if(mario->x>=width/2&&mario->xSpeed>0){
+        cameraPos+=mario->xSpeed;
+        mario->x -= mario->xSpeed;
+    }else if(mario->x>=width/3&&mario->xSpeed>0){
+        //cameraPos+=mario->xSpeed/2;
+    }*/
+   static bool nineHeld=false;
+   if(state[SDL_SCANCODE_9]==true){
+    if(!nineHeld){
+    static bool levelswitch=true;
+    if(levelswitch){
+        loadLevel(1,1);
+        levelswitch = false;
+    }
+    else{
+        loadmap();
+        levelswitch = true;
+    }
+    nineHeld=true;
+    }
+   }else{
+    nineHeld=false;
+   }
+    acclerate(mario);
+   SkipInput:
+    updateMapOffSet();
+   if(!cameraLock){
+        if(mario->x>=width/2&&mario->xSpeed>0){
+        cameraPos+=mario->xSpeed;
+        RcameraPos=SDL_floor(cameraPos);
+        mario->x -= mario->xSpeed;
+    }else if(mario->x>=width/3&&mario->xSpeed>0){
+        cameraPos+=mario->xSpeed/2;
+        RcameraPos=SDL_floor(cameraPos);
+        mario->x -= mario->xSpeed/2;
+    }
+   }else {
+    cameraLock--;
+   }
+   if(!inputScancode){
+    waterFriction(mario);
+   }
+   waterSpeedCheck(mario);
+       waterGravity(mario);
+    updateMapOffSet();
+    SDL_Log("mariois ground %d",mario->grounded);
+    //changeMarioAnimationState(mario,inputScancode,jumping,runstate);
+
+}
+
+void waterFriction(Player *mario){
+    if(!mario->grounded){
+        return;
+    }else{
+
+    }
+    if(mario->xSpeed>0){
+        mario->xSpeed-=subpixel;
+        mario->xSpeed = (mario->xSpeed <= 0) ? 0 : mario->xSpeed;
+    }else if(mario->xSpeed!=0){
+        mario->xSpeed+=subpixel;
+        mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
+    }
+}
+void waterSpeedCheck(Player *mario){
+    
+    if(mario->grounded){
+        if(mario->xSpeed>swimSpeed){
+            mario->xSpeed = swimSpeed;
+        }
+        if(mario->xSpeed<-swimSpeed){
+            mario->xSpeed = -swimSpeed;        
+        }
+    }else{
+        if(mario->xSpeed>1.5){
+            mario->xSpeed=1.5;
+        }
+        if(mario->xSpeed<-1.5){
+            mario->xSpeed=-1.5;
+        }
+    }
+}
+void waterGravity(Player *mario){
+    SDL_Log("mario ywatervel %f",mario->ySpeed);
+    if(mario->grounded==false){
+        mario->ySpeed+=40*subsubpixel;
+        SDL_Log("2mario ywatervel %f",mario->ySpeed);
+        if(mario->ySpeed>13*subpixel){
+            mario->ySpeed=13*subpixel;
+        }
+        SDL_Log("3mario ywatervel %f",mario->ySpeed);
+    }else if(mario->ySpeed>0.0){
+        mario->ySpeed=0;
+    }
+    applyYVelocity(mario);
+}

@@ -539,7 +539,7 @@ void platformCheck(Player *mario){
                 int PlatYindex=((int)clonePlatform.y)/16;
                 int PlatXindex=((int)clonePlatform.x+4)/16;
                 if(PlatYindex>=0&&PlatYindex<15){
-                    SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
+                    //SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
                     if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
                     dontCheckOther = checkPlat(mario,&clonePlatform,i);
                     }  
@@ -553,7 +553,7 @@ void platformCheck(Player *mario){
                     PlatYindex=((int)platform->y)/16;
                     PlatXindex=((int)platform->x+4)/16;
                     if(PlatYindex>=0&&PlatYindex<15){
-                        SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
+                        //SDL_Log("match %d %d",tileMap[PlatYindex][PlatXindex].tile_type,PULLEYROPE);
                         if(tileMap[PlatYindex][PlatXindex].tile_type==PULLEYROPE){
                             dontCheckOther=checkPlat(mario,platform,i);
                         }

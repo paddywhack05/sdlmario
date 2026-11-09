@@ -671,7 +671,7 @@ void enemyGravity(){
     }
     if(grounded==false){
         gravgoto:
-        SDL_Log("not grounded %d",i);
+        //SDL_Log("not grounded %d",i);
         gameState.enemyList[i].y+=gameState.enemyList[i].ySpeed;
         gameState.enemyList[i].hitBox.y+=gameState.enemyList[i].ySpeed;
         //major issue here diff values for diff enemies

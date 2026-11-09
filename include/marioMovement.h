@@ -8,6 +8,7 @@ void acclerate(Player *mario);
 void friction(Player *mario);
 void speedCheck(Player *mario);
 void cancelJump();
+void applyYVelocity(Player *mario);
 enum runState{
     WALKING,
     RUNNING,

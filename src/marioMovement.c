@@ -6,6 +6,7 @@
 #include "../include/collision.h"
 #include "../include/power.h"
 #include "../include/level.h"
+#include "../include/waterMovement.h"
 void jump(Player *mario,int framesHeld);
 void gravity(Player *mario);
 void positionCheck(Player *mario);
@@ -19,6 +20,10 @@ void positionCheck(Player *mario);
 void manageInput(Player *mario,const bool *state){
     //const bool *state = SDL_GetKeyboardState(NULL);
    // bool isInput=false;
+   if(gameState.levelPallete==UNDERWATER){
+        waterInput(mario,state);
+        return;
+   }
     float speedAdded=0;
     int inputScancode=0;
    static bool backspaceHeld=false;
@@ -76,7 +81,7 @@ void manageInput(Player *mario,const bool *state){
         inputScancode = SDL_SCANCODE_D;
         
     }else{
-        cameraLock=0;
+        //cameraLock=0; idk why i put this
     }
     if(state[SDL_SCANCODE_A] == true){
         if(mario->crouched&&mario->grounded){
