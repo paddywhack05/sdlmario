@@ -200,6 +200,7 @@ typedef struct
     float y;
     float xSpeed;
     float ySpeed;
+    int subXSpeed;
     bool mirrored;
     bool isBig;
     bool hasFire;

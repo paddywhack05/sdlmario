@@ -138,7 +138,7 @@ void waterInput(Player *mario,const bool *state){
    }else{
     nineHeld=false;
    }
-    acclerate(mario);
+    ApplyXSpeed(mario);
    SkipInput:
     updateMapOffSet();
    if(!cameraLock){
