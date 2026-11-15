@@ -43,6 +43,7 @@ int main(int argc, char* argv[]){
         .hasFire=false,
         .grounded=false,
         .crouched=false,
+        .gravityIndex=-1,
     };
 
     SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS);
@@ -150,6 +151,7 @@ void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_
         if(!gameState.gamePause){
         //collisionCheck(&mario);
         manageInput(mario,keyboardState);
+        SDL_Log("%f",gameState.marioGravity);
         collisionCheck(mario);
         readEnemyData();
         enemyAI(mario);//:( seperate from mario for so long

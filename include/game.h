@@ -1,7 +1,6 @@
 
 #ifndef GAME_H_
 #define GAME_H_
-#define subpixel 0.0625
 #include<SDL3/SDL.h>
 #include "level.h"
 extern SDL_FRect baseMarioSprite;
@@ -201,6 +200,7 @@ typedef struct
     float xSpeed;
     float ySpeed;
     int subXSpeed;
+    int gravityIndex;
     bool mirrored;
     bool isBig;
     bool hasFire;
@@ -210,6 +210,12 @@ typedef struct
     int groundPlatform;
     bool crouched;
 }Player;
+typedef struct
+{
+    float JumpGravity;
+    float FallGravity;
+}GravityValues;
+
 typedef struct
 {
     bool playerPause;
@@ -231,7 +237,9 @@ typedef struct
     int shellScoreCombo;
     int scoreCombo;
     int menuMode;
+    float marioGravity;
     SDL_Color backgroundColor;
+    GravityValues gravityArray[6];
     Enemy enemyList[6];
     tempSprite tempSprites[3];
     brickFragments fragmentList[8];

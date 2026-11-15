@@ -11,6 +11,7 @@ void jump(Player *mario,int framesHeld);
 void gravity(Player *mario,const bool*state);
 void applyAcceleration(Player *mario,bool moveLeft);
 void positionCheck(Player *mario);
+int getGravityIndex(Player *mario);
    int framesJumpHeld=0;
    bool canincrease=false;
    bool jumping=false;
@@ -145,6 +146,7 @@ SDL_Log("mario x speed %f",mario->xSpeed);
         //mario->animationState=IDLE;
     }
     if(state[SDL_SCANCODE_SPACE] == true){
+        speedCheck(mario);//needed to get the right speed for gravity
         if(!jumpExpired){
             if(mario->grounded==true&&framesJumpHeld==0){
             framesJumpHeld++;
@@ -198,8 +200,8 @@ SDL_Log("mario x speed %f",mario->xSpeed);
    }
    SkipInput:
     updateMapOffSet();
-    gravity(mario,state);
     speedCheck(mario);
+    gravity(mario,state);
     ApplyXSpeed(mario);
    if(mario->grounded==true&&framesJumpHeld!=1){
     jumping=false;
@@ -277,10 +279,7 @@ void jump(Player *mario,int framesHeld){
        // mario->ySpeed=-5;//-4 walking / 5for running jumps
         jumping=true;
         mario->grounded=false;
-        //applyYVelocity(mario);
-    }else if(mario->grounded==false&&framesHeld>1&&framesHeld<20){
-        //mario->ySpeed-=0.125;
-        jumping=true;
+        mario->gravityIndex = getGravityIndex(mario);
         //applyYVelocity(mario);
     }
    // speedCheck(mario);
@@ -292,24 +291,9 @@ void cancelJump(){
     canincrease=false;
     jumpExpired=true;
 }
-float getJumpGravity(Player *mario){
-    float gravity=0;
-    //jump 0 = 32*subsubpixel
-    //jump 1 = 32*subsubpixel
-    //jump 2 = 30*subsubpixel
-    //jump 3 = 40*subsubpixel
-    //jump 4 = 40*subsubpixel
-    if(mario->xSpeed<15*subpixel){
-        gravity = 32*subsubpixel;
-    }else if(mario->xSpeed<=1+8*subpixel){
-        gravity = 30*subsubpixel;
-    }else{
-        gravity = 40*subsubpixel;
-    }
-    return gravity;//walk grav
-}
-float getFallGravity(Player *mario){
-    float gravity=0;
+
+int getGravityIndex(Player *mario){
+    int gravity=0;
     //jump 0 = 112*subsubpixel
     //jump 1 = 112*subsubpixel
     //jump 2 = 96*subsubpixel
@@ -317,19 +301,25 @@ float getFallGravity(Player *mario){
     //jump 4 = 144*subsubpixel
     if(mario->xSpeed<0){
         if(mario->xSpeed>=-(15*subpixel)){
-            gravity = 112*subsubpixel;
+            //gravity = 112*subsubpixel;
+            gravity=0;//1
         }else if(mario->xSpeed>=-(1+(8*subpixel))){
-            gravity=96*subsubpixel;
+            //gravity=96*subsubpixel;
+            gravity=2;
         }else{
-            gravity = 144*subsubpixel;
+            //gravity = 144*subsubpixel;
+            gravity=3;//4
         }
     }else{
     if(mario->xSpeed<=15*subpixel){
-        gravity = 112*subsubpixel;
+        //gravity = 112*subsubpixel;
+        gravity=0;
     }else if(mario->xSpeed<=1+8*subpixel){
-        gravity=96*subsubpixel;
+        //gravity=96*subsubpixel;
+        gravity=2;
     }else{
-        gravity = 144*subsubpixel;
+        //gravity = 144*subsubpixel;
+        gravity=3;
     }
     }
 
@@ -339,13 +329,19 @@ void gravity(Player *mario,const bool *state){
     //SDL_Log("Gravity %f",mario->ySpeed);
     //headHitCheck(mario);
     if(mario->grounded==false){
-        float gravityAmount=0;
-        if(mario->ySpeed<0&&state[SDL_SCANCODE_SPACE]){
-            gravityAmount = getJumpGravity(mario);
+        //float gravityAmount=0;
+        if(mario->ySpeed<0&&state[SDL_SCANCODE_SPACE]&&mario->gravityIndex!=-1){
+            //gameState.marioGravity = getJumpGravity(mario);
+            //gameState.marioGravity = gameState.gravityArray[getGravityIndex(mario)].JumpGravity;
+            gameState.marioGravity = gameState.gravityArray[mario->gravityIndex].JumpGravity;
+        }else if(mario->gravityIndex!=-1){
+            //gameState.marioGravity = getFallGravity(mario);
+            //gameState.marioGravity = gameState.gravityArray[getGravityIndex(mario)].FallGravity;
+            gameState.marioGravity = gameState.gravityArray[mario->gravityIndex].FallGravity;
         }else{
-            gravityAmount = getFallGravity(mario);
+            gameState.marioGravity=40*subsubpixel;
         }
-        mario->ySpeed+=gravityAmount;
+        mario->ySpeed+=gameState.marioGravity;
         //mario->ySpeed+=0.125;
     }else if(mario->ySpeed>0.0){
         mario->ySpeed=0;
