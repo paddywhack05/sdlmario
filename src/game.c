@@ -85,8 +85,8 @@ void initGravityArray(GravityValues *gravArr){
     gravArr[4].JumpGravity=40*subsubpixel;
 
     //swim gravs
-    //gravArr[5]
-    //gravArr[5]
+    gravArr[5].FallGravity=10*subsubpixel;
+    gravArr[5].JumpGravity=13*subsubpixel;//its higher ik its weird you hold space you go lower but its like that in the original
     //gravArr[6]
     //gravArr[6]
 }

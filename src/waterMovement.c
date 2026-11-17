@@ -10,7 +10,9 @@
     void waterSpeedCheck(Player *mario);
     void waterFriction(Player *mario);
     void waterGravity(Player *mario);
+    int waterAcceleration=152;//accel for
 void waterInput(Player *mario,const bool *state){
+    mario->gravityIndex=5;
     float speedAdded=0;
     int inputScancode=0;
    static bool backspaceHeld=false;
@@ -46,20 +48,31 @@ void waterInput(Player *mario,const bool *state){
         //mario->crouched=false;
     }
     if(state[SDL_SCANCODE_D] == true){
+        SDL_Log("mario x speed %f",mario->xSpeed);
         if(mario->crouched&&mario->grounded){
             mario->crouched=false;
             waterFriction(mario);
         }else{
-            if(mario->xSpeed<0){
-            speedAdded+=subsubpixel*24/*subpixel*/;
-            mario->xSpeed+=subsubpixel*24/*subpixel*/;
-            //friction(mario);
+        if(!(mario->mirrored==false&&mario->xSpeed>0)){
+            //speedAdded-=subsubpixel*24;
+            //mario->xSpeed-=subsubpixel*24;
+            SDL_Log("using doublespped a");
+            int doubledAccel = waterAcceleration*2;
+            if(doubledAccel>256){
+                mario->xSpeed+=subpixel;
+                doubledAccel-=256;
+            }
+            mario->subXSpeed += doubledAccel;
+            applyAcceleration(mario,false);
         }else{
-            speedAdded+=subsubpixel*12;
-            mario->xSpeed+=subsubpixel*12;
+            //speedAdded-=subsubpixel*12;
+            //mario->xSpeed-=subsubpixel*12;
+            mario->subXSpeed += waterAcceleration;
+            applyAcceleration(mario,false);
         }
         }
         //mario->x = mario->x-cameraPos;
+        SDL_Log("mario x speed after %f",mario->xSpeed);
         inputScancode = SDL_SCANCODE_D;
         
     }
@@ -69,16 +82,23 @@ void waterInput(Player *mario,const bool *state){
             mario->crouched=false;
             waterFriction(mario);
         }else{
-          //  speedAdded-=subsubpixel*12;
-          //  mario->xSpeed-=subsubpixel*12;
-        if(mario->xSpeed>0){
-            speedAdded-=subsubpixel*24;
-            mario->xSpeed-=subsubpixel*24;
-            //friction(mario);
-        }else{
-            speedAdded-=subsubpixel*12;
-            mario->xSpeed-=subsubpixel*12;
-        }
+            if(!(mario->mirrored==true && mario->xSpeed<0)){
+                //speedAdded-=subsubpixel*24;
+                //mario->xSpeed-=subsubpixel*24;
+                SDL_Log("using doublespped a");
+                int doubledAccel = waterAcceleration*2;
+                if(doubledAccel>256){
+                    mario->xSpeed-=subpixel;
+                    doubledAccel-=256;
+                }
+                mario->subXSpeed += doubledAccel;
+                applyAcceleration(mario,true);
+            }else{
+                //speedAdded-=subsubpixel*12;
+                //mario->xSpeed-=subsubpixel*12;
+                mario->subXSpeed += waterAcceleration;
+                applyAcceleration(mario,true);
+            }
         }
         //mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
@@ -96,7 +116,8 @@ void waterInput(Player *mario,const bool *state){
     static bool swimPressed=false;
     if(state[SDL_SCANCODE_SPACE] == true){
         if(!swimPressed){
-        mario->ySpeed=-2.5;
+        //mario->ySpeed=-2.5;
+        mario->ySpeed=-1.5;
         swimPressed=true;
         mario->grounded=false;
         }
@@ -158,7 +179,8 @@ void waterInput(Player *mario,const bool *state){
     waterFriction(mario);
    }
    waterSpeedCheck(mario);
-       waterGravity(mario);
+       //waterGravity(mario);
+    gravity(mario,state);
     updateMapOffSet();
     SDL_Log("mariois ground %d",mario->grounded);
     //changeMarioAnimationState(mario,inputScancode,jumping,runstate);
@@ -166,17 +188,17 @@ void waterInput(Player *mario,const bool *state){
 }
 
 void waterFriction(Player *mario){
-    if(!mario->grounded){
+    SDL_Log("friction");
+    if(mario->grounded){
         return;
-    }else{
-
     }
-    if(mario->xSpeed>0){
-        mario->xSpeed-=subpixel;
-        mario->xSpeed = (mario->xSpeed <= 0) ? 0 : mario->xSpeed;
-    }else if(mario->xSpeed!=0){
-        mario->xSpeed+=subpixel;
-        mario->xSpeed = (mario->xSpeed >= 0) ? 0 : mario->xSpeed;
+    mario->subXSpeed+=waterAcceleration;
+    if(mario->xSpeed<0){
+        applyAcceleration(mario,false);
+    }else if(mario->xSpeed>0){
+        applyAcceleration(mario,true);
+    }else{
+        mario->xSpeed=0;
     }
 }
 void waterSpeedCheck(Player *mario){
@@ -200,7 +222,7 @@ void waterSpeedCheck(Player *mario){
 void waterGravity(Player *mario){
     SDL_Log("mario ywatervel %f",mario->ySpeed);
     if(mario->grounded==false){
-        mario->ySpeed+=40*subsubpixel;
+        mario->ySpeed+=10*subsubpixel;
         SDL_Log("2mario ywatervel %f",mario->ySpeed);
         if(mario->ySpeed>13*subpixel){
             mario->ySpeed=13*subpixel;
