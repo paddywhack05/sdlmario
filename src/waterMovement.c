@@ -189,7 +189,7 @@ void waterInput(Player *mario,const bool *state){
 
 void waterFriction(Player *mario){
     SDL_Log("friction");
-    if(mario->grounded){
+    if(!mario->grounded){
         return;
     }
     mario->subXSpeed+=waterAcceleration;
