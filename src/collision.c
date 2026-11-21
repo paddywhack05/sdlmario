@@ -33,9 +33,9 @@ void checkMarioFloorPos(Player *mario,int i,SDL_FPoint leftLegPoint,SDL_FPoint r
             mario->y=(marioTileY*16)-RealMarioHeight+1;
             //mario->ySpeed=0;
             mario->grounded=true;
-            if(mario->ySpeed>0){
+            //if(mario->ySpeed>0){
                 mario->ySpeed=0;
-            }
+            //}
             gameState.scoreCombo=0;
             return;
             }
@@ -224,9 +224,9 @@ bool platformGroundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightL
             //mario->ySpeed=0;
             mario->grounded=true;
             mario->groundPlatform=i;
-            if(mario->ySpeed>0){
+            //if(mario->ySpeed>0){
                 mario->ySpeed=0;
-            }
+            //}
             gameState.scoreCombo=0;
             return true;
             }
@@ -506,7 +506,9 @@ bool checkPlat(Player *mario,Enemy *platform,int i){
     int pointArrSize = setPoints(mario);
     bool wasGrounded=false;
     if(pointArrSize==5){
+        if(mario->ySpeed>=0){
         wasGrounded = platformGroundCheck(mario,pointArray[3],pointArray[4],platform,i);
+        }
         pointArrSize = setPoints(mario);
         platformHeadHitCheck(mario,pointArray[0],platform,i);
 
@@ -514,7 +516,9 @@ bool checkPlat(Player *mario,Enemy *platform,int i){
         platformBumpCheck(mario,platform,i);
     }else{
             //big mario
-        wasGrounded = platformGroundCheck(mario,pointArray[5],pointArray[6],platform,i);
+            if(mario->ySpeed>=0){
+                wasGrounded = platformGroundCheck(mario,pointArray[5],pointArray[6],platform,i);
+            }
         pointArrSize = setPoints(mario);
         platformHeadHitCheck(mario,pointArray[0],platform,i);
         pointArrSize = setPoints(mario);
@@ -578,7 +582,9 @@ void collisionCheck(Player *mario){
     int pointArrSize = setPoints(mario);
 
     if(pointArrSize==5){
-    groundCheck(mario,pointArray[3],pointArray[4]);
+        if(mario->ySpeed>=0){
+        groundCheck(mario,pointArray[3],pointArray[4]);
+        }
     pointArrSize = setPoints(mario);
     //platformGroundCheck(mario,pointArray[3],pointArray[4]);
     pointArrSize = setPoints(mario);
@@ -587,7 +593,9 @@ void collisionCheck(Player *mario){
     bumpCheck(mario,pointArray[1],pointArray[2]);
     }else{
         //big mario
+    if(mario->ySpeed>=0){
     groundCheck(mario,pointArray[5],pointArray[6]);
+    }
     pointArrSize = setPoints(mario);
     //platformGroundCheck(mario,pointArray[5],pointArray[6]);
     pointArrSize = setPoints(mario);

@@ -29,6 +29,7 @@ void marioDamage(Player *mario,int enemyIndex){
     }
     if(mario->isBig){
         mario->isBig=false;
+        mario->crouched=false;
         mario->w=16;
         mario->h=16;
         mario->y+=mario->h;
