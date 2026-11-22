@@ -85,6 +85,71 @@ void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState
         return;
     }
 }
+Uint8 swimFrame=0;
+bool footState=false;
+Uint8 swimStroke=40;
+void marioSwimAnimation(Player *mario,const bool *state){
+
+    //if((state[SDL_SCANCODE_D]&&mario->xSpeed<0)||(state[SDL_SCANCODE_A]&&mario->xSpeed>0)){
+        if(state[SDL_SCANCODE_D]){
+            mario->mirrored=false;
+        }else if(state[SDL_SCANCODE_A]){
+            mario->mirrored=true;
+        }
+        //mario->animationState=SWIM1;
+        if(swimStroke==0&&state[SDL_SCANCODE_SPACE]){
+            mario->animationState=SWIM1;
+            swimStroke=37;
+        }
+        if(swimStroke){
+            if(swimStroke==37){
+                mario->animationState=SWIM1;
+                goto skip;
+            }
+            if(mario->animationState<=SWIM2){
+                if(!(swimStroke%6)){
+                mario->animationState=SWIM3;
+                }
+            }
+            else if(mario->animationState>=SWIM2&&mario->animationState<SWIM5){
+                if(!(swimStroke%6)){
+                    mario->animationState=SWIM5;
+                }
+            }else{
+            if(!(swimStroke%6)){
+                mario->animationState=SWIM1;
+            }
+            }
+            skip:
+            swimStroke--;
+            //swimFrame++;
+            //return;
+        }else{
+            //int tempState=mario->animationState-SWIM1;
+            
+
+        }
+        if(mario->animationState>=SWIM1&&mario->animationState<=SWIM6){
+            if(swimFrame%4==0){
+                footState=!footState;
+                int animIndex=mario->animationState-SWIM1;
+                if(animIndex%2){
+                    mario->animationState--;
+                }else{
+                    if(!(!mario->isBig&&mario->animationState==SWIM5)){
+                    mario->animationState++;
+                    }
+                }
+            }
+            
+        }else{
+            mario->animationState=SWIM1;
+        }
+        swimFrame++;
+        //runFrame=0;
+        //return;
+    //}
+}
 int powerUpTimer=0;
 void AddFreezeAnimation(){
     powerUpTimer=48;

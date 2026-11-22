@@ -11,6 +11,15 @@ enum marioAnimation{
     DIENG,
     CROUCHED=6,
     THROWING,
+    CLIMB1=7,
+    CLIMB2,
+    SWIM1,
+    SWIM2,
+    SWIM3,
+    SWIM4,
+    SWIM5,
+    SWIM6,
+
 };
 enum coinAnimation{
     FLASHDEFAULT,
@@ -28,6 +37,9 @@ int getFlashOffset();
 int getFlashState();
 void updateFlashState();
 void changeMarioAnimationState(Player *mario,int input,bool jumping,int runState);
+
+void marioSwimAnimation(Player *mario,const bool *state);
+
 void AddBlockBounce(meta_tile *bouncyBlock,int y, int x);
 void AddBrickFragments(meta_tile *brickBlock,int y, int x);
 void addCoinAnimation(int x,int y);

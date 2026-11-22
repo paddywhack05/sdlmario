@@ -71,6 +71,7 @@ void waterInput(Player *mario,const bool *state){
             applyAcceleration(mario,false);
         }
         }
+           waterSpeedCheck(mario);
         //mario->x = mario->x-cameraPos;
         SDL_Log("mario x speed after %f",mario->xSpeed);
         inputScancode = SDL_SCANCODE_D;
@@ -100,6 +101,7 @@ void waterInput(Player *mario,const bool *state){
                 applyAcceleration(mario,true);
             }
         }
+           waterSpeedCheck(mario);
         //mario->xSpeed-=subpixel*3;
         if(inputScancode==SDL_SCANCODE_D){
             inputScancode=LplusR;
@@ -178,12 +180,16 @@ void waterInput(Player *mario,const bool *state){
    if(!inputScancode){
     waterFriction(mario);
    }
-   waterSpeedCheck(mario);
+   //waterSpeedCheck(mario);
        //waterGravity(mario);
     gravity(mario,state);
     updateMapOffSet();
     SDL_Log("mariois ground %d",mario->grounded);
-    //changeMarioAnimationState(mario,inputScancode,jumping,runstate);
+    if(mario->grounded){
+    changeMarioAnimationState(mario,inputScancode,false,WALKING);
+    }else{
+        marioSwimAnimation(mario,state);
+    }
 
 }
 

@@ -24,7 +24,8 @@ enum enemyTexture{
     PIRANHAPLANT,
     HAMMERBRO,
     BUZZYBEATLE,
-
+    LAKITU,
+    SPINY,
     PLATFORMSTART,
 
     YPLATFORM,
