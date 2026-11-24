@@ -70,7 +70,7 @@ int main(int argc, char* argv[]){
     loadmap();
     mapToLevelData();
     loadLevel(0,0);
-gameState.levelPallete=UNDERWATER;
+//gameState.levelPallete=UNDERWATER;
     //marioPowerUp(&mario);
     marioPowerUp(&mario);
     //marioSetStarPower(&mario);

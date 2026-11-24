@@ -230,7 +230,7 @@ SDL_Log("mario x speed %f",mario->xSpeed);
 }
 void applyAcceleration(Player *mario,bool moveLeft){
     //mimic overflow
-    if(mario->subXSpeed>256){
+    if(mario->subXSpeed>=256){
         if(moveLeft){
         mario->xSpeed-=subpixel;
         }else{
