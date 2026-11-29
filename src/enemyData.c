@@ -174,6 +174,63 @@ tile_frect.y=8;
     };
     return enemy;
 }
+Enemy LakituInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=16;
+tile_frect.h=24;
+tile_frect.x=416;
+tile_frect.y=8;
+    Enemy enemy ={
+        .id=LAKITU,
+        .layer = BACKGROUND,
+        .xSpeed=0,
+        .ySpeed=0,
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=16,
+        .h=24,
+        .direction=Enemy_Left,
+
+        .hitBox.h=10,
+        .hitBox.w=12,
+        .hitBox.x=2,
+        .hitBox.y=8,
+    };
+    return enemy;
+}
+Enemy SpinyInit(){
+    SDL_FRect tile_frect;
+tile_frect.w=16;
+tile_frect.h=16;
+tile_frect.x=480;
+tile_frect.y=80;
+    Enemy enemy ={
+        .id=SPINY,
+        .layer = FOREGROUND,
+        .state=SHELL,
+        .xSpeed=0.5,
+        .ySpeed=0,
+        .data1=0,
+        .data2=0,
+        .data3=0,
+        .x=0,
+        .y=0,
+        .selectFrect=tile_frect,
+        .w=16,
+        .h=16,
+        .direction=Enemy_Right,
+
+        .hitBox.h=10,
+        .hitBox.w=12,
+        .hitBox.x=2,
+        .hitBox.y=4,
+    };
+    return enemy;
+}   
 Enemy YPlatformDInit(){
     SDL_FRect tile_frect;
 tile_frect.w=48;//this cant use the enemy texture it needs like powerup one but no offset unlike powerups
@@ -461,7 +518,8 @@ enemyArray[GREENPARATROOPAJUMP]=GreenParatroopaJumpInit();
 enemyArray[REDKOOPA]=RedKoopaInit();
 enemyArray[BUZZYBEATLE]=BuzzyBeatleInit();
 enemyArray[PIRANHAPLANT]=PirranahPlantInit();
-
+enemyArray[LAKITU]=LakituInit();
+enemyArray[SPINY]=SpinyInit();
 //plat
 enemyArray[YPLATFORMD]=YPlatformDInit();
 enemyArray[YPLATFORMU]=YPlatformUInit();

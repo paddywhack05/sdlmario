@@ -114,7 +114,10 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                     }else{
                         goto default_case;
                     }
-                    break;          
+                    break;
+                case SPINY: 
+                case LAKITU:
+                break;   
                 default:
                     default_case:
                     selectFrect.y+=32*gameState.levelPallete;

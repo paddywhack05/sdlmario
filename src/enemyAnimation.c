@@ -103,7 +103,27 @@ void updateBuzzyBeatle(int i){
             gameState.enemyList[i].selectFrect.x=544;//5+gameState.enemyList[i].w*2;
         }
     }
-
+void updateSpiny(int i){//512 for buzzybeate
+    if(gameState.enemyList[i].direction==Enemy_Right){
+        gameState.enemyList[i].mirrored=true;
+    }else{
+        gameState.enemyList[i].mirrored=false;
+    }
+        if(goombaUpdate==8){
+            if(mirrored==true){
+                gameState.enemyList[i].selectFrect.x=480+gameState.enemyList[i].w;
+            }else{
+                gameState.enemyList[i].selectFrect.x=480;
+            }
+        }
+        if(gameState.enemyList[i].state==SHELL){
+            if(mirrored==true){
+                gameState.enemyList[i].selectFrect.x=448+gameState.enemyList[i].w;
+            }else{
+                gameState.enemyList[i].selectFrect.x=448;
+            }
+        }
+    }
 void updateWalkCycle(int i,int startPos){//512 for buzzybeate
     if(gameState.enemyList[i].direction==Enemy_Right){
         gameState.enemyList[i].mirrored=true;
@@ -166,6 +186,9 @@ void updateEnemy(){
         }
         if(gameState.enemyList[i].id==GREENPARATROOPAJUMP){
             updateWalkCycle(i,128);
+        }
+        if(gameState.enemyList[i].id==SPINY){
+            updateSpiny(i);
         }
     }
 

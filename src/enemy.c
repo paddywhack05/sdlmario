@@ -148,6 +148,9 @@ void marioCollision(Player *mario,int index){
     if(gameState.enemyList[index].id==PIRANHAPLANT){
         marioDamage(mario,index);
     }
+    if(gameState.enemyList[index].id==SPINY){
+        marioDamage(mario,index);
+    }
     if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE||gameState.enemyList[index].id==GREENPARATROOPAJUMP){
         SDL_Log("enemy intersect");
         if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
@@ -519,6 +522,14 @@ void DropPlatformAi(Player *mario,int i){
 void paratroopaJumpAI(int i){
     
 }
+void lakituAi(Player *mario,int i){
+    Enemy *lakitu = &gameState.enemyList[i];
+    if((mario->x+RcameraPos)>lakitu->x){
+        lakitu->mirrored=true;
+    }else{
+        lakitu->mirrored=false;
+    }
+}
 void moveEnemy(Player *mario){
     for(int i=0;i<SPECIAL_SLOT+1;i++){
         //SDL_Log("enemy id %d",gameState.enemyList[i].id);
@@ -592,6 +603,9 @@ void moveEnemy(Player *mario){
             enemyCollision(&gameState.enemyList[i]);
             }
         }
+        if(gameState.enemyList[i].id==LAKITU){
+            lakituAi(mario,i);
+        }
         if(gameState.enemyList[i].state==ALIVE/*&& gameState.enemyList[i].frames>=1*/){
             //!will need to replace with function that makes enemy hitboxes
             if(gameState.enemyList[i].id==REDKOOPA/*&&doCollision*/){
@@ -662,7 +676,10 @@ void enemyGravity(){
                     if(enemy->id!=STAR&&enemy->id!=GREENPARATROOPAJUMP){
                     enemy->y=(enemyTileY*16)-enemy->h+1;
                     enemy->hitBox.y=enemy->y+offset;
-                }
+                    }
+                    if(enemy->id==SPINY&&enemy->state==SHELL){
+                        enemy->state=ALIVE;
+                    }
                     //SDL_Log("grounded");
                 }
 
@@ -685,6 +702,10 @@ void enemyGravity(){
         if(gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==GREENPARATROOPAJUMP){
             gameState.enemyList[i].ySpeed+=28*subsubpixel;
             continue;
+        }
+        if(gameState.enemyList[i].id==SPINY&&gameState.enemyList[i].state==SHELL){
+            gameState.enemyList[i].ySpeed+=0x20*subsubpixel;
+            continue; 
         }
         //if(gameState.enemyList[i].ySpeed>=4){
 
