@@ -26,6 +26,7 @@ enum enemyTexture{
     BUZZYBEATLE,
     LAKITU,
     SPINY,
+    PODOBOO,
     PLATFORMSTART,
 
     YPLATFORM,

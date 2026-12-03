@@ -239,6 +239,7 @@ typedef struct
     int menuMode;
     float marioGravity;
     SDL_Color backgroundColor;
+    Uint8 PRNG[7];//56 bit pseudo random bits $07a7 in dis asm
     GravityValues gravityArray[6];
     Enemy enemyList[6];
     tempSprite tempSprites[3];
@@ -266,6 +267,7 @@ extern int scoreArray[11];
 void frameRuleTick();
 void timerTick();
 void InitGameState();
+void UpdatePrng();
 //void incrementCoins(Player *mario);
 //void marioDamage(Player *mario);
 #endif

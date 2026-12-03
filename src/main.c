@@ -142,6 +142,10 @@ int main(int argc, char* argv[]){
 }
 
 void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_Texture *windowTexture,SDL_Window *window){
+    UpdatePrng();
+    for(int i = 0;i<7;i++){
+        SDL_Log("rng%d: %d,",i,gameState.PRNG[i]);
+    }
     if(gameState.playerPause) return;
         SDL_PumpEvents();
         //frameRuleTick();

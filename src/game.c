@@ -116,7 +116,8 @@ void InitGameState(){
     memset((void *)&gameState.tempSprites[0],0,sizeof(tempSprite)*3);
     memset((void *)&gameState.fragmentList[0],0,sizeof(brickFragments)*8);
     memset((void *)&gameState.fireBalls[0],0,sizeof(fireBall)*2);
-
+    memset((void *)&gameState.PRNG[0],0,sizeof(Uint8)*7);
+    gameState.PRNG[0]=0xa5;//seed rng
 
     memset((void *)&scoreArray[0],0,sizeof(int)*11);
     scoreArray[0]=100;
@@ -132,3 +133,33 @@ void InitGameState(){
     scoreArray[9]=8000;    
     scoreArray[10]=0;    
 }
+void UpdatePrng(){
+    //basically a copy of this in dis asm
+    //811b: a2 00        PauseSkip
+    Uint8 x = 0;//x register
+    Uint8 y = 7;//y register
+    Uint8 a;//accumulator register
+    Uint8 page0;
+    bool carry = 0;//carryflag
+    a = gameState.PRNG[0];
+    page0 = a & 0b00000010;//bitwise and
+    a=gameState.PRNG[1];
+    a = a & 0b00000010;//bitwise and
+    a=a^page0;
+    carry=0;
+    if(a!=0){//beq branches past set carry so if 0 skip this basically we invert this
+        carry=true;
+    }
+    //>>//right shift ROR
+    do{
+        bool nextCarry = gameState.PRNG[x] & 0b00000001;//carry is rotated on 6502 right shift moves the value shifted out into the carry this mask does that
+        // The old carry enters at the top and the new carry leaves through the bottom
+        gameState.PRNG[x]=(gameState.PRNG[x]>>1) | (carry<<7);//the or is to get the old carry to the front
+        carry=nextCarry;
+        x++;
+        y--;
+    }while(y!=0);//bne     RotPRandomBit
+
+
+}
+
