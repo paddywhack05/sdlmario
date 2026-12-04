@@ -82,21 +82,21 @@ void fireBallCollision(){
     for(int i = 0;i<gameState.currentFireBallIndex;i++){
     fireBall *fireball = &gameState.fireBalls[i];
     if(fireball->w==16){continue;}
-    //for(){
-
-    //}
-    int fireBallTileX = (int)SDL_floor((fireball->x/ 16.0));
-    int fireBallTileY = (int)SDL_floor((fireball->y) / 16.0);
+    int fireBallTileX; //= (int)SDL_floor((fireball->x/ 16.0));
+    int fireBallTileY; //= (int)SDL_floor((fireball->y) / 16.0);
+        if(fireball->direction==Enemy_Left){
+            fireBallTileX=((int)fireball->x)>>4;
+        }else{
+            fireBallTileX=((int)fireball->x+fireball->w)>>4;
+        }
+        fireBallTileY=((int)fireball->y+(fireball->h/2))>>4;
     //int etx = fireBallTileX*16;
     //int ety = fireBallTileY*16;
-    for(int a =-2;a<2;a++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
-        for(int y = -2;y<2;y++){
 
-        
-    if(fireBallTileY+y>14||fireBallTileY+y<0)continue;
-        if(!tileMap[fireBallTileY+y][fireBallTileX+a].isFloor) continue;
-        int ftx = (fireBallTileX+a)*16;
-        int fty = (fireBallTileY+y)*16;
+    if(fireBallTileY>14||fireBallTileY<0)goto skipCheck;
+        if(tileMap[fireBallTileY][fireBallTileX].isFloor){
+        int ftx = (fireBallTileX)*16;
+        int fty = (fireBallTileY)*16;
         
         if(fireball->x < ftx + 16 && fireball->x + fireball->w > ftx){
             SDL_Log("good x");
@@ -104,15 +104,16 @@ void fireBallCollision(){
                 if(fireball->y>fty+3){
                     AddFireBallExplosion(i);
                     //destroyFireball(i);
-                    return;
+                    //return;
+                    continue;
                 }
                 SDL_Log("good x");
                 fireball->ySpeed=-3;//probably since 3 is max speed
-                return;
+                //return;
             }
         }
     }
-}
+skipCheck:
     for(int j=0;j<SPECIAL_SLOT;j++){
         //if(enemy==&gameState.enemyList[i]) continue;
         if(gameState.enemyList[j].id==FIREFLOWER||gameState.enemyList[j].id==MUSHROOM||gameState.enemyList[j].state==DEAD||(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){
