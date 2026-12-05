@@ -23,7 +23,7 @@ int setPoints(Player *mario){
 
 void checkMarioFloorPos(Player *mario,SDL_FPoint LegPoint/*,SDL_FPoint rightLegPoint*/){
         if((LegPoint.x > (marioTileX)*16 && LegPoint.x < (((marioTileX)*16)+16)) /*|| (rightLegPoint.x > (marioTileX+i)*16 && rightLegPoint.x < (((marioTileX+i)*16)+16))*/){
-            if(mario->y+mario->h < 5+(marioTileY*16)){
+            if(mario->y+mario->h <= 6+(marioTileY*16)){//2 frame standing jump clips if this isnot changed
 
             //SDL_Log("cooliding with da floor");
             int RealMarioHeight=mario->h;
@@ -358,8 +358,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
             int mpy = (mty*16);
             //int numPush=0;
             if(tileMap[mty][mtx].isFloor){
-                if(leftShoulderPoint.x > (float)mpx && leftShoulderPoint.x < (float)mpx + 16 /*|| rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16*/){
-                    if(leftShoulderPoint.y > mpy && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
+                //if(leftShoulderPoint.x > (float)mpx && leftShoulderPoint.x < (float)mpx + 16 /*|| rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16*/){
+                    //if(leftShoulderPoint.y > mpy && leftShoulderPoint.y < mpy + 16/*||rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16*/){
                         SDL_Log("collision x speed:%f",mario->xSpeed);
                         pushOut(mario,0);
                         //mario->x=SDL_flo(mario->x);
@@ -381,8 +381,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                        cameraLock=16;
                        numPush++;
                        return true;
-                    }
-                }
+                    //}
+                //}
             }
                 marioTileX=((int)rightShoulderPoint.x)>>4;
                 marioTileY=((int)rightShoulderPoint.y)>>4;
@@ -395,8 +395,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                 mpx = mtx*16;
                 mpy = (mty*16);
             if(tileMap[mty][mtx].isFloor){
-                if(rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16){
-                    if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
+                //if(rightShoulderPoint.x > mpx && rightShoulderPoint.x < mpx+16){
+                    //if(rightShoulderPoint.y > mpy && rightShoulderPoint.y < mpy + 16){
                         mario->xSpeed=0;
                         SDL_Log("before x %f",mario->x);
                         mario->x=SDL_floor(mario->x);
@@ -405,8 +405,8 @@ bool bumpCheck(Player *mario,SDL_FPoint leftShoulderPoint,SDL_FPoint rightShould
                         cameraLock=16;
                         numPush++;
                         return true;
-                    }
-                }
+                  //  }
+                //}
             }
             if(numPush==2){
                 //mario->x=SDL_floor(mario->x);

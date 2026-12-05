@@ -261,16 +261,22 @@ void DestroyEnemy(int index){
     memset((void *)&gameState.enemyList[index],0,sizeof(Enemy));
 }
 void enemyTileCollision(Enemy *enemy){
-    int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
-    int enemyTileY = (int)SDL_floor((enemy->hitBox.y) / 16.0);
-        for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
-    if(enemyTileY>14||enemyTileY<0)continue;
-        if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
-        int etx = (enemyTileX+i)*16;
-        int ety = (enemyTileY)*16;
+    //int enemyTileX = (int)SDL_floor((enemy->x/ 16.0));
+    //int enemyTileY = (int)SDL_floor((enemy->hitBox.y) / 16.0);
+    if(enemy->w==0)return;
+    int xOffset= (enemy->direction==Enemy_Left) ? 2 : 14;//2 off set if left 14 if right
+    int yOffset=(enemy->h==16) ? 8 :16;
+    int enemyTileX = ((int)(enemy->x)+xOffset)>>4;//divide 16
+    int enemyTileY = ((int)(enemy->y)+yOffset)>>4;//divide 16
+        //for(int i =-2;i<2;i++/*int i =2*enemy->direction; i!=0; i+= (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left*/){
+    if(enemyTileY>14||enemyTileY<0)return;
+        //if(!tileMap[enemyTileY][enemyTileX+i].isFloor) continue;
+        //int etx = (enemyTileX+i)*16;
+        //int ety = (enemyTileY)*16;
 
-        if(enemy->x < etx + 16 && enemy->x + enemy->w > etx){
-            if(enemy->y < ety + 16 && enemy->y + enemy->h > ety){
+        //if(enemy->x < etx + 16 && enemy->x + enemy->w > etx){
+            //if(enemy->y < ety + 16 && enemy->y + enemy->h > ety){
+            if(tileMap[enemyTileY][enemyTileX].isFloor){
                 enemy->xSpeed=-(enemy->xSpeed);
                 enemy->direction = (enemy->direction==Enemy_Left) ? Enemy_Right : Enemy_Left;
                 //enemy->x+=enemy->direction;
@@ -278,8 +284,9 @@ void enemyTileCollision(Enemy *enemy){
                 enemy->frames=0;
                 return;
             }
-        }
-    }
+           //} 
+        //}
+    //}
 }
 void enemyCollision(Enemy *enemy){
     for(int i=0;i<SPECIAL_SLOT;i++){
@@ -583,7 +590,7 @@ void moveEnemy(Player *mario){
             }
         }
         }
-        if(gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP){
+        if((gameState.enemyList[i].id==MUSHROOM||gameState.enemyList[i].id==FIREFLOWER||gameState.enemyList[i].id==STAR||gameState.enemyList[i].id==ONEUP)&&gameState.enemyList[i].state!=DEAD){
             enemyTileCollision(&gameState.enemyList[i]);
             continue;
         }

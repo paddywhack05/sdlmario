@@ -8,9 +8,9 @@ Enemy *pEnemyStructArray=&enemyArray[0];
 Enemy GoombaInit(){
     SDL_FRect tile_frect;
 tile_frect.w=16;
-tile_frect.h=16;
+tile_frect.h=24;
 tile_frect.x=0;
-tile_frect.y=16;
+tile_frect.y=8;
     Enemy enemy ={
         .id=GOOMBA,
         .layer = FOREGROUND,
@@ -23,13 +23,13 @@ tile_frect.y=16;
         .y=0,
         .selectFrect=tile_frect,
         .w=16,
-        .h=16,
+        .h=24,
         .direction=Enemy_Left,
 
         .hitBox.h=10,
         .hitBox.w=12,
         .hitBox.x=2,
-        .hitBox.y=4,
+        .hitBox.y=12,
     };
     return enemy;
 }
@@ -121,9 +121,9 @@ tile_frect.y=8;
 Enemy BuzzyBeatleInit(){
     SDL_FRect tile_frect;
 tile_frect.w=16;
-tile_frect.h=16;
+tile_frect.h=24;
 tile_frect.x=512;
-tile_frect.y=16;
+tile_frect.y=8;
     Enemy enemy ={
         .id=BUZZYBEATLE,
         .layer = FOREGROUND,
@@ -136,13 +136,13 @@ tile_frect.y=16;
         .y=0,
         .selectFrect=tile_frect,
         .w=16,
-        .h=16,
+        .h=24,
         .direction=Enemy_Left,
 
         .hitBox.h=10,
         .hitBox.w=12,
         .hitBox.x=2,
-        .hitBox.y=4,
+        .hitBox.y=12,
     };
     return enemy;
 }
@@ -205,9 +205,9 @@ tile_frect.y=8;
 Enemy SpinyInit(){
     SDL_FRect tile_frect;
 tile_frect.w=16;
-tile_frect.h=16;
+tile_frect.h=24;
 tile_frect.x=480;
-tile_frect.y=80;
+tile_frect.y=72;
     Enemy enemy ={
         .id=SPINY,
         .layer = FOREGROUND,
@@ -221,13 +221,13 @@ tile_frect.y=80;
         .y=0,
         .selectFrect=tile_frect,
         .w=16,
-        .h=16,
+        .h=24,
         .direction=Enemy_Right,
 
         .hitBox.h=10,
         .hitBox.w=12,
         .hitBox.x=2,
-        .hitBox.y=4,
+        .hitBox.y=12,
     };
     return enemy;
 }   
