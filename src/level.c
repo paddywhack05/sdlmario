@@ -67,6 +67,9 @@ void loadEnemyMap(){
             if(i==6&&j==35){
             newEnemyMap[i][j]=GOOMBA;
             }
+            if(i==12&&j==13){
+            newEnemyMap[i][j]=GOOMBA;
+            }
 
             if(i==(height/16)-3&&j==98){
             newEnemyMap[i][j]=BUZZYBEATLE;

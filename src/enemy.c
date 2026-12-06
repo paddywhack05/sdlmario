@@ -56,6 +56,7 @@ void readEnemyData(){
                     enemy = pEnemyStructArray[GOOMBA];
                     enemy.x=(j+mapOffSet)*16;
                     enemy.y=i*16;
+                    enemy.y+=16-enemy.h;//dont spawn in the ground
                     enemy.hitBox.x+=enemy.x;
                     enemy.hitBox.y+=enemy.y;
                     frenzyEnemies(enemy,2);
@@ -65,6 +66,7 @@ void readEnemyData(){
                     enemy = pEnemyStructArray[GOOMBA];
                     enemy.x=(j+mapOffSet)*16;
                     enemy.y=i*16;
+                    enemy.y+=16-enemy.h;//dont spawn in the ground
                     enemy.hitBox.x+=enemy.x;
                     enemy.hitBox.y+=enemy.y;
                     frenzyEnemies(enemy,3);
