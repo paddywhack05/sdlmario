@@ -227,6 +227,16 @@ void updateSpriteState(){
 }
 
 void powerUpSpawnAnimation(Enemy *powerUp){
+    if(powerUp->data1==1){//data1 only used on star not realy tho this is wrong
+            powerUp->x+=1;
+            powerUp->hitBox.x+=1;
+            powerUp->frames++;
+            if(((int)powerUp->x + ((int)powerUp->w / 2)) % 16==0){//this is wrong not how stars work but idk how stars work so
+                powerUp->data1=0;
+                goto starDone;
+            }
+            return;
+    }
     //4 frames -1 pixel
     if(powerUp->frames==0){
         powerUp->y-=4;
@@ -240,12 +250,19 @@ void powerUpSpawnAnimation(Enemy *powerUp){
     }
     powerUp->frames++;
     if(/*SDL_floor(SDL_fmod(powerUp->y,16))*/(int)powerUp->y % 16==0){
+        if(powerUp->id==STAR){
+            //powerUp->x+=1;
+            //powerUp->hitBox.x+=1;
+            powerUp->data1=1;
+            return;
+        }
+        starDone:
         SDL_Log("powerup animation over");
         powerUp->state=ALIVE;
         powerUp->layer=FOREGROUND;
-        if(powerUp->id==STAR){
-            powerUp->ySpeed-=5;
-        }
+        //if(powerUp->id==STAR){
+        //    powerUp->ySpeed-=4;
+        //}
     }
 }
 

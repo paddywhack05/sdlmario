@@ -75,7 +75,7 @@ int main(int argc, char* argv[]){
     marioPowerUp(&mario);
     //marioSetStarPower(&mario);
     //marioSetStarPower(&mario);
-    bool spinLock=true;
+    bool spinLock=false;
     while (running) {
         //startTicks=SDL_GetTicks();
         startTicks=SDL_GetTicksNS();
