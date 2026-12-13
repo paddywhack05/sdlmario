@@ -231,9 +231,9 @@ typedef struct
     int currentFragmentIndex;
     int currentFireBallIndex;
     int loading;
-    int levelPallete;
-    int worldType;
-    int specialPallete;
+    int levelPallete;//general pallete of the level
+    int worldType;//i think for stages with weird palletes like 6-3 effects enemies effects TILE_COIN and bouncing question block colour 
+    int specialPallete;//only effects the TILE_PIPES metatiles
     int shellScoreCombo;
     int scoreCombo;
     int menuMode;

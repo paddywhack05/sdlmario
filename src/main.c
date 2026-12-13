@@ -12,9 +12,9 @@
 #include "../include/power.h"
 #include"../include/tiles.h"
 #include "../include/enemyData.h"
+#include "../include/levelEditor.h"
 void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_Texture *windowTexture,SDL_Window *window);
 void renderToWindow(SDL_Renderer *renderer,SDL_Texture *windowTexture,SDL_Window *window);
-void renderEditor(SDL_Renderer *renderer);
 const int targetFps = 60;
 const Uint64 DELAY = 1000000000/*1e+9*/ / targetFps;
 int main(int argc, char* argv[]){
@@ -47,7 +47,7 @@ int main(int argc, char* argv[]){
     };
 
     SDL_Init(SDL_INIT_VIDEO|SDL_INIT_AUDIO|SDL_INIT_EVENTS);
-    SDL_CreateWindowAndRenderer("Mario", width, height, SDL_WINDOW_MOUSE_CAPTURE|SDL_WINDOW_RESIZABLE, &window, &renderer);
+    SDL_CreateWindowAndRenderer("Mario", width*4, height*4, SDL_WINDOW_MOUSE_CAPTURE|SDL_WINDOW_RESIZABLE, &window, &renderer);
     //SDL_WINDOW_FULLSCREEN_DESKTOP
     if(renderer==NULL||window==NULL){
         SDL_Log("err SDL_CreateWindowAndRenderer: %s",SDL_GetError());
@@ -119,8 +119,14 @@ int main(int argc, char* argv[]){
         if(gameState.inMenu||gameState.menuMode==ONEPLAYER){
         runGame(&mario,renderer,keyboardState,windowTexture,window);
         }else{
-            renderLevelEditor(renderer);
-        renderToWindow(renderer,windowTexture,window);
+            static bool startUp=1;
+            if(startUp==1){
+                initLevelEditor(renderer);
+                startUp=0;
+            }
+            runLevelEditor(renderer,window,keyboardState,windowTexture);
+        //renderLevelEditor(renderer);
+            renderToWindow(renderer,windowTexture,window);
         }
 
 
@@ -183,20 +189,17 @@ void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_
             mario->marioEnemyHitbox.x = mario->x-4;
             mario->marioEnemyHitbox.y = mario->y-4;
             //SDL_RenderClear(renderer);
-        renderGame(renderer,*mario);
+        renderGame(renderer,*mario,windowTexture);
         renderToWindow(renderer,windowTexture,window);
 
 }
 void renderToWindow(SDL_Renderer *renderer,SDL_Texture *windowTexture,SDL_Window *window){
-            SDL_SetRenderTarget(renderer,NULL);
+            /*SDL_SetRenderTarget(renderer,NULL); moved to rendering.c renderGame();
             SDL_RenderClear(renderer);
             SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
             SDL_SetRenderVSync(renderer, 1); 
-            SDL_RenderTexture(renderer,windowTexture,NULL,NULL);
+            SDL_RenderTexture(renderer,windowTexture,NULL,NULL);*/
+
             SDL_RenderPresent(renderer);
-            SDL_UpdateWindowSurface(window);
             SDL_SetRenderTarget(renderer,windowTexture);
-}
-void renderEditor(SDL_Renderer *renderer){
-    renderLevelEditor(renderer);
 }

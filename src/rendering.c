@@ -227,25 +227,8 @@ void renderMarioSprite(SDL_Renderer *renderer,Player mario){
             SDL_RenderPoint(renderer,pointArray[i].x,pointArray[i].y);
         }
 }
-
-void renderGame(SDL_Renderer *renderer,Player mario){
-
-    SDL_FRect bg_frect={
-        .w=width,
-        .h=height,
-        .x=0,
-        .y=0,
-    };
-    //SDL_RenderPoint();
-    drawColor(renderer,gameState.backgroundColor);
-    SDL_RenderFillRect(renderer,&bg_frect);
-    drawColor(renderer,tileColor);
-    //updateMapOffSet();
-    //render meta tiles
-    
-        //double tilediff=SDL_floor(SDL_fmod(cameraPos,16.0));
-        RenderSprites(renderer,BACKGROUND);
-        int tilediff=(int)RcameraPos%16;
+void renderTileMap(SDL_Renderer *renderer){
+            int tilediff=(int)RcameraPos%16;
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
 /*            SDL_FRect grid={
@@ -259,11 +242,6 @@ void renderGame(SDL_Renderer *renderer,Player mario){
                 continue;
             }
             //SDL_FRect tile_f;
-            //!this is bad
-            //if(tileMap[i][j+mapOffSet].tile_type==GOOMBA||tileMap[i][j+mapOffSet].tile_type==GREENKOOPA||tileMap[i][j+mapOffSet].tile_type==BUZZYBEATLE||tileMap[i][j+mapOffSet].tile_type==REDKOOPA){
-            //    addEnemy(i,j+mapOffSet);
-            //    continue;
-            //}
             SDL_FRect selectFrect = tileMap[i][j+mapOffSet].tile_frect;
             //tileMap[i][j+mapOffSet].tile_Pallete
             if(gameState.specialPallete&&tileMap[i][j+mapOffSet].tile_Pallete==TILE_PIPES){
@@ -295,8 +273,26 @@ void renderGame(SDL_Renderer *renderer,Player mario){
             //SDL_RenderRect(renderer,&tile_f);
         }
     }
+}
+void renderGame(SDL_Renderer *renderer,Player mario,SDL_Texture *windowTexture){
 
+    SDL_FRect bg_frect={
+        .w=width,
+        .h=height,
+        .x=0,
+        .y=0,
+    };
+    //SDL_RenderPoint();
+    drawColor(renderer,gameState.backgroundColor);
+    SDL_RenderFillRect(renderer,&bg_frect);
+    drawColor(renderer,tileColor);
+    //updateMapOffSet();
+    //render meta tiles
+    
+        //double tilediff=SDL_floor(SDL_fmod(cameraPos,16.0));
 
+    RenderSprites(renderer,BACKGROUND);
+    renderTileMap(renderer);
     RenderSprites(renderer,FOREGROUND);
     renderFireBalls(renderer);
     renderMarioSprite(renderer,mario);
@@ -308,6 +304,15 @@ void renderGame(SDL_Renderer *renderer,Player mario){
     if(gameState.inMenu){
     renderSelectUi(renderer);
     }
+
+    //finish up
+    SDL_SetRenderTarget(renderer,NULL);
+    SDL_RenderClear(renderer);
+    SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
+    SDL_SetRenderVSync(renderer, 1); 
+    SDL_RenderTexture(renderer,windowTexture,NULL,NULL);
+
+
 }
 void renderLevelEditor(SDL_Renderer *renderer){
     SDL_FRect bg_frect={

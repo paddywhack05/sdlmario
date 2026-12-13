@@ -102,7 +102,7 @@ void InitGameState(){
     gameState.currentFireBallIndex=0;
     gameState.loading=0;
     gameState.levelPallete=CASTLE;
-    gameState.worldType=CASTLE;
+    gameState.worldType=OVERWORLD;
     gameState.specialPallete=NONE_SPECIAL;
     gameState.backgroundColor=tileColor;
     gameState.scoreCombo=0;
