@@ -23,5 +23,11 @@ typedef struct{
     SDL_FRect gameRect;
     Button allButtons[LEVELTILE_MAX];
 }EditorState;
-
+typedef struct{
+    float x;
+    float y;
+    bool rMouseBtn;
+    bool mMouseBtn;
+    bool lMouseBtn;
+}MouseState;
 #endif

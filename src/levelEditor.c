@@ -3,8 +3,10 @@
 #include "../include/constants.h"
 #include "../include/camera.h"
 #include "../include/level.h"
+#include "../include/animation.h"
 #include <SDL3/SDL.h>
 EditorState editorState;
+MouseState mouseState;
 void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
     
@@ -22,7 +24,7 @@ void initLevelEditor(SDL_Renderer *renderer){
     editorState.selectedBlock=-1;
 }
 
-SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
+void renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
         SDL_FRect bg_frect={
         .w=width,
         .h=height,
@@ -38,13 +40,12 @@ SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
     SDL_SetRenderVSync(renderer, 1); 
     SDL_RenderTexture(renderer,windowTexture,NULL,NULL);
-    SDL_FRect gameRect;//where the tile map is rendered
-    SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
-    return gameRect;
+    //SDL_FRect gameRect;//where the tile map is rendered
+    //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
+    //return gameRect;
 }
 
 void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
-    setUpEditorRenderer(renderer);
     drawColor(renderer,greenColor);
     SDL_FRect tst={
         .w=(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x,
@@ -56,8 +57,65 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_RenderFillRect(renderer,&tst);
 }
 
+void makeMouseStruct(){
+    SDL_PumpEvents();
+    SDL_MouseButtonFlags mouseBtns;
+    mouseBtns = SDL_GetMouseState(&mouseState.x,&mouseState.y);
+    if(mouseBtns & SDL_BUTTON_MASK(SDL_BUTTON_LEFT)){
+        SDL_Log("left mouse");
+        mouseState.lMouseBtn=true;
+    }else{
+        mouseState.lMouseBtn=false;
+    }
+    if(mouseBtns & SDL_BUTTON_MASK(SDL_BUTTON_RIGHT)){
+        SDL_Log("right mouse"); 
+        mouseState.rMouseBtn=true;
+    }else{
+        mouseState.rMouseBtn=false;
+    }
+    if(mouseBtns & SDL_BUTTON_MASK(SDL_BUTTON_MIDDLE)){
+        SDL_Log("middle mouse");
+        mouseState.mMouseBtn=true;
+    }else{
+        mouseState.mMouseBtn=false;
+    }
+}
+
+void renderMetaTileBox(SDL_Renderer *renderer){
+    float xScaleFactor= editorState.gameRect.w / width;
+    float yScaleFactor=editorState.gameRect.h / height;
+    float gameMouseX = mouseState.x - editorState.gameRect.x;
+    float gameMouseY = mouseState.y - editorState.gameRect.y;
+
+    gameMouseX/=xScaleFactor;
+    gameMouseY/=yScaleFactor;
+
+    SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
+    //width,height;
+    SDL_Log("scale x:%f,scale y:%f",xScaleFactor,yScaleFactor);
+    //((int)RcameraPos%16)
+
+    int tileX=((int)gameMouseX+((int)RcameraPos%16)) >>4;
+    int tileY=(int)gameMouseY>>4;
+    SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
+    SDL_FRect hoveredTile={
+        .x=((tileX)<<4)-(int)RcameraPos%16,
+        .y=(tileY)<<4,
+        .w=16,
+        .h=16,
+    };
+    SDL_RenderRect(renderer,&hoveredTile);
+    SDL_RenderFillRect(renderer,&hoveredTile);
+    //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
+    //SDL_RenderRect();
+}
+
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){
-editorState.gameRect = renderLevelTexture(renderer,windowTexture);
+renderLevelTexture(renderer,windowTexture);
+    SDL_FRect gameRect;
+    SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
+editorState.gameRect = gameRect;
+//setUpEditorRenderer(renderer);
 SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
 
     int moveSpeed=1.5;
@@ -71,8 +129,19 @@ SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h
         cameraPos+=moveSpeed;
         RcameraPos=SDL_floor(cameraPos);
     }
+    makeMouseStruct();
+
     updateMapOffSet();
+    updateFlashState();
+    SDL_Log("mx: %f, my: %f, rMbtn: %d, mMbtn: %d,lMbtn: %d",mouseState.x,mouseState.y,mouseState.rMouseBtn,mouseState.mMouseBtn,mouseState.lMouseBtn);
+    if(mouseState.x>editorState.gameRect.x&&mouseState.x<editorState.gameRect.x+editorState.gameRect.w){
+        if(mouseState.y>editorState.gameRect.y&&mouseState.y<editorState.gameRect.y+editorState.gameRect.h){
+            //SDL_Log("mouse over level");
+            renderMetaTileBox(renderer);
+        }
+    }
     //SDL_Log("%f,%f,%f,%f",gameRect.h,gameRect.w,gameRect.x,gameRect.y);
+    setUpEditorRenderer(renderer);
     renderEditor(renderer,windowTexture);
     //setUpEditorRenderer(renderer);
 
