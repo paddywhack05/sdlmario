@@ -375,10 +375,16 @@ void loadLevel(int level,int world){
     }
     size_t size;
     void *data = SDL_LoadFile(&levelPath[0],&size);
+    if(data==NULL){
+        SDL_Log("%s",SDL_GetError());
+        SDL_snprintf(levelPath,1024,"%slevels/0-0.txt",SDL_GetBasePath());//load this incase of error
+        data = SDL_LoadFile(&levelPath,&size);
+    }
     SDL_free(levelPath);
     levelPath=NULL;
     if(data==NULL){
-        SDL_Log("%s",SDL_GetError());
+        SDL_Log("files broken");
+        return;
     }
     char *stringData = (char *)data;
     //SDL_Log("%s",stringData);
