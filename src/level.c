@@ -628,7 +628,7 @@ void mapToLevelData(){
         //SDL_Log("i %d",i);
     }
     char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/0-0.txt",SDL_GetBasePath());
+    SDL_snprintf(levelPath,1024,"%slevels/0-55.txt",SDL_GetBasePath());
     SDL_IOStream *file = SDL_IOFromFile(levelPath,"w");
     SDL_WriteIO(file,LevelText,(curChar*sizeof(char))-sizeof(char));
     SDL_CloseIO(file);

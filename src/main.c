@@ -68,8 +68,9 @@ int main(int argc, char* argv[]){
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
     //loadLevel(1,1);
     loadmap();
-    mapToLevelData();
-    loadLevel(0,0);
+    //mapToLevelData();
+    //loadLevel(0,0);
+    loadLevel(55,0);//this is the level editor made
 //gameState.levelPallete=UNDERWATER;
     //marioPowerUp(&mario);
     marioPowerUp(&mario);

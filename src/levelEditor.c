@@ -3,6 +3,7 @@
 #include "../include/constants.h"
 #include "../include/camera.h"
 #include "../include/level.h"
+#include "../include/tiles.h"
 #include "../include/animation.h"
 #include <SDL3/SDL.h>
 EditorState editorState;
@@ -21,7 +22,7 @@ void initLevelEditor(SDL_Renderer *renderer){
     editorState.worldType=gameState.worldType;
     editorState.levelPallete=gameState.levelPallete;
     editorState.specialPallete=gameState.specialPallete;
-    editorState.selectedBlock=-1;
+    editorState.selectedBlock=0;
 }
 
 void renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
@@ -81,7 +82,7 @@ void makeMouseStruct(){
     }
 }
 
-void renderMetaTileBox(SDL_Renderer *renderer){
+void selectBox(SDL_Renderer *renderer){
     float xScaleFactor= editorState.gameRect.w / width;
     float yScaleFactor=editorState.gameRect.h / height;
     float gameMouseX = mouseState.x - editorState.gameRect.x;
@@ -104,8 +105,34 @@ void renderMetaTileBox(SDL_Renderer *renderer){
         .w=16,
         .h=16,
     };
+    SDL_FRect selectFrect = pLevelTiles[editorState.selectedBlock].tile_frect;
+        if(gameState.specialPallete&&pLevelTiles[editorState.selectedBlock].tile_Pallete==TILE_PIPES){
+        switch(gameState.specialPallete){
+            case MUSHROOM_SPECIAL:
+            selectFrect.y+=168;
+            break;
+            case SNOW_SPECIAL:
+            selectFrect.y+=168;
+            selectFrect.x+=164;
+            break;
+        }
+        }else{
+            selectFrect = getBlockFrect(pLevelTiles[editorState.selectedBlock].tile_frect,pLevelTiles[editorState.selectedBlock].tile_Pallete);
+        }
+    SDL_SetTextureAlphaMod(blockTexture, 128);
+    SDL_RenderTexture(renderer,blockTexture,&selectFrect,&hoveredTile);
+    SDL_SetTextureAlphaMod(blockTexture, 255);
     SDL_RenderRect(renderer,&hoveredTile);
-    SDL_RenderFillRect(renderer,&hoveredTile);
+    if(mouseState.lMouseBtn){
+        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
+        tileMap[tileY][tileX+mapOffSet] = pLevelTiles[editorState.selectedBlock];
+        }
+    }else if(mouseState.rMouseBtn){
+        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
+        editorState.selectedBlock = tileMap[tileY][tileX+mapOffSet].tile_type;
+        }
+    }
+    //SDL_RenderFillRect(renderer,&hoveredTile);
     //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
     //SDL_RenderRect();
 }
@@ -117,7 +144,10 @@ renderLevelTexture(renderer,windowTexture);
 editorState.gameRect = gameRect;
 //setUpEditorRenderer(renderer);
 SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
-
+if(keyboardState[SDL_SCANCODE_LCTRL]&&keyboardState[SDL_SCANCODE_S]){
+    mapToLevelData();
+goto skip;
+}
     int moveSpeed=1.5;
     if(keyboardState[SDL_SCANCODE_LSHIFT]){
         moveSpeed=3;
@@ -137,10 +167,11 @@ SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h
     if(mouseState.x>editorState.gameRect.x&&mouseState.x<editorState.gameRect.x+editorState.gameRect.w){
         if(mouseState.y>editorState.gameRect.y&&mouseState.y<editorState.gameRect.y+editorState.gameRect.h){
             //SDL_Log("mouse over level");
-            renderMetaTileBox(renderer);
+            selectBox(renderer);
         }
     }
     //SDL_Log("%f,%f,%f,%f",gameRect.h,gameRect.w,gameRect.x,gameRect.y);
+    skip:
     setUpEditorRenderer(renderer);
     renderEditor(renderer,windowTexture);
     //setUpEditorRenderer(renderer);
