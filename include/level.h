@@ -121,13 +121,6 @@ enum tileTypes{
     HILLHOLERIGHT,//THE ACTUAL HOLES ARE LEFT SIDE
     HILLSLOPERIGHT,
     HILLPEAK,
-//bad enemy enumsbad as in should have there own enum
-    /*GOOMBA,
-    GREENKOOPA,
-    REDKOOPA,
-    PIRANHAPLANT,
-    HAMMERBRO,
-    BUZZYBEATLE,*/
 
     LEVELTILE_MAX,
 };
@@ -149,7 +142,8 @@ typedef struct
 
 void loadmap();
 void loadLevel(int level,int world);
-void mapToLevelData();//im scared
+void loadLevelFile(char *path);
+void mapToLevelData(char *path);//im scared
 extern meta_tile** tileMap;
 extern Uint8 **enemyMap;
 

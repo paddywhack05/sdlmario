@@ -144,9 +144,20 @@ renderLevelTexture(renderer,windowTexture);
 editorState.gameRect = gameRect;
 //setUpEditorRenderer(renderer);
 SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
+static bool ctrlSHeld=false;
 if(keyboardState[SDL_SCANCODE_LCTRL]&&keyboardState[SDL_SCANCODE_S]){
-    mapToLevelData();
+    if(ctrlSHeld==true){
+        SDL_Log("held");
+        goto skip;
+    }
+    ctrlSHeld=true;
+    char *levelPath = SDL_malloc(1024);
+    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
+    mapToLevelData(levelPath);
+    SDL_free(levelPath);
 goto skip;
+}else{
+    ctrlSHeld=false;
 }
     int moveSpeed=1.5;
     if(keyboardState[SDL_SCANCODE_LSHIFT]){

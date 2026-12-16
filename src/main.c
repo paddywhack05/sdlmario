@@ -68,9 +68,14 @@ int main(int argc, char* argv[]){
     const bool *keyboardState = SDL_GetKeyboardState(NULL);
     //loadLevel(1,1);
     loadmap();
-    //mapToLevelData();
+    //mapToLevelData();now needs path not just global world level state
     //loadLevel(0,0);
-    loadLevel(55,0);//this is the level editor made
+    //loadLevel(55,0);
+    char *levelPath = SDL_malloc(1024);
+    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
+    loadLevelFile(levelPath);
+    SDL_free(levelPath);
+
 //gameState.levelPallete=UNDERWATER;
     //marioPowerUp(&mario);
     marioPowerUp(&mario);

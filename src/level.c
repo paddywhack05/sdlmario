@@ -363,25 +363,17 @@ index++;
 return NULL;
 }
 }
-void loadLevel(int level,int world){
-        //loadmap();
-        //return;
-
-    char *levelPath = SDL_malloc(1024);
-    if(level==1&&world==1){
-    SDL_snprintf(levelPath,1024,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
-    }else{
-        SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
-    }
-    size_t size;
-    void *data = SDL_LoadFile(&levelPath[0],&size);
+void loadLevelFile(char *path){
+    //path freed after function
+        size_t size;
+    void *data = SDL_LoadFile(path,&size);
     if(data==NULL){
         SDL_Log("%s",SDL_GetError());
-        SDL_snprintf(levelPath,1024,"%slevels/0-0.txt",SDL_GetBasePath());//load this incase of error
-        data = SDL_LoadFile(&levelPath,&size);
+        SDL_snprintf(path,1024,"%slevels/0-0.txt",SDL_GetBasePath());//load this incase of error
+        data = SDL_LoadFile(path,&size);
     }
-    SDL_free(levelPath);
-    levelPath=NULL;
+    //SDL_free(path); dont own this
+    //path=NULL;
     if(data==NULL){
         SDL_Log("files broken");
         return;
@@ -599,8 +591,21 @@ headerDone:
     }
     enemyMap = newEnemyMap;
 }
+void loadLevel(int level,int world){
+        //loadmap();
+        //return;
 
-void mapToLevelData(){
+    char *levelPath = SDL_malloc(1024);
+    if(level==1&&world==1){
+    SDL_snprintf(levelPath,1024,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
+    }else{
+        SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
+    }
+    loadLevelFile(levelPath);
+    SDL_free(levelPath);
+}
+
+void mapToLevelData(char *path){
     size_t totalSize = ((((rows*cols)*2)*2)*3)+10;//the size is idk the biggest possible is all 3 digit nums which are represented as 111, so 4 chars total this is stupid
     char *LevelText = SDL_calloc(totalSize,sizeof(char));
     size_t curChar=0;
@@ -633,9 +638,10 @@ void mapToLevelData(){
         curChar += SDL_snprintf(&LevelText[curChar],10,"\n");
         //SDL_Log("i %d",i);
     }
-    char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/0-55.txt",SDL_GetBasePath());
-    SDL_IOStream *file = SDL_IOFromFile(levelPath,"w");
+    //char *levelPath = SDL_malloc(1024);
+    //SDL_snprintf(levelPath,1024,"%slevels/0-55.txt",SDL_GetBasePath());no change
+    SDL_IOStream *file = SDL_IOFromFile(path,"w");
     SDL_WriteIO(file,LevelText,(curChar*sizeof(char))-sizeof(char));
     SDL_CloseIO(file);
+    SDL_free(LevelText);
 }
