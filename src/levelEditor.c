@@ -8,6 +8,7 @@
 #include <SDL3/SDL.h>
 EditorState editorState;
 MouseState mouseState;
+SDL_FRect sideBar={0};
 void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
     
@@ -25,7 +26,7 @@ void initLevelEditor(SDL_Renderer *renderer){
     editorState.selectedBlock=0;
 }
 
-void renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
+SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
         SDL_FRect bg_frect={
         .w=width,
         .h=height,
@@ -40,22 +41,39 @@ void renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_RenderClear(renderer);
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
     SDL_SetRenderVSync(renderer, 1); 
-    SDL_RenderTexture(renderer,windowTexture,NULL,NULL);
+    //windowTexture->h
+
+    SDL_FRect gameRect;
+    SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
+
+//setUpEditorRenderer(renderer);
+SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
+
+    SDL_FRect newGameRect={
+        .w=gameRect.w,
+        .h=editorState.current_h,
+        .x=((editorState.current_w-gameRect.w)-gameRect.x)*2,
+        .y=0,
+    };
+    SDL_SetRenderLogicalPresentation(renderer,editorState.current_w,editorState.current_h,SDL_LOGICAL_PRESENTATION_DISABLED);
+    SDL_RenderTexture(renderer,windowTexture,NULL,&newGameRect);
     //SDL_FRect gameRect;//where the tile map is rendered
     //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
-    //return gameRect;
+    return newGameRect;
 }
 
 void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
-    drawColor(renderer,greenColor);
-    SDL_FRect tst={
-        .w=(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x,
-        .h=editorState.current_h,
-        .x=0,
-        .y=0,
+    SDL_Color grey ={
+        .r=50,
+        .g=50,
+        .b=50,
+        .a=255,
     };
-    SDL_RenderRect(renderer,&tst);
-    SDL_RenderFillRect(renderer,&tst);
+    drawColor(renderer,grey);
+//(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x
+    SDL_RenderRect(renderer,&sideBar);
+    SDL_RenderFillRect(renderer,&sideBar);
+    
 }
 
 void makeMouseStruct(){
@@ -84,12 +102,12 @@ void makeMouseStruct(){
 
 void selectBox(SDL_Renderer *renderer){
     float xScaleFactor= editorState.gameRect.w / width;
-    float yScaleFactor=editorState.gameRect.h / height;
-    float gameMouseX = mouseState.x - editorState.gameRect.x;
-    float gameMouseY = mouseState.y - editorState.gameRect.y;
+    float yScaleFactor= editorState.gameRect.h / height;
+    float gameMouseX = mouseState.x-editorState.gameRect.x;
+    float gameMouseY = mouseState.y-editorState.gameRect.y;
 
-    gameMouseX/=xScaleFactor;
-    gameMouseY/=yScaleFactor;
+    gameMouseX/=xScaleFactor;//scale big thing to <256
+    gameMouseY/=yScaleFactor;//to <240
 
     SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
     //width,height;
@@ -98,12 +116,16 @@ void selectBox(SDL_Renderer *renderer){
 
     int tileX=((int)gameMouseX+((int)RcameraPos%16)) >>4;
     int tileY=(int)gameMouseY>>4;
+    if(tileX<0||tileX>15||tileY>14||tileY<0){
+
+        return;
+    }
     SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
     SDL_FRect hoveredTile={
-        .x=((tileX)<<4)-(int)RcameraPos%16,
-        .y=(tileY)<<4,
-        .w=16,
-        .h=16,
+        .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
+        .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
+        .w=16*xScaleFactor,//scale up no longer renders in the texture
+        .h=16*yScaleFactor,//unscale
     };
     SDL_FRect selectFrect = pLevelTiles[editorState.selectedBlock].tile_frect;
         if(gameState.specialPallete&&pLevelTiles[editorState.selectedBlock].tile_Pallete==TILE_PIPES){
@@ -122,7 +144,9 @@ void selectBox(SDL_Renderer *renderer){
     SDL_SetTextureAlphaMod(blockTexture, 128);
     SDL_RenderTexture(renderer,blockTexture,&selectFrect,&hoveredTile);
     SDL_SetTextureAlphaMod(blockTexture, 255);
+    drawColor(renderer,greenColor);
     SDL_RenderRect(renderer,&hoveredTile);
+    //SDL_RenderFillRect(renderer,&hoveredTile);
     if(mouseState.lMouseBtn){
         if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
         tileMap[tileY][tileX+mapOffSet] = pLevelTiles[editorState.selectedBlock];
@@ -136,14 +160,21 @@ void selectBox(SDL_Renderer *renderer){
     //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
     //SDL_RenderRect();
 }
-
+void scaleSideBar(){
+   // sideBar
+       sideBar.w=editorState.current_w/5;
+       sideBar.h=editorState.current_h;
+       sideBar.x=0;
+       sideBar.y=0;
+}
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){
-renderLevelTexture(renderer,windowTexture);
-    SDL_FRect gameRect;
-    SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
-editorState.gameRect = gameRect;
+editorState.gameRect = renderLevelTexture(renderer,windowTexture);
+    //SDL_FRect gameRect;
+    //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
+//editorState.gameRect = gameRect;
 //setUpEditorRenderer(renderer);
 SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
+scaleSideBar();
 static bool ctrlSHeld=false;
 if(keyboardState[SDL_SCANCODE_LCTRL]&&keyboardState[SDL_SCANCODE_S]){
     if(ctrlSHeld==true){
