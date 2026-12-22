@@ -205,7 +205,7 @@ if(mouseState.lMouseBtn||mouseState.rMouseBtn){
     for(int i = editorState.btnOffset;i<editorState.btnOffset+10;i++){
         SDL_FRect btn = editorState.allButtons[i].btnFrect;
         if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
-            if(mouseState.x>btn.x&&mouseState.x<btn.y+btn.x){
+            if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){
                 editorState.selectedBlock = i;
             }
         }
@@ -214,7 +214,6 @@ if(mouseState.lMouseBtn||mouseState.rMouseBtn){
 }
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){
 editorState.gameRect = renderLevelTexture(renderer,windowTexture);
-editorState.btnOffset=20;
     //SDL_FRect gameRect;
     //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
 //editorState.gameRect = gameRect;
@@ -246,6 +245,15 @@ goto skip;
     }else if(keyboardState[SDL_SCANCODE_D]){
         cameraPos+=moveSpeed;
         RcameraPos=SDL_floor(cameraPos);
+    }
+    if(keyboardState[SDL_SCANCODE_DOWN]){//i know up is down again
+        if(editorState.btnOffset<LEVELTILE_MAX-10){
+        editorState.btnOffset++;
+        }
+    }else if(keyboardState[SDL_SCANCODE_UP]){
+        if(editorState.btnOffset>0){
+        editorState.btnOffset--;
+        }
     }
     makeMouseStruct();
 
