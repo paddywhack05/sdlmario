@@ -7,18 +7,16 @@
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture);
 void initLevelEditor(SDL_Renderer *renderer);
 typedef struct{
-    int id;
     bool highlighted;
     bool pressed;
+    int id;
+    SDL_FRect btnFrect;//should be absolute screen position
 }Button;
 typedef struct{
     int selectedBlock;
     int current_w;
     int current_h;
-
-    int levelPallete;
-    int worldType;
-    int specialPallete;
+    int btnOffset;
 
     SDL_FRect gameRect;
     Button allButtons[LEVELTILE_MAX];

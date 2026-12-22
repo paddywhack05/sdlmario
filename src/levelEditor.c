@@ -20,10 +20,9 @@ void initLevelEditor(SDL_Renderer *renderer){
     }
 
     SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
-    editorState.worldType=gameState.worldType;
-    editorState.levelPallete=gameState.levelPallete;
-    editorState.specialPallete=gameState.specialPallete;
+
     editorState.selectedBlock=0;
+    editorState.btnOffset=0;
 }
 
 SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
@@ -73,9 +72,41 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
 //(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x
     SDL_RenderRect(renderer,&sideBar);
     SDL_RenderFillRect(renderer,&sideBar);
-    
+    drawColor(renderer,greenColor);
+    for(int i=editorState.btnOffset;i<editorState.btnOffset+10;i++){
+        if(i>LEVELTILE_MAX){
+            break;
+        }
+    SDL_FRect selectFrect = pLevelTiles[i].tile_frect;
+        /*SDL_FRect btn={
+            .h=(editorState.current_h/5)/3,
+            .w=(editorState.current_h/5)/3,
+            .x=10,
+            .y=(((editorState.current_h/15)+10)*(i-btnoffset)),
+        };*/
+        SDL_FRect btn=editorState.allButtons[i].btnFrect;
+    SDL_RenderRect(renderer,&btn);
+    SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
+    }
+    drawColor(renderer,grey);
 }
-
+void makeButtons(){
+    for(int i=editorState.btnOffset;i<editorState.btnOffset+10;i++){
+        if(i>LEVELTILE_MAX){
+            break;
+        }
+        SDL_FRect btn={
+            .h=(editorState.current_h/5)/3,
+            .w=(editorState.current_h/5)/3,
+            .x=10,
+            .y=(((editorState.current_h/15)+10)*(i-editorState.btnOffset)),
+        };
+        editorState.allButtons[i].id=i;
+        editorState.allButtons[i].btnFrect=btn;
+    }
+    //    SDL_RenderRect(renderer,&btn);
+    //SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
+}
 void makeMouseStruct(){
     SDL_PumpEvents();
     SDL_MouseButtonFlags mouseBtns;
@@ -167,8 +198,23 @@ void scaleSideBar(){
        sideBar.x=0;
        sideBar.y=0;
 }
+
+void sideBarSelect(){
+
+if(mouseState.lMouseBtn||mouseState.rMouseBtn){
+    for(int i = editorState.btnOffset;i<editorState.btnOffset+10;i++){
+        SDL_FRect btn = editorState.allButtons[i].btnFrect;
+        if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
+            if(mouseState.x>btn.x&&mouseState.x<btn.y+btn.x){
+                editorState.selectedBlock = i;
+            }
+        }
+    }
+}
+}
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){
 editorState.gameRect = renderLevelTexture(renderer,windowTexture);
+editorState.btnOffset=20;
     //SDL_FRect gameRect;
     //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
 //editorState.gameRect = gameRect;
@@ -205,8 +251,13 @@ goto skip;
 
     updateMapOffSet();
     updateFlashState();
+    makeButtons();
     SDL_Log("mx: %f, my: %f, rMbtn: %d, mMbtn: %d,lMbtn: %d",mouseState.x,mouseState.y,mouseState.rMouseBtn,mouseState.mMouseBtn,mouseState.lMouseBtn);
-    if(mouseState.x>editorState.gameRect.x&&mouseState.x<editorState.gameRect.x+editorState.gameRect.w){
+    if(mouseState.x>sideBar.x&&mouseState.x<sideBar.x+sideBar.w){
+        SDL_Log("sidebar");
+        sideBarSelect();
+    }
+    else if(mouseState.x>editorState.gameRect.x&&mouseState.x<editorState.gameRect.x+editorState.gameRect.w){
         if(mouseState.y>editorState.gameRect.y&&mouseState.y<editorState.gameRect.y+editorState.gameRect.h){
             //SDL_Log("mouse over level");
             selectBox(renderer);
