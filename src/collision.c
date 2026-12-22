@@ -97,7 +97,9 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
     if(tile_hit->tile_type==BRICKBLOCK||tile_hit->tile_type==FULLBRICKBLOCK||
         tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK||
         tile_hit->tile_type==POWERUPBLOCK||tile_hit->tile_type==POWERUPFULLBLOCK||
-        tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||tile_hit->tile_type==ONEUPBLOCK){
+        tile_hit->tile_type==STARBLOCK||tile_hit->tile_type==STARFULLBLOCK||
+        tile_hit->tile_type==ONEUPBLOCK||tile_hit->tile_type==ONEUPFULLBLOCK
+    ){
 
         if((tile_hit->tile_type==MULTICOINBLOCK||tile_hit->tile_type==MULTICOINFULLBLOCK)){
             /*
@@ -139,7 +141,7 @@ void hitBlock(Player *mario, meta_tile* tile_hit,int yIndex,int xIndex){
                 (*tile_hit) = pLevelTiles[EMPTYBLOCK];
                 SpawnStar(mario,yIndex,xIndex);
         }
-        if(tile_hit->tile_type==ONEUPBLOCK){
+        if(tile_hit->tile_type==ONEUPBLOCK||tile_hit->tile_type==ONEUPFULLBLOCK){
             SDL_Log("sdsdsasaada");
                 (*tile_hit) = pLevelTiles[EMPTYBLOCK];
                 SpawnOneUp(mario,yIndex,xIndex);

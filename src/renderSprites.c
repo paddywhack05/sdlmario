@@ -214,7 +214,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
         }
     }
-    if(gameState.currentFragmentIndex>0){
+    //if(gameState.currentFragmentIndex>0){
         SDL_Log("rendering bricks %d",gameState.currentFragmentIndex);
         //180 26
         SDL_FRect selectFrect = {
@@ -224,7 +224,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             .h=8,
         };
         selectFrect.y+=108*gameState.levelPallete;
-        for(int i = 0;i<gameState.currentFragmentIndex;i++){
+        for(int i = 0;i<8;i++){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.fragmentList[i].h;
             destFrect.w=(float)gameState.fragmentList[i].w;
@@ -233,7 +233,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             destFrect=FRectToFlooredFRect(destFrect);
             SDL_RenderTexture(renderer,spriteTexture,&selectFrect,&destFrect);
         }
-    }
+    //}
 
 }
 void renderFireBalls(SDL_Renderer *renderer){

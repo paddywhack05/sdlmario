@@ -9,6 +9,7 @@
 EditorState editorState;
 MouseState mouseState;
 SDL_FRect sideBar={0};
+#define NUM_BTNS 16
 void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
     
@@ -73,11 +74,25 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_RenderRect(renderer,&sideBar);
     SDL_RenderFillRect(renderer,&sideBar);
     drawColor(renderer,greenColor);
-    for(int i=editorState.btnOffset;i<editorState.btnOffset+10;i++){
-        if(i>LEVELTILE_MAX){
+    for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
+        if(i>=LEVELTILE_MAX){//i dont think the game trips to much about this one tho
             break;
         }
     SDL_FRect selectFrect = pLevelTiles[i].tile_frect;
+
+        if(gameState.specialPallete&&pLevelTiles[i].tile_Pallete==TILE_PIPES){
+        switch(gameState.specialPallete){
+            case MUSHROOM_SPECIAL:
+            selectFrect.y+=168;
+            break;
+            case SNOW_SPECIAL:
+            selectFrect.y+=168;
+            selectFrect.x+=164;
+            break;
+        }
+        }else{
+            selectFrect = getBlockFrect(pLevelTiles[i].tile_frect,pLevelTiles[i].tile_Pallete);
+        }
         /*SDL_FRect btn={
             .h=(editorState.current_h/5)/3,
             .w=(editorState.current_h/5)/3,
@@ -91,21 +106,53 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     drawColor(renderer,grey);
 }
 void makeButtons(){
-    for(int i=editorState.btnOffset;i<editorState.btnOffset+10;i++){
-        if(i>LEVELTILE_MAX){
+    if(sideBar.w>(2*editorState.current_h/15)+20){
+        for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
+        if(i>=LEVELTILE_MAX){//if you want the game to freak out make it just a greater than
+            break;
+        }
+        //stagger
+        if(i%2==0){
+        SDL_FRect btn={
+            .h=(editorState.current_h/5)/3,
+            .w=(editorState.current_h/5)/3,
+            .x=0,
+            .y=(((editorState.current_h/15))*((i)-editorState.btnOffset)),
+        };
+        editorState.allButtons[i].id=i;
+        editorState.allButtons[i].btnFrect=btn;
+        }else{
+            SDL_FRect btn={
+            .h=(editorState.current_h/5)/3,
+            .w=(editorState.current_h/5)/3,
+            .x=10+(editorState.current_h/5)/3,
+            .y=(((editorState.current_h/15))*((i-1)-editorState.btnOffset)),
+        };
+        editorState.allButtons[i].id=i;
+        editorState.allButtons[i].btnFrect=btn;
+        }
+    }
+    sideBar.x=0;
+    sideBar.y=0;
+    return;
+    }
+    for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
+        if(i>=LEVELTILE_MAX){//if you want the game to freak out make it just a greater than
             break;
         }
         SDL_FRect btn={
             .h=(editorState.current_h/5)/3,
             .w=(editorState.current_h/5)/3,
-            .x=10,
-            .y=(((editorState.current_h/15)+10)*(i-editorState.btnOffset)),
+            .x=0,
+            .y=(((editorState.current_h/15))*((i)-editorState.btnOffset)),
         };
         editorState.allButtons[i].id=i;
         editorState.allButtons[i].btnFrect=btn;
     }
     //    SDL_RenderRect(renderer,&btn);
     //SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
+        sideBar.x=0;
+    sideBar.y=0;
 }
 void makeMouseStruct(){
     SDL_PumpEvents();
@@ -202,7 +249,7 @@ void scaleSideBar(){
 void sideBarSelect(){
 
 if(mouseState.lMouseBtn||mouseState.rMouseBtn){
-    for(int i = editorState.btnOffset;i<editorState.btnOffset+10;i++){
+    for(int i = editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
         SDL_FRect btn = editorState.allButtons[i].btnFrect;
         if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
             if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){
@@ -247,7 +294,7 @@ goto skip;
         RcameraPos=SDL_floor(cameraPos);
     }
     if(keyboardState[SDL_SCANCODE_DOWN]){//i know up is down again
-        if(editorState.btnOffset<LEVELTILE_MAX-10){
+        if(editorState.btnOffset<LEVELTILE_MAX){
         editorState.btnOffset++;
         }
     }else if(keyboardState[SDL_SCANCODE_UP]){
@@ -256,7 +303,6 @@ goto skip;
         }
     }
     makeMouseStruct();
-
     updateMapOffSet();
     updateFlashState();
     makeButtons();

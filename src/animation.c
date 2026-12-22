@@ -422,74 +422,24 @@ void AddBlockBounce(meta_tile *bouncyBlock,int y, int x){
     memset((void *)bouncyBlock,0,sizeof(meta_tile));
 
 }
-void addBricksWhenFull(int y, int x){//this is bad and i dont know if it will 100% not segfault but it hasent after some changes
-    int freeSpaceIndexes[4];
-        int numFree = 8-gameState.currentFragmentIndex;
-        int currentIndex = 4-numFree;
-        for (int i = gameState.currentFragmentIndex;i<8;i++){ //this was secretly the problem the whole time used wrong index
-            if(!gameState.fragmentList[i].w){
-            freeSpaceIndexes[currentIndex]=i;
-            currentIndex++;
-            }
-        }
-        int extraNeeded = 4-numFree;
-        for(int j =0;j<extraNeeded;j++){
-            int oldestFrag=0;
-            int oldestFragIndex=8;
-            for(int i = 0; i<gameState.currentFragmentIndex;i++){
-                if(gameState.fragmentList[i].frames>oldestFrag){
-                    oldestFrag = gameState.fragmentList[i].frames;
-                    gameState.fragmentList[i].frames=0;//this bad all of it but shouldnt pick the same index twice;
-                    oldestFragIndex=i;
-                }
-            }
-            freeSpaceIndexes[j]=oldestFragIndex;
-        }
-        //-------------------------------------
-        for(int i = 0; i<4;i++){
-        int index = freeSpaceIndexes[i];
-        gameState.fragmentList[index].frames=0;
-        gameState.fragmentList[index].w=8;
-        gameState.fragmentList[index].h=8;
-        if(i==0||i==2){
-            gameState.fragmentList[index].x = x;
-        }else{
-            gameState.fragmentList[index].x = x+8;
-        }
-
-        if(i < 2){
-            gameState.fragmentList[index].y=y;
-        }else{
-            gameState.fragmentList[index].y=y+8;
-        }
-
-        //gameState.fragmentList[i].y = y + 8 * (gameState.currentFragmentIndex)%4;
-        if(gameState.fragmentList[index].y==y){
-            gameState.fragmentList[index].ySpeed=-2;
-        }else{
-            gameState.fragmentList[index].ySpeed=-1;
-        }
-
-        if(gameState.fragmentList[index].x==x){
-            gameState.fragmentList[index].xSpeed=-1;
-        }else{
-            gameState.fragmentList[index].xSpeed=1;
-        }
-    }
-    gameState.currentFragmentIndex=8;//should alway be 8 if it works right
-}
 
 void AddBrickFragments(meta_tile *brickBlock,int y, int x){
         memset(brickBlock,0,sizeof(meta_tile));
-    if(gameState.currentFragmentIndex>5){
-        addBricksWhenFull(y,x);
+    /*if(gameState.currentFragmentIndex>5){
+        addBricksWhenFull(y,x); SEGFAULT hell
         return;
 
-    }
+    }*/
     SDL_Log("adding fragment");
     //memset(&gameState.currentFragmentIndex,0,sizeof(brickFragments)*4);
+    if(gameState.currentFragmentIndex+4>8){
+        gameState.currentFragmentIndex=0;//the enligtened way
+    }
     for(int i = 0; i<4;i++){
         int index = gameState.currentFragmentIndex+i;
+        if(index>7){
+            return;
+        }
         gameState.fragmentList[index].frames=0;
         gameState.fragmentList[index].w=8;
         gameState.fragmentList[index].h=8;
