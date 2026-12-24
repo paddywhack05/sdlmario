@@ -83,6 +83,7 @@ int main(int argc, char* argv[]){
     //marioSetStarPower(&mario);
     bool spinLock=false;
     while (running) {
+        bool wheelEvent=false;
         //startTicks=SDL_GetTicks();
         startTicks=SDL_GetTicksNS();
         while(SDL_PollEvent(&event)){
@@ -106,7 +107,14 @@ int main(int argc, char* argv[]){
                 spinLock=true;
             }
             break;
+            case SDL_EVENT_MOUSE_WHEEL:
+               mouseState.scrlWheel=(int)event.wheel.integer_y;
+               wheelEvent=true;
+            break;
         }
+        }
+        if(!wheelEvent){
+            mouseState.scrlWheel=0;
         }
         while(spinLock){
             SDL_PumpEvents();

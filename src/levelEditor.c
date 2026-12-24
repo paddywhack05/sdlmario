@@ -5,6 +5,8 @@
 #include "../include/level.h"
 #include "../include/tiles.h"
 #include "../include/animation.h"
+#include "../include/enemyData.h"
+#include "../include/enemy.h"
 #include <SDL3/SDL.h>
 EditorState editorState;
 MouseState mouseState;
@@ -25,7 +27,17 @@ void initLevelEditor(SDL_Renderer *renderer){
     editorState.selectedBlock=0;
     editorState.btnOffset=0;
 }
-
+void renderEnemyMap(SDL_Renderer *renderer){    
+    for(int i = 0;i<15;i++){
+        for(int j = 0;j<18;j++){
+            if(enemyMap[i][j+mapOffSet]>0&&enemyMap[i][j+mapOffSet]<ENEMYEND){
+                Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
+                
+            }
+            //enemyMap[i][j+mapOffSet];
+        }
+    }
+}
 SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
         SDL_FRect bg_frect={
         .w=width,
@@ -302,13 +314,17 @@ goto skip;
         editorState.btnOffset--;
         }
     }
+    SDL_Log("%d",mouseState.scrlWheel);
+    if(mouseState.scrlWheel&&editorState.btnOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<LEVELTILE_MAX){//the negatives are because up is down
+        editorState.btnOffset-=mouseState.scrlWheel;
+    }
     makeMouseStruct();
     updateMapOffSet();
     updateFlashState();
     makeButtons();
-    SDL_Log("mx: %f, my: %f, rMbtn: %d, mMbtn: %d,lMbtn: %d",mouseState.x,mouseState.y,mouseState.rMouseBtn,mouseState.mMouseBtn,mouseState.lMouseBtn);
+    //SDL_Log("mx: %f, my: %f, rMbtn: %d, mMbtn: %d,lMbtn: %d",mouseState.x,mouseState.y,mouseState.rMouseBtn,mouseState.mMouseBtn,mouseState.lMouseBtn);
     if(mouseState.x>sideBar.x&&mouseState.x<sideBar.x+sideBar.w){
-        SDL_Log("sidebar");
+        //SDL_Log("sidebar");
         sideBarSelect();
     }
     else if(mouseState.x>editorState.gameRect.x&&mouseState.x<editorState.gameRect.x+editorState.gameRect.w){

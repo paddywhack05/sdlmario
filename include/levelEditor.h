@@ -24,8 +24,10 @@ typedef struct{
 typedef struct{
     float x;
     float y;
+    int scrlWheel;
     bool rMouseBtn;
     bool mMouseBtn;
     bool lMouseBtn;
 }MouseState;
+extern MouseState mouseState;
 #endif
