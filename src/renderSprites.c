@@ -57,7 +57,40 @@ SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
     }
     return selectFrect;
 }
-
+void getEnemySelectFrect(int id,SDL_FRect *selectFrect){
+        switch (id)
+        {
+            
+        case GREENKOOPA:
+            //same as piranha
+        case GREENPARATROOPAJUMP:
+            //also same
+        case PIRANHAPLANT:
+            if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
+                selectFrect->y+=32*UNDERWORLD;
+            }else{
+                goto default_case;
+            }
+            break;  
+        case REDKOOPA:
+            selectFrect->y+=32*CASTLE;
+            break;    
+        case HAMMERBRO:
+            if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
+                selectFrect->y+=32*UNDERWORLD;
+            }else{
+                goto default_case;
+            }
+            break;
+        case SPINY: 
+        case LAKITU:
+        break;   
+        default:
+            default_case:
+            selectFrect->y+=32*gameState.levelPallete;
+            break;
+        }
+}
 void RenderSprites(SDL_Renderer *renderer,int layer){
     //if(gameState.currentEnemyIndex>0){
         for(int i = 0; i<6/*gameState.currentEnemyIndex*/;i++){
@@ -91,38 +124,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             }//108
             SDL_FRect selectFrect = gameState.enemyList[i].selectFrect;
             if(texture==enemyTexture){
-                switch (gameState.enemyList[i].id)
-                {
-                    
-                case GREENKOOPA:
-                    //same as piranha
-                case GREENPARATROOPAJUMP:
-                    //also same
-                case PIRANHAPLANT:
-                    if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
-                        selectFrect.y+=32*UNDERWORLD;
-                    }else{
-                        goto default_case;
-                    }
-                    break;  
-                case REDKOOPA:
-                    selectFrect.y+=32*CASTLE;
-                    break;    
-                case HAMMERBRO:
-                    if(gameState.levelPallete==CASTLE||gameState.levelPallete==UNDERWORLD){
-                        selectFrect.y+=32*UNDERWORLD;
-                    }else{
-                        goto default_case;
-                    }
-                    break;
-                case SPINY: 
-                case LAKITU:
-                break;   
-                default:
-                    default_case:
-                    selectFrect.y+=32*gameState.levelPallete;
-                    break;
-                }
+                getEnemySelectFrect(gameState.enemyList[i].id,&selectFrect);
                 //selectFrect.y+=32*gameState.levelPallete;
             }else{
                 if((!(gameState.enemyList[i].id==YPLATFORM||gameState.enemyList[i].id==SCALEPLATFORM||gameState.enemyList[i].id==DROPPLATFORM||gameState.enemyList[i].id==RAILPLATFORM))||!(gameState.enemyList[i].id>PLATFORMSTART&&gameState.enemyList[i].id<PLATFORMEND)){

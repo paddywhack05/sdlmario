@@ -1,5 +1,7 @@
 #include "../include/levelEditor.h"
 #include "../include/rendering.h"
+#include "../include/renderSprites.h"
+#include "../include/textures.h"
 #include "../include/constants.h"
 #include "../include/camera.h"
 #include "../include/level.h"
@@ -27,16 +29,74 @@ void initLevelEditor(SDL_Renderer *renderer){
     editorState.selectedBlock=0;
     editorState.btnOffset=0;
 }
-void renderEnemyMap(SDL_Renderer *renderer){    
+
+void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
+        SDL_Log("enemy %d",id);//why keep id if the enemy struct contains the id i hear the crowd SCREAM
+        //because the id the enemy map stores and the one the array of Enemy structs gives you are different for platforms
+        //big diff no but still if you want to know if a platform moves up or down you wouldnt be able to tell with just the enemy.id
+    SDL_FRect  selectFrect=enemy->selectFrect;
+    getEnemySelectFrect(id,&selectFrect);
+    SDL_FRect destFrect;
+    destFrect.h=(float)enemy->h;
+    destFrect.w=(float)enemy->w;
+    destFrect.x=(float)(enemy->x-RcameraPos);
+    destFrect.y=(float)(enemy->y);
+    //SDL_RenderFillRect(renderer,&destFrect);
+    SDL_RenderTexture(renderer,enemyTexture,&selectFrect,&destFrect);
+}
+void renderFrenzy(SDL_Renderer *renderer,Enemy *enemy, int numSpawn){
+    for(int i=0;i<numSpawn;i++){
+        SDL_Log("%d",i);
+        renderEnemy(renderer,enemy->id,enemy);
+        enemy->x+=24;
+        enemy->hitBox.x+=24;
+    }
+}
+void renderEnemyMap(SDL_Renderer *renderer){
+    drawColor(renderer,greenColor);
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             if(enemyMap[i][j+mapOffSet]>0&&enemyMap[i][j+mapOffSet]<ENEMYEND){
+
+                if(enemyMap[i][j+mapOffSet]>ENMEMYMULTIS){
+                    switch (enemyMap[i][j+mapOffSet])
+                    {
+                    case TWOGOOMBAS:
+                    Enemy enemy = pEnemyStructArray[GOOMBA];
+                    enemy.x+=(j+mapOffSet)*16;
+                    enemy.y+=i*16;
+                    enemy.hitBox.x+=enemy.x;
+                    enemy.hitBox.y+=enemy.y;
+                        renderFrenzy(renderer,&enemy,2);
+                        break;
+                    case THREEGOOMBAS:
+                    Enemy enemy2 = pEnemyStructArray[GOOMBA];
+                    enemy2.x+=(j+mapOffSet)*16;
+                    enemy2.y+=i*16;
+                    enemy2.hitBox.x+=enemy2.x;
+                    enemy2.hitBox.y+=enemy2.y;
+                        renderFrenzy(renderer,&enemy2,3);
+                    break;
+                    default:
+                        break;
+                    }
+                    SDL_RenderRect(renderer,&(SDL_FRect){.x=(j*16)-(int)RcameraPos%16,.y=i*16,.w=16,.h=16});
+                    continue;
+                }
+
                 Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
-                
+                enemy.x+=(j+mapOffSet)*16;
+                enemy.y+=i*16;
+                enemy.hitBox.x+=enemy.x;
+                enemy.hitBox.y+=enemy.y;
+                renderEnemy(renderer,enemyMap[i][j+mapOffSet],&enemy);
+                SDL_RenderRect(renderer,&(SDL_FRect){.x=(j*16)-(int)RcameraPos%16,.y=i*16,.w=16,.h=16});
             }
+            //whoever made DRY im sorry
             //enemyMap[i][j+mapOffSet];
         }
     }
+        drawColor(renderer,tileColor);
 }
 SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
         SDL_FRect bg_frect={
@@ -49,6 +109,7 @@ SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_RenderFillRect(renderer,&bg_frect);
     drawColor(renderer,tileColor);
     renderTileMap(renderer);
+    renderEnemyMap(renderer);
     SDL_SetRenderTarget(renderer,NULL);
     SDL_RenderClear(renderer);
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
@@ -314,7 +375,6 @@ goto skip;
         editorState.btnOffset--;
         }
     }
-    SDL_Log("%d",mouseState.scrlWheel);
     if(mouseState.scrlWheel&&editorState.btnOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<LEVELTILE_MAX){//the negatives are because up is down
         editorState.btnOffset-=mouseState.scrlWheel;
     }
