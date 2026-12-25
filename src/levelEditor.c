@@ -40,14 +40,18 @@ void initLevelEditor(SDL_Renderer *renderer){
             SDL_Log("Error loading tile names");
             return;
         }
-        char *stringData = (char*)data;
-        int curIndex=0;
-        char buffer[40];//buffer for current enum to be stored
+        char *stringData = (char*)data;//come on down to segfault town
+        size_t curIndex=0;
+        char buffer[40]={0};//buffer for current enum to be stored
         int bufferIndex=0;
-        tileDescriptor = SDL_malloc(sizeof(char*)*LEVELTILE_MAX);
+        tileDescriptor = SDL_malloc(sizeof(char*)*(LEVELTILE_MAX+1));//+1 because enums start at 0
         for(size_t i = 0;i<size;i++){
+            if(bufferIndex>39){
+                SDL_Log("long ass dumb ass name buffer overflow");
+                SDL_Quit();
+            }
             if(stringData[i]==','){
-                char * str = SDL_malloc((bufferIndex)*sizeof(char));
+                char * str = SDL_malloc((bufferIndex+1)*sizeof(char));//I HATE C STRINGS
                 strcpy(str,&buffer[0]);
                 tileDescriptor[curIndex]=str;
                 memset(&buffer[0],0,sizeof(char)*40);
@@ -55,7 +59,8 @@ void initLevelEditor(SDL_Renderer *renderer){
                 bufferIndex=0;
                 continue;
             }
-            if(stringData[i]=='\n'||stringData[i]=='\t'||stringData[i]==' '){
+            if(stringData[i]=='\n'||stringData[i]=='\r'||stringData[i]=='\t'||stringData[i]==' '||stringData[i]=='\0'){//horrrrrrayyyyy
+                bufferIndex=0;//breaks on windows without his
                 continue;
             }
             buffer[bufferIndex]=stringData[i];
@@ -64,10 +69,11 @@ void initLevelEditor(SDL_Renderer *renderer){
         }
         for(size_t j=0;j<curIndex;j++){
             SDL_Log("%s",tileDescriptor[j]);
-            if(curIndex==LEVELTILE_MAX+1){//+1 must be from the final curindex++ in loop
+            if(curIndex==LEVELTILE_MAX){
                 SDL_Log("perffect");
             }
         }
+        SDL_free(data);
 }
 
 void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
@@ -235,12 +241,11 @@ if(sideBar.w>(2*editorState.current_h/15)+20){
         SDL_FRect btn=editorState.allButtons[i].btnFrect;
     SDL_RenderRect(renderer,&btn);
     SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
-    if(sideBar.w>(2*editorState.current_h/15)+20){
+    if(sideBar.w>(2*editorState.current_h/15)+20){//welcome to segfault town
 
     size_t strsize = strlen(tileDescriptor[i]);
     int *IndexArray=SDL_malloc((strsize)*sizeof(int));
-    stringToSelectFrectIndexes(IndexArray,tileDescriptor[i],strsize+1);
-    SDL_Log("index array%d",IndexArray[0]);
+    stringToSelectFrectIndexes(IndexArray,tileDescriptor[i],strsize);
     float textWidth=btn.w/6;
     float totalLen = (textWidth)*strsize;
     float startX=btn.x+(btn.w/2) - totalLen/2;
@@ -256,7 +261,7 @@ if(sideBar.w>(2*editorState.current_h/15)+20){
     if(i%2==1){
         dstFrect.y+=dstFrect.h;
     }
-        renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
+    renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
     SDL_free(IndexArray);
     }
     }

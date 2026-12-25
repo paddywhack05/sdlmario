@@ -24,8 +24,11 @@ add_executable(
 )
 if(MSVC)
   target_compile_options(${PROJECT_NAME}  PRIVATE /W4)
+  elseif(WIN32)#mingw
+  target_compile_options(${PROJECT_NAME} PRIVATE -g -Wall -Wextra)
 else()
-  target_compile_options(${PROJECT_NAME}  PRIVATE -Wall -Wextra)
+  target_compile_options(${PROJECT_NAME} PRIVATE -g -Wall -Wextra -fsanitize=address,undefined)
+  target_link_options(${PROJECT_NAME} PRIVATE -fsanitize=address,undefined)
 endif()
 
 #add all headers to include
