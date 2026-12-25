@@ -44,6 +44,7 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/imgs" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/imgs"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/img_cache" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/img_cache"
     COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/levels" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/levels"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/config" "$<TARGET_FILE_DIR:${PROJECT_NAME}>/config"
 )
 # Link to the actual SDL3 library.
 target_link_libraries(mario PRIVATE SDL3_image::SDL3_image SDL3::SDL3)##

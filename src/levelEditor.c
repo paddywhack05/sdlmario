@@ -9,10 +9,12 @@
 #include "../include/animation.h"
 #include "../include/enemyData.h"
 #include "../include/enemy.h"
+#include "../include/ui.h"
 #include <SDL3/SDL.h>
 EditorState editorState;
 MouseState mouseState;
 SDL_FRect sideBar={0};
+char ** tileDescriptor=NULL;//!you have to free this and everything thats in it n good place now because when ur in the level editor you are stuck
 #define NUM_BTNS 16
 void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
@@ -28,6 +30,44 @@ void initLevelEditor(SDL_Renderer *renderer){
 
     editorState.selectedBlock=0;
     editorState.btnOffset=0;
+    char path[1024];
+    size_t size;
+    void *data;
+        SDL_Log("%s",SDL_GetError());
+        SDL_snprintf(path,1024,"%sconfig/tiles.txt",SDL_GetBasePath());
+        data = SDL_LoadFile(&path[0],&size);
+        if(data==NULL){
+            SDL_Log("Error loading tile names");
+            return;
+        }
+        char *stringData = (char*)data;
+        int curIndex=0;
+        char buffer[40];//buffer for current enum to be stored
+        int bufferIndex=0;
+        tileDescriptor = SDL_malloc(sizeof(char*)*LEVELTILE_MAX);
+        for(size_t i = 0;i<size;i++){
+            if(stringData[i]==','){
+                char * str = SDL_malloc((bufferIndex)*sizeof(char));
+                strcpy(str,&buffer[0]);
+                tileDescriptor[curIndex]=str;
+                memset(&buffer[0],0,sizeof(char)*40);
+                curIndex++;
+                bufferIndex=0;
+                continue;
+            }
+            if(stringData[i]=='\n'||stringData[i]=='\t'||stringData[i]==' '){
+                continue;
+            }
+            buffer[bufferIndex]=stringData[i];
+            bufferIndex++;
+            buffer[bufferIndex]='\0';
+        }
+        for(size_t j=0;j<curIndex;j++){
+            SDL_Log("%s",tileDescriptor[j]);
+            if(curIndex==LEVELTILE_MAX+1){//+1 must be from the final curindex++ in loop
+                SDL_Log("perffect");
+            }
+        }
 }
 
 void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
@@ -147,6 +187,26 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_RenderRect(renderer,&sideBar);
     SDL_RenderFillRect(renderer,&sideBar);
     drawColor(renderer,greenColor);
+    SDL_FRect CharSelectFrects[41];
+if(sideBar.w>(2*editorState.current_h/15)+20){
+    for (int i = 0;i<40;i++){
+            //SDL_Log("aaaaa");
+        int yPadding=8;
+        int xPadding=(i*8)+264 + i;
+        //+9
+        if(i>15&&i<32){
+            yPadding+=9;
+            xPadding-=(16*8)+16;
+        }else if(i>31){
+            yPadding+=18;
+            xPadding-=(32*8)+32;
+        }
+        CharSelectFrects[i].x=(float)xPadding;
+        CharSelectFrects[i].y=(float)yPadding;
+        CharSelectFrects[i].w=8;
+        CharSelectFrects[i].h=8;
+    } 
+}
     for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
         if(i>=LEVELTILE_MAX){//i dont think the game trips to much about this one tho
             break;
@@ -175,6 +235,30 @@ void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
         SDL_FRect btn=editorState.allButtons[i].btnFrect;
     SDL_RenderRect(renderer,&btn);
     SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
+    if(sideBar.w>(2*editorState.current_h/15)+20){
+
+    size_t strsize = strlen(tileDescriptor[i]);
+    int *IndexArray=SDL_malloc((strsize)*sizeof(int));
+    stringToSelectFrectIndexes(IndexArray,tileDescriptor[i],strsize+1);
+    SDL_Log("index array%d",IndexArray[0]);
+    float textWidth=btn.w/6;
+    float totalLen = (textWidth)*strsize;
+    float startX=btn.x+(btn.w/2) - totalLen/2;
+    if(startX<0){
+        startX=0;
+    }
+    SDL_FRect dstFrect={
+        .x=startX,
+        .y=btn.y+btn.h+5,
+        .w=textWidth,
+        .h=textWidth,
+    };
+    if(i%2==1){
+        dstFrect.y+=dstFrect.h;
+    }
+        renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
+    SDL_free(IndexArray);
+    }
     }
     drawColor(renderer,grey);
 }
@@ -198,7 +282,7 @@ void makeButtons(){
             SDL_FRect btn={
             .h=(editorState.current_h/5)/3,
             .w=(editorState.current_h/5)/3,
-            .x=10+(editorState.current_h/5)/3,
+            .x=10*(sideBar.w/100)+(editorState.current_h/5)/3,
             .y=(((editorState.current_h/15))*((i-1)-editorState.btnOffset)),
         };
         editorState.allButtons[i].id=i;
