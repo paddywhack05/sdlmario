@@ -21,15 +21,22 @@ void setUpEditorRenderer(SDL_Renderer *renderer){
     
 }
 void initLevelEditor(SDL_Renderer *renderer){
-    memset(&editorState.allButtons[0],0,sizeof(Button) * LEVELTILE_MAX);
+    memset(&editorState.allButtons[0],0,sizeof(Button) * (LEVELTILE_MAX));
     for(int i = 0;i<LEVELTILE_MAX;i++){
         editorState.allButtons[i].id=i;
+    }
+    memset(&editorState.enemyButtons[0],0,sizeof(Button) * (ENEMYEND));
+    for(int i = 0;i<ENEMYEND;i++){
+        editorState.enemyButtons[i].id=i;
     }
 
     SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
 
     editorState.selectedBlock=0;
     editorState.btnOffset=0;
+    editorState.mode=EDITOR_TILEMODE;
+    editorState.selectedEnemy=0;
+    editorState.enemyOffset=0;
     char path[1024];
     size_t size;
     void *data;
@@ -180,19 +187,13 @@ SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h
     //SDL_GetRenderLogicalPresentationRect(renderer, &gameRect);
     return newGameRect;
 }
-
-void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
-    SDL_Color grey ={
+void renderTileBtns(SDL_Renderer *renderer){
+       SDL_Color grey ={
         .r=50,
         .g=50,
         .b=50,
         .a=255,
     };
-    drawColor(renderer,grey);
-//(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x
-    SDL_RenderRect(renderer,&sideBar);
-    SDL_RenderFillRect(renderer,&sideBar);
-    drawColor(renderer,greenColor);
     SDL_FRect CharSelectFrects[41];
 if(sideBar.w>(2*editorState.current_h/15)+20){
     for (int i = 0;i<40;i++){
@@ -267,7 +268,35 @@ if(sideBar.w>(2*editorState.current_h/15)+20){
     }
     drawColor(renderer,grey);
 }
-void makeButtons(){
+void renderEnemyBtns(SDL_Renderer *renderer){
+for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
+        if(i>=ENEMYEND){
+            break;
+        }
+        Button btn = editorState.enemyButtons[i];
+        Enemy enemy = pEnemyStructArray[btn.id];
+        SDL_RenderTexture(renderer,enemyTexture,&enemy.selectFrect,&btn.btnFrect);
+    }
+}
+void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
+       SDL_Color grey ={
+        .r=50,
+        .g=50,
+        .b=50,
+        .a=255,
+    };
+    drawColor(renderer,grey);
+//(editorState.current_w-editorState.gameRect.w)-editorState.gameRect.x
+    SDL_RenderRect(renderer,&sideBar);
+    SDL_RenderFillRect(renderer,&sideBar);
+    drawColor(renderer,greenColor);
+if(editorState.mode==EDITOR_TILEMODE){
+    renderTileBtns(renderer);
+}else if(editorState.mode==EDITOR_ENEMYMODE){
+    renderEnemyBtns(renderer);
+}
+}
+void makeTileBtns(){
     if(sideBar.w>(2*editorState.current_h/15)+20){
         for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
         if(i>=LEVELTILE_MAX){//if you want the game to freak out make it just a greater than
@@ -316,6 +345,35 @@ void makeButtons(){
         sideBar.x=0;
     sideBar.y=0;
 }
+void makeEnemyBtns(){
+    for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
+        if(i>=ENEMYEND){//if you want the game to freak out make it just a greater than
+            break;
+        }
+        float xScaleFactor= editorState.gameRect.w / width;
+        float yScaleFactor= editorState.gameRect.h / height;
+        SDL_FRect btn={
+            .h=pEnemyStructArray[i].h*yScaleFactor,//(editorState.current_h/5)/3,
+            .w=pEnemyStructArray[i].w*xScaleFactor,//(editorState.current_h/5)/3,
+            .x=0,
+            .y=24*yScaleFactor*(i-editorState.enemyOffset),
+        };
+        editorState.enemyButtons[i].id=i;
+        editorState.enemyButtons[i].btnFrect=btn;
+    }
+    //    SDL_RenderRect(renderer,&btn);
+    //SDL_RenderTexture(renderer,blockTexture,&selectFrect,&btn);
+        sideBar.x=0;
+    sideBar.y=0;
+
+}
+void makeButtons(){
+    if(editorState.mode==EDITOR_TILEMODE){
+        makeTileBtns();
+    }else if(editorState.mode==EDITOR_ENEMYMODE){
+        makeEnemyBtns();
+    }
+}
 void makeMouseStruct(){
     SDL_PumpEvents();
     SDL_MouseButtonFlags mouseBtns;
@@ -339,27 +397,8 @@ void makeMouseStruct(){
         mouseState.mMouseBtn=false;
     }
 }
+void tileSelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,float yScaleFactor){
 
-void selectBox(SDL_Renderer *renderer){
-    float xScaleFactor= editorState.gameRect.w / width;
-    float yScaleFactor= editorState.gameRect.h / height;
-    float gameMouseX = mouseState.x-editorState.gameRect.x;
-    float gameMouseY = mouseState.y-editorState.gameRect.y;
-
-    gameMouseX/=xScaleFactor;//scale big thing to <256
-    gameMouseY/=yScaleFactor;//to <240
-
-    SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
-    //width,height;
-    SDL_Log("scale x:%f,scale y:%f",xScaleFactor,yScaleFactor);
-    //((int)RcameraPos%16)
-
-    int tileX=((int)gameMouseX+((int)RcameraPos%16)) >>4;
-    int tileY=(int)gameMouseY>>4;
-    if(tileX<0||tileX>15||tileY>14||tileY<0){
-
-        return;
-    }
     SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
     SDL_FRect hoveredTile={
         .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
@@ -400,6 +439,109 @@ void selectBox(SDL_Renderer *renderer){
     //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
     //SDL_RenderRect();
 }
+void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,float yScaleFactor){
+
+    SDL_FRect hoveredTile={
+        .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
+        .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
+        .w=16*xScaleFactor,//scale up no longer renders in the texture
+        .h=16*yScaleFactor,//unscale
+    };
+    Enemy *enemy=&pEnemyStructArray[editorState.selectedEnemy];
+    SDL_FRect destFrect;
+    destFrect.h=enemy->h*yScaleFactor;
+    destFrect.w=enemy->w*xScaleFactor;
+    destFrect.x=((enemy->x)*xScaleFactor)+hoveredTile.x;
+    destFrect.y=((enemy->y)*yScaleFactor)+hoveredTile.y;
+    SDL_FRect selectFrect=pEnemyStructArray[editorState.selectedEnemy].selectFrect;
+    getEnemySelectFrect(pEnemyStructArray[editorState.selectedEnemy].id,&selectFrect);
+    SDL_SetTextureAlphaMod(enemyTexture, 128);
+    SDL_RenderTexture(renderer,enemyTexture,&selectFrect,&destFrect);
+    SDL_SetTextureAlphaMod(enemyTexture, 255);
+    drawColor(renderer,greenColor);
+    SDL_RenderRect(renderer,&hoveredTile);
+    //SDL_RenderFillRect(renderer,&hoveredTile);
+    if(mouseState.lMouseBtn){
+        if(enemyMap[tileY][tileX+mapOffSet]!=editorState.selectedEnemy){
+        enemyMap[tileY][tileX+mapOffSet] = pEnemyStructArray[editorState.selectedEnemy].id;
+        }
+    }else if(mouseState.rMouseBtn){
+        if(enemyMap[tileY][tileX+mapOffSet]!=editorState.selectedEnemy){
+        editorState.selectedEnemy = enemyMap[tileY][tileX+mapOffSet];
+        }
+    }
+    
+    //SDL_RenderFillRect(renderer,&hoveredTile);
+    //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
+    //SDL_RenderRect();
+}
+void selectBox(SDL_Renderer *renderer){
+    float xScaleFactor= editorState.gameRect.w / width;
+    float yScaleFactor= editorState.gameRect.h / height;
+    float gameMouseX = mouseState.x-editorState.gameRect.x;
+    float gameMouseY = mouseState.y-editorState.gameRect.y;
+
+    gameMouseX/=xScaleFactor;//scale big thing to <256
+    gameMouseY/=yScaleFactor;//to <240
+
+    SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
+    //width,height;
+    SDL_Log("scale x:%f,scale y:%f",xScaleFactor,yScaleFactor);
+    //((int)RcameraPos%16)
+
+    int tileX=((int)gameMouseX+((int)RcameraPos%16)) >>4;
+    int tileY=(int)gameMouseY>>4;
+    if(tileX<0||tileX>15||tileY>14||tileY<0){
+
+        return;
+    }
+    if(editorState.mode==EDITOR_TILEMODE){
+        tileSelect(renderer,tileX,tileY,xScaleFactor,yScaleFactor);
+    }else if(editorState.mode==EDITOR_ENEMYMODE){
+        enemySelect(renderer,tileX,tileY,xScaleFactor,yScaleFactor);
+    }
+    /*
+    SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
+    SDL_FRect hoveredTile={
+        .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
+        .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
+        .w=16*xScaleFactor,//scale up no longer renders in the texture
+        .h=16*yScaleFactor,//unscale
+    };
+    SDL_FRect selectFrect = pLevelTiles[editorState.selectedBlock].tile_frect;
+        if(gameState.specialPallete&&pLevelTiles[editorState.selectedBlock].tile_Pallete==TILE_PIPES){
+        switch(gameState.specialPallete){
+            case MUSHROOM_SPECIAL:
+            selectFrect.y+=168;
+            break;
+            case SNOW_SPECIAL:
+            selectFrect.y+=168;
+            selectFrect.x+=164;
+            break;
+        }
+        }else{
+            selectFrect = getBlockFrect(pLevelTiles[editorState.selectedBlock].tile_frect,pLevelTiles[editorState.selectedBlock].tile_Pallete);
+        }
+    SDL_SetTextureAlphaMod(blockTexture, 128);
+    SDL_RenderTexture(renderer,blockTexture,&selectFrect,&hoveredTile);
+    SDL_SetTextureAlphaMod(blockTexture, 255);
+    drawColor(renderer,greenColor);
+    SDL_RenderRect(renderer,&hoveredTile);
+    //SDL_RenderFillRect(renderer,&hoveredTile);
+    if(mouseState.lMouseBtn){
+        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
+        tileMap[tileY][tileX+mapOffSet] = pLevelTiles[editorState.selectedBlock];
+        }
+    }else if(mouseState.rMouseBtn){
+        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
+        editorState.selectedBlock = tileMap[tileY][tileX+mapOffSet].tile_type;
+        }
+    }
+    //SDL_RenderFillRect(renderer,&hoveredTile);
+    //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
+    //SDL_RenderRect();
+    */
+}
 void scaleSideBar(){
    // sideBar
        sideBar.w=editorState.current_w/5;
@@ -409,13 +551,25 @@ void scaleSideBar(){
 }
 
 void sideBarSelect(){
-
-if(mouseState.lMouseBtn||mouseState.rMouseBtn){
-    for(int i = editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
-        SDL_FRect btn = editorState.allButtons[i].btnFrect;
-        if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
-            if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){
-                editorState.selectedBlock = i;
+if(editorState.mode==EDITOR_TILEMODE){
+    if(mouseState.lMouseBtn||mouseState.rMouseBtn){
+        for(int i = editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
+            SDL_FRect btn = editorState.allButtons[i].btnFrect;
+            if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
+                if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){
+                    editorState.selectedBlock = i;
+                }
+            }
+        }
+    }
+}else if(editorState.mode==EDITOR_ENEMYMODE){
+        if(mouseState.lMouseBtn||mouseState.rMouseBtn){
+        for(int i = editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
+            SDL_FRect btn = editorState.enemyButtons[i].btnFrect;
+            if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
+                if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){
+                    editorState.selectedEnemy = i;
+                }
             }
         }
     }
@@ -456,17 +610,35 @@ goto skip;
         RcameraPos=SDL_floor(cameraPos);
     }
     if(keyboardState[SDL_SCANCODE_DOWN]){//i know up is down again
-        if(editorState.btnOffset<LEVELTILE_MAX){
-        editorState.btnOffset++;
+        if(editorState.btnOffset<LEVELTILE_MAX&&editorState.mode==EDITOR_TILEMODE){
+            editorState.btnOffset++;
+            
+        }else if(editorState.mode==EDITOR_ENEMYMODE&&editorState.enemyOffset<ENEMYEND){
+        editorState.enemyOffset++;
         }
     }else if(keyboardState[SDL_SCANCODE_UP]){
-        if(editorState.btnOffset>0){
-        editorState.btnOffset--;
+        if(editorState.btnOffset>0&&editorState.mode==EDITOR_TILEMODE){
+            editorState.btnOffset--;
+        }else if(editorState.enemyOffset>0&&editorState.mode==EDITOR_ENEMYMODE){
+            editorState.enemyOffset--;
         }
+
     }
-    if(mouseState.scrlWheel&&editorState.btnOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<LEVELTILE_MAX){//the negatives are because up is down
+    static bool ePress=0;
+    if(keyboardState[SDL_SCANCODE_E]){
+        if(!ePress){
+        ePress=true;
+        editorState.mode=!editorState.mode;//should flip 0 to 1 1 to 0
+        }
+    }else{
+        ePress=false;
+    }
+    if(editorState.mode==EDITOR_TILEMODE&&mouseState.scrlWheel&&editorState.btnOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<LEVELTILE_MAX){//the negatives are because up is down
         editorState.btnOffset-=mouseState.scrlWheel;
+    }else if(editorState.mode==EDITOR_ENEMYMODE&&mouseState.scrlWheel&&editorState.enemyOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<ENEMYEND){
+        editorState.enemyOffset-=mouseState.scrlWheel;
     }
+    SDL_Log("selected enemy %d",editorState.selectedEnemy);
     makeMouseStruct();
     updateMapOffSet();
     updateFlashState();
