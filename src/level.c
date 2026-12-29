@@ -615,7 +615,7 @@ void loadLevel(int level,int world){
     SDL_free(levelPath);
 }
 
-void mapToLevelData(char *path){
+void mapToLevelData(const char *path){
     size_t totalSize = ((((rows*cols)*2)*2)*3)+10;//the size is idk the biggest possible is all 3 digit nums which are represented as 111, so 4 chars total this is stupid
     char *LevelText = SDL_calloc(totalSize,sizeof(char));
     size_t curChar=0;

@@ -112,14 +112,20 @@ void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
         //because the id the enemy map stores and the one the array of Enemy structs gives you are different for platforms
         //big diff no but still if you want to know if a platform moves up or down you wouldnt be able to tell with just the enemy.id
     SDL_FRect  selectFrect=enemy->selectFrect;
+    SDL_Texture *texture=enemyTexture;
+    if(id>PLATFORMSTART&&id<PLATFORMEND){
+        texture=spriteTexture;
+    }
+    if(texture==enemyTexture){
     getEnemySelectFrect(id,&selectFrect);
+    }
     SDL_FRect destFrect;
     destFrect.h=enemy->h;
     destFrect.w=enemy->w;
     destFrect.x=(enemy->x-RcameraPos);
     destFrect.y=(enemy->y);
     //SDL_RenderFillRect(renderer,&destFrect);
-    SDL_RenderTexture(renderer,enemyTexture,&selectFrect,&destFrect);
+    SDL_RenderTexture(renderer,texture,&selectFrect,&destFrect);
 }
 void renderFrenzy(SDL_Renderer *renderer,Enemy *enemy, int numSpawn){
     for(int i=0;i<numSpawn;i++){
@@ -297,9 +303,13 @@ for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
         if(i>=ENEMYEND){
             break;
         }
+        SDL_Texture *texture =enemyTexture;
+        if(i>PLATFORMSTART&&i<PLATFORMEND){
+            texture=spriteTexture;
+        }
         Button btn = editorState.enemyButtons[i];
         Enemy enemy = pEnemyStructArray[btn.id];
-        SDL_RenderTexture(renderer,enemyTexture,&enemy.selectFrect,&btn.btnFrect);
+        SDL_RenderTexture(renderer,texture,&enemy.selectFrect,&btn.btnFrect);
     }
 }
 void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
@@ -465,6 +475,10 @@ void tileSelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,fl
 }
 void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,float yScaleFactor){
 
+    SDL_Texture *texture=enemyTexture;
+    if(editorState.selectedEnemy>PLATFORMSTART&&editorState.selectedEnemy<PLATFORMEND){
+        texture=spriteTexture;
+    }
     SDL_FRect hoveredTile={
         .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
         .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
@@ -477,17 +491,19 @@ void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,f
     destFrect.w=enemy->w*xScaleFactor;
     destFrect.x=((enemy->x)*xScaleFactor)+hoveredTile.x;
     destFrect.y=((enemy->y)*yScaleFactor)+hoveredTile.y;
-    SDL_FRect selectFrect=pEnemyStructArray[editorState.selectedEnemy].selectFrect;
+    SDL_FRect selectFrect=enemy->selectFrect;
+    if(texture==enemyTexture){
     getEnemySelectFrect(pEnemyStructArray[editorState.selectedEnemy].id,&selectFrect);
-    SDL_SetTextureAlphaMod(enemyTexture, 128);
-    SDL_RenderTexture(renderer,enemyTexture,&selectFrect,&destFrect);
-    SDL_SetTextureAlphaMod(enemyTexture, 255);
+    }
+    SDL_SetTextureAlphaMod(texture, 128);
+    SDL_RenderTexture(renderer,texture,&selectFrect,&destFrect);
+    SDL_SetTextureAlphaMod(texture, 255);
     drawColor(renderer,greenColor);
     SDL_RenderRect(renderer,&hoveredTile);
     //SDL_RenderFillRect(renderer,&hoveredTile);
     if(mouseState.lMouseBtn){
         if(enemyMap[tileY][tileX+mapOffSet]!=editorState.selectedEnemy){
-        enemyMap[tileY][tileX+mapOffSet] = pEnemyStructArray[editorState.selectedEnemy].id;
+        enemyMap[tileY][tileX+mapOffSet] = editorState.selectedEnemy;//no need for the struct cause enemy map is just Uint8 array of pointers and it breaks platforms
         }
     }else if(mouseState.rMouseBtn){
         if(enemyMap[tileY][tileX+mapOffSet]!=editorState.selectedEnemy){
@@ -524,47 +540,6 @@ void selectBox(SDL_Renderer *renderer){
     }else if(editorState.mode==EDITOR_ENEMYMODE){
         enemySelect(renderer,tileX,tileY,xScaleFactor,yScaleFactor);
     }
-    /*
-    SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
-    SDL_FRect hoveredTile={
-        .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
-        .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
-        .w=16*xScaleFactor,//scale up no longer renders in the texture
-        .h=16*yScaleFactor,//unscale
-    };
-    SDL_FRect selectFrect = pLevelTiles[editorState.selectedBlock].tile_frect;
-        if(gameState.specialPallete&&pLevelTiles[editorState.selectedBlock].tile_Pallete==TILE_PIPES){
-        switch(gameState.specialPallete){
-            case MUSHROOM_SPECIAL:
-            selectFrect.y+=168;
-            break;
-            case SNOW_SPECIAL:
-            selectFrect.y+=168;
-            selectFrect.x+=164;
-            break;
-        }
-        }else{
-            selectFrect = getBlockFrect(pLevelTiles[editorState.selectedBlock].tile_frect,pLevelTiles[editorState.selectedBlock].tile_Pallete);
-        }
-    SDL_SetTextureAlphaMod(blockTexture, 128);
-    SDL_RenderTexture(renderer,blockTexture,&selectFrect,&hoveredTile);
-    SDL_SetTextureAlphaMod(blockTexture, 255);
-    drawColor(renderer,greenColor);
-    SDL_RenderRect(renderer,&hoveredTile);
-    //SDL_RenderFillRect(renderer,&hoveredTile);
-    if(mouseState.lMouseBtn){
-        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
-        tileMap[tileY][tileX+mapOffSet] = pLevelTiles[editorState.selectedBlock];
-        }
-    }else if(mouseState.rMouseBtn){
-        if(tileMap[tileY][tileX+mapOffSet].tile_type!=editorState.selectedBlock){
-        editorState.selectedBlock = tileMap[tileY][tileX+mapOffSet].tile_type;
-        }
-    }
-    //SDL_RenderFillRect(renderer,&hoveredTile);
-    //SDL_Log("tile hovered:x %d,y %d",((int)gameMouseX+((int)RcameraPos%16)) >>4,(int)gameMouseY>>4);
-    //SDL_RenderRect();
-    */
 }
 void scaleSideBar(){
    // sideBar
@@ -598,6 +573,20 @@ if(editorState.mode==EDITOR_TILEMODE){
         }
     }
 }
+}
+void endLevelEditor(){
+    if(editorState.levelPath!=NULL){
+    SDL_free(editorState.levelPath);
+    editorState.levelPath=NULL;
+    }
+    if(tileDescriptor!=NULL){
+        for(int i = 0;i<LEVELTILE_MAX+1;i++){
+            if(tileDescriptor[i]!=NULL){
+                SDL_free(tileDescriptor[i]);
+            }
+        }
+        SDL_free(tileDescriptor);
+    }
 }
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){
 editorState.gameRect = renderLevelTexture(renderer,windowTexture);
