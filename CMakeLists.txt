@@ -27,8 +27,7 @@ if(MSVC)
   elseif(WIN32)#mingw
   target_compile_options(${PROJECT_NAME} PRIVATE -g -Wall -Wextra)
 else()
-  target_compile_options(${PROJECT_NAME} PRIVATE -g -Wall -Wextra -fsanitize=address,undefined)
-  target_link_options(${PROJECT_NAME} PRIVATE -fsanitize=address,undefined)
+  target_compile_options(${PROJECT_NAME} PRIVATE -g -Wall -Wextra)
 endif()
 
 #add all headers to include

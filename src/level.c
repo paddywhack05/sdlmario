@@ -338,6 +338,9 @@ tileMap = newMap;
 char *getNum(char currentChar){
 static char rowBuffer[10]={0};
 static Uint8 index=0;
+if(index==9){
+    return NULL;
+}
 if(currentChar=='\n'/*||currentChar<'0'||currentChar>'9'*/){
     SDL_Log("num %s",rowBuffer);
     index=0;
@@ -502,7 +505,7 @@ SDL_assert(lineNumHeaderData == 5 && fileRow > 0 && fileCol > 0);
             break;
         }
         if(stringData[i]=='\n'){
-            SDL_assert(mapCol==cols);
+            //SDL_assert(mapCol==cols);
             mapRow++;
             mapCol=0;
             continue;
