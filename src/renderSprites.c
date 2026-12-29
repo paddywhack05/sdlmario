@@ -107,10 +107,10 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             SDL_FRect hitbox = gameState.enemyList[i].hitBox;
             hitbox.x-=RcameraPos;
             SDL_FRect destFrect;
-            destFrect.h=(float)gameState.enemyList[i].h;
-            destFrect.w=(float)gameState.enemyList[i].w;
-            destFrect.x=(float)(gameState.enemyList[i].x)-RcameraPos;
-            destFrect.y=(float)(gameState.enemyList[i].y);
+            destFrect.h=gameState.enemyList[i].h;
+            destFrect.w=gameState.enemyList[i].w;
+            destFrect.x=(gameState.enemyList[i].x)-RcameraPos;
+            destFrect.y=(gameState.enemyList[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
             float angle=0;
             SDL_FPoint center={
@@ -154,10 +154,10 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
                 clonePlatform.y=(float)clonePy;
                 clonePlatform.hitBox.y=clonePlatform.y;
                 SDL_FRect CloneDestFrect;
-                CloneDestFrect.h=(float)clonePlatform.h;
-                CloneDestFrect.w=(float)clonePlatform.w;
-                CloneDestFrect.x=(float)(clonePlatform.x)-RcameraPos;
-                CloneDestFrect.y=(float)(clonePlatform.y);
+                CloneDestFrect.h=clonePlatform.h;
+                CloneDestFrect.w=clonePlatform.w;
+                CloneDestFrect.x=(clonePlatform.x)-RcameraPos;
+                CloneDestFrect.y=(clonePlatform.y);
                 CloneDestFrect=FRectToFlooredFRect(CloneDestFrect);
                 int PlatYindex=((int)clonePlatform.y)/16;
                 int PlatXindex=((int)clonePlatform.x+4)/16;
@@ -183,7 +183,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             drawColor(renderer,greenColor);
         if(gameState.enemyList[i].id){
             SDL_RenderRect(renderer,&hitbox);
-            if(!SDL_RenderPoint(renderer,(float)((gameState.enemyList[i].x+(gameState.enemyList[i].w/2))-RcameraPos),(float)(gameState.enemyList[i].y+gameState.enemyList[i].h))){
+            if(!SDL_RenderPoint(renderer,((gameState.enemyList[i].x+(gameState.enemyList[i].w/2))-RcameraPos),(gameState.enemyList[i].y+gameState.enemyList[i].h))){
                 SDL_Log("failure");
             }
         }
@@ -207,11 +207,11 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         //SDL_Log("render the coin animation");
         for(int i = 0;i<gameState.currentSpriteIndex;i++){
             SDL_FRect destFrect;
-            destFrect.h=(float)gameState.tempSprites[i].selectFrect.h;
-            destFrect.w=(float)gameState.tempSprites[i].selectFrect.w;
+            destFrect.h=gameState.tempSprites[i].selectFrect.h;
+            destFrect.w=gameState.tempSprites[i].selectFrect.w;
             //if you use Rcamera Pos here it looks weird
-            destFrect.x=(float)(gameState.tempSprites[i].x)-cameraPos;
-            destFrect.y=(float)(gameState.tempSprites[i].y);
+            destFrect.x=(gameState.tempSprites[i].x)-cameraPos;
+            destFrect.y=(gameState.tempSprites[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
             SDL_RenderTexture(renderer,spriteTexture,&gameState.tempSprites[i].selectFrect,&destFrect);
         }
@@ -230,8 +230,8 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
             SDL_FRect destFrect;
             destFrect.h=(float)gameState.fragmentList[i].h;
             destFrect.w=(float)gameState.fragmentList[i].w;
-            destFrect.x=(float)(gameState.fragmentList[i].x)-RcameraPos;
-            destFrect.y=(float)(gameState.fragmentList[i].y);
+            destFrect.x=(gameState.fragmentList[i].x)-RcameraPos;
+            destFrect.y=(gameState.fragmentList[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
             SDL_RenderTexture(renderer,spriteTexture,&selectFrect,&destFrect);
         }
@@ -246,8 +246,8 @@ void renderFireBalls(SDL_Renderer *renderer){
             selectfrect.x+=gameState.fireBalls[i].rotation*2+(gameState.fireBalls[i].rotation*8);
             destFrect.h=(float)gameState.fireBalls[i].h;
             destFrect.w=(float)gameState.fireBalls[i].w;
-            destFrect.x=(float)(gameState.fireBalls[i].x)-RcameraPos;
-            destFrect.y=(float)(gameState.fireBalls[i].y);
+            destFrect.x=(gameState.fireBalls[i].x)-RcameraPos;
+            destFrect.y=(gameState.fireBalls[i].y);
             destFrect=FRectToFlooredFRect(destFrect);
             SDL_RenderTexture(renderer,spriteTexture,&selectfrect,&destFrect);
         }

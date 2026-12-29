@@ -108,7 +108,7 @@ int main(int argc, char* argv[]){
             }
             break;
             case SDL_EVENT_MOUSE_WHEEL:
-               mouseState.scrlWheel=(int)event.wheel.integer_y;
+               mouseState.scrlWheel=event.wheel.integer_y;
                wheelEvent=true;
             break;
         }

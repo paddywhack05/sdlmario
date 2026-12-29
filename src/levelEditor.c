@@ -21,6 +21,10 @@ void setUpEditorRenderer(SDL_Renderer *renderer){
     
 }
 void initLevelEditor(SDL_Renderer *renderer){
+    char *levelPath = SDL_malloc(1024);
+    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
+    loadLevelFile(levelPath);
+    SDL_free(levelPath);
     memset(&editorState.allButtons[0],0,sizeof(Button) * (LEVELTILE_MAX));
     for(int i = 0;i<LEVELTILE_MAX;i++){
         editorState.allButtons[i].id=i;
@@ -90,10 +94,10 @@ void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
     SDL_FRect  selectFrect=enemy->selectFrect;
     getEnemySelectFrect(id,&selectFrect);
     SDL_FRect destFrect;
-    destFrect.h=(float)enemy->h;
-    destFrect.w=(float)enemy->w;
-    destFrect.x=(float)(enemy->x-RcameraPos);
-    destFrect.y=(float)(enemy->y);
+    destFrect.h=enemy->h;
+    destFrect.w=enemy->w;
+    destFrect.x=(enemy->x-RcameraPos);
+    destFrect.y=(enemy->y);
     //SDL_RenderFillRect(renderer,&destFrect);
     SDL_RenderTexture(renderer,enemyTexture,&selectFrect,&destFrect);
 }
