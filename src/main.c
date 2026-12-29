@@ -71,8 +71,8 @@ int main(int argc, char* argv[]){
     //mapToLevelData();now needs path not just global world level state
     //loadLevel(0,0);
     //loadLevel(55,0);
-    char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
+    char *levelPath = SDL_malloc(PATHLEN);
+    SDL_snprintf(levelPath,PATHLEN,"%slevels/editorExample.txt",SDL_GetBasePath());
     loadLevelFile(levelPath);
     SDL_free(levelPath);
 
@@ -135,7 +135,7 @@ int main(int argc, char* argv[]){
         }else{
             static bool startUp=1;
             if(startUp==1){
-                initLevelEditor(renderer);
+                initLevelEditor(renderer,window);
                 startUp=0;
             }
             runLevelEditor(renderer,window,keyboardState,windowTexture);

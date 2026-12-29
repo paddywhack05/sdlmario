@@ -6,7 +6,7 @@
 #define EDITOR_w 1920
 #define EDITOR_h 1080
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture);
-void initLevelEditor(SDL_Renderer *renderer);
+void initLevelEditor(SDL_Renderer *renderer,SDL_Window *window);
 typedef struct{
     int id;
     SDL_FRect btnFrect;//should be absolute screen position
@@ -19,6 +19,7 @@ typedef struct{
     int btnOffset;
     int enemyOffset;
     int mode;
+    const char * levelPath;//you own this and must free it
     SDL_FRect gameRect;
     Button allButtons[LEVELTILE_MAX];
     Button enemyButtons[ENEMYEND];

@@ -20,32 +20,12 @@ void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
     
 }
-void initLevelEditor(SDL_Renderer *renderer){
-    char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
-    loadLevelFile(levelPath);
-    SDL_free(levelPath);
-    memset(&editorState.allButtons[0],0,sizeof(Button) * (LEVELTILE_MAX));
-    for(int i = 0;i<LEVELTILE_MAX;i++){
-        editorState.allButtons[i].id=i;
-    }
-    memset(&editorState.enemyButtons[0],0,sizeof(Button) * (ENEMYEND));
-    for(int i = 0;i<ENEMYEND;i++){
-        editorState.enemyButtons[i].id=i;
-    }
-
-    SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
-
-    editorState.selectedBlock=0;
-    editorState.btnOffset=0;
-    editorState.mode=EDITOR_TILEMODE;
-    editorState.selectedEnemy=0;
-    editorState.enemyOffset=0;
-    char path[1024];
+void initTileDescriptors(){
+    char path[PATHLEN];
     size_t size;
     void *data;
         SDL_Log("%s",SDL_GetError());
-        SDL_snprintf(path,1024,"%sconfig/tiles.txt",SDL_GetBasePath());
+        SDL_snprintf(path,PATHLEN,"%sconfig/tiles.txt",SDL_GetBasePath());
         data = SDL_LoadFile(&path[0],&size);
         if(data==NULL){
             SDL_Log("Error loading tile names");
@@ -85,6 +65,46 @@ void initLevelEditor(SDL_Renderer *renderer){
             }
         }
         SDL_free(data);
+}
+static void SDLCALL fileDialogResult(void *userdata, const char * const *filelist, int filter){
+    SDL_Log("call returned, %s",*filelist);
+    if(*filelist==NULL){
+        return;
+    }
+    if(editorState.levelPath!=NULL){
+        SDL_free(editorState.levelPath);
+    }
+    editorState.levelPath = SDL_strdup(*filelist);
+    loadLevelFile(editorState.levelPath);
+}
+void initLevelEditor(SDL_Renderer *renderer,SDL_Window *window){
+
+    char *levelPath = SDL_malloc(PATHLEN);
+    SDL_snprintf(levelPath,PATHLEN,"%slevels/editorExample.txt",SDL_GetBasePath());
+    loadLevelFile(levelPath);
+    //SDL_free(levelPath);
+    memset(&editorState.allButtons[0],0,sizeof(Button) * (LEVELTILE_MAX));
+    for(int i = 0;i<LEVELTILE_MAX;i++){
+        editorState.allButtons[i].id=i;
+    }
+    memset(&editorState.enemyButtons[0],0,sizeof(Button) * (ENEMYEND));
+    for(int i = 0;i<ENEMYEND;i++){
+        editorState.enemyButtons[i].id=i;
+    }
+
+    SDL_GetRenderOutputSize(renderer, &editorState.current_w, &editorState.current_h);
+
+    editorState.selectedBlock=0;
+    editorState.btnOffset=0;
+    editorState.mode=EDITOR_TILEMODE;
+    editorState.selectedEnemy=0;
+    editorState.enemyOffset=0;
+    editorState.levelPath=levelPath;
+    initTileDescriptors();
+    char *newPath = SDL_malloc(PATHLEN);
+    SDL_snprintf(newPath,PATHLEN,"%slevels/",SDL_GetBasePath());
+    SDL_ShowOpenFileDialog(fileDialogResult,NULL,NULL,NULL,0,newPath,false);//mutates editorState.levelpath
+    SDL_free(newPath);
 }
 
 void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
@@ -403,7 +423,7 @@ void makeMouseStruct(){
 }
 void tileSelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,float yScaleFactor){
 
-    SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
+    //SDL_Log("hovered Block Id: %d",tileMap[tileY][tileX+mapOffSet].tile_type);
     SDL_FRect hoveredTile={
         .x=(((tileX<<4)-(int)RcameraPos%16)*xScaleFactor)+editorState.gameRect.x,//scale it up then offset it right
         .y=(((tileY)<<4)*yScaleFactor)+editorState.gameRect.y,
@@ -488,9 +508,9 @@ void selectBox(SDL_Renderer *renderer){
     gameMouseX/=xScaleFactor;//scale big thing to <256
     gameMouseY/=yScaleFactor;//to <240
 
-    SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
+    //SDL_Log("game mx:%f,game my:%f",gameMouseX,gameMouseY);
     //width,height;
-    SDL_Log("scale x:%f,scale y:%f",xScaleFactor,yScaleFactor);
+   // SDL_Log("scale x:%f,scale y:%f",xScaleFactor,yScaleFactor);
     //((int)RcameraPos%16)
 
     int tileX=((int)gameMouseX+((int)RcameraPos%16)) >>4;
@@ -594,10 +614,9 @@ if(keyboardState[SDL_SCANCODE_LCTRL]&&keyboardState[SDL_SCANCODE_S]){
         goto skip;
     }
     ctrlSHeld=true;
-    char *levelPath = SDL_malloc(1024);
-    SDL_snprintf(levelPath,1024,"%slevels/editorExample.txt",SDL_GetBasePath());
-    mapToLevelData(levelPath);
-    SDL_free(levelPath);
+    if(editorState.levelPath!=NULL){
+    mapToLevelData(editorState.levelPath);
+    }
 goto skip;
 }else{
     ctrlSHeld=false;
@@ -639,10 +658,10 @@ goto skip;
     }
     if(editorState.mode==EDITOR_TILEMODE&&mouseState.scrlWheel&&editorState.btnOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<LEVELTILE_MAX){//the negatives are because up is down
         editorState.btnOffset-=mouseState.scrlWheel;
-    }else if(editorState.mode==EDITOR_ENEMYMODE&&mouseState.scrlWheel&&editorState.enemyOffset-mouseState.scrlWheel>=0&&editorState.btnOffset-mouseState.scrlWheel<ENEMYEND){
+    }else if(editorState.mode==EDITOR_ENEMYMODE&&mouseState.scrlWheel&&editorState.enemyOffset-mouseState.scrlWheel>=0&&editorState.enemyOffset-mouseState.scrlWheel<ENEMYEND){
         editorState.enemyOffset-=mouseState.scrlWheel;
     }
-    SDL_Log("selected enemy %d",editorState.selectedEnemy);
+    //SDL_Log("selected enemy %d",editorState.selectedEnemy);
     makeMouseStruct();
     updateMapOffSet();
     updateFlashState();

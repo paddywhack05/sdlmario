@@ -363,14 +363,15 @@ index++;
 return NULL;
 }
 }
-void loadLevelFile(char *path){
+void loadLevelFile(const char *path){
     //path freed after function
         size_t size;
     void *data = SDL_LoadFile(path,&size);
     if(data==NULL){
         SDL_Log("%s",SDL_GetError());
-        SDL_snprintf(path,1024,"%slevels/0-0.txt",SDL_GetBasePath());//load this incase of error
-        data = SDL_LoadFile(path,&size);
+        char * defaultPath = SDL_malloc(PATHLEN);
+        SDL_snprintf(defaultPath,PATHLEN,"%slevels/0-0.txt",SDL_GetBasePath());//load this incase of error
+        data = SDL_LoadFile(defaultPath,&size);
     }
     //SDL_free(path); dont own this
     //path=NULL;
@@ -464,6 +465,7 @@ for(size_t i = 0;i<size;i++){
     }
 }
 headerDone:
+SDL_assert(lineNumHeaderData == 5 && fileRow > 0 && fileCol > 0);
     SDL_Log("file row:%d",fileRow);
     SDL_Log("file col:%d",fileCol);
     SDL_Log("file LevelPallete:%d",fileLevelPallete);
@@ -500,6 +502,7 @@ headerDone:
             break;
         }
         if(stringData[i]=='\n'){
+            SDL_assert(mapCol==cols);
             mapRow++;
             mapCol=0;
             continue;
@@ -529,6 +532,7 @@ headerDone:
         }
 
     }
+    SDL_assert(mapRow == rows);
     Uint8 **newEnemyMap = SDL_malloc(sizeof(Uint8*)*(rows));
 
     for(int j = 0; j < (rows);j++){
@@ -538,7 +542,7 @@ headerDone:
     mapRow=0;
     mapCol=0;
     for(size_t i = enemyMapDataStart;i<size;i++){
-        if(stringData[i]=='e'){
+        if(stringData[i]=='e'||stringData[i]=='\r'){//\r incase some one is using a windows text editor
             continue;
         }
         if(stringData[i]=='\0'){
@@ -565,6 +569,9 @@ headerDone:
             }else{
                 rlMultiplier = SDL_atoi(currentNumString);
             }
+            SDL_assert(mapRow >= 0 && mapRow < rows);
+            SDL_assert(mapCol >= 0 && mapCol + rlMultiplier <= cols);
+            SDL_assert(blockId >= 0 && blockId < LEVELTILE_MAX);
             for(size_t j = mapCol; j < mapCol+rlMultiplier;j++){//run length encode
                 newEnemyMap[mapRow][j] = blockId;
             }
@@ -595,11 +602,11 @@ void loadLevel(int level,int world){
         //loadmap();
         //return;
 
-    char *levelPath = SDL_malloc(1024);
+    char *levelPath = SDL_malloc(PATHLEN);
     if(level==1&&world==1){
-    SDL_snprintf(levelPath,1024,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
+    SDL_snprintf(levelPath,PATHLEN,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
     }else{
-        SDL_snprintf(levelPath,1024,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
+        SDL_snprintf(levelPath,PATHLEN,"%slevels/%d-%d.txt",SDL_GetBasePath(),world,level);
     }
     loadLevelFile(levelPath);
     SDL_free(levelPath);

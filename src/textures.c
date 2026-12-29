@@ -2,6 +2,7 @@
 #include<SDL3_image/SDL_image.h>
 #include <SDL3/SDL_thread.h>
 #include"../include/textures.h"
+#include "../include/constants.h"
 
 SDL_Surface *miscSurface;
 SDL_Texture *miscTexture;
@@ -42,8 +43,8 @@ void ChangeColor(SDL_Surface *surface,const SDL_PixelFormatDetails *surfaceForma
 
 static int SDLCALL initMisc(void *ptr){
     //snprintf SDL_GetBasePath()
-    char *pSurfacePath = SDL_malloc(1024);
-    SDL_snprintf(pSurfacePath,1024,"%simgs/misc-9.png",SDL_GetBasePath());
+    char *pSurfacePath = SDL_malloc(PATHLEN);
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simgs/misc-9.png",SDL_GetBasePath());
     miscSurface = IMG_Load(pSurfacePath);//"../imgs/misc-9.png" relative path
     if(miscSurface == NULL){
         SDL_Log("%s",SDL_GetError());
@@ -74,7 +75,7 @@ static int SDLCALL initMisc(void *ptr){
     SDL_UnlockSurface(miscSurface);
     SDL_SetSurfaceColorKey(miscSurface,true,SDL_MapRGB(miscSurfaceFormat,NULL,0,41,140));
 
-    SDL_snprintf(pSurfacePath,1024,"%simg_cache/misc-9.png",SDL_GetBasePath());
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simg_cache/misc-9.png",SDL_GetBasePath());
 
     SDL_SavePNG(miscSurface,pSurfacePath);//../img_cache/misc_9.png relative path
 
@@ -82,8 +83,8 @@ static int SDLCALL initMisc(void *ptr){
 
 }
 static int SDLCALL initSprite(void *ptr){
-    char *pSurfacePath = SDL_malloc(1024);
-    SDL_snprintf(pSurfacePath,1024,"%simgs/items-objects-2.png",SDL_GetBasePath());
+    char *pSurfacePath = SDL_malloc(PATHLEN);
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simgs/items-objects-2.png",SDL_GetBasePath());
      spriteSurface = IMG_Load(pSurfacePath);//../imgs/items-objects-2.png" relative path
     if(spriteSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
@@ -101,13 +102,13 @@ static int SDLCALL initSprite(void *ptr){
     };
     ChangeColor(spriteSurface,spriteSurfaceFormat,&SpriteReplaceColors,1,SpriteChromaColor);
     SDL_SetSurfaceColorKey(spriteSurface,true,SDL_MapRGB(spriteSurfaceFormat,NULL,0,41,140));
-    SDL_snprintf(pSurfacePath,1024,"%simg_cache/items-objects-2.png",SDL_GetBasePath());
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simg_cache/items-objects-2.png",SDL_GetBasePath());
     SDL_SavePNG(spriteSurface,pSurfacePath);//../img_cache/items-objects-2.png relative path
     SDL_free(pSurfacePath);
 }
 static int SDLCALL initEnemy(void *ptr){
-    char *pSurfacePath = SDL_malloc(1024);
-    SDL_snprintf(pSurfacePath,1024,"%simgs/enemies-4.png",SDL_GetBasePath());
+    char *pSurfacePath = SDL_malloc(PATHLEN);
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simgs/enemies-4.png",SDL_GetBasePath());
      enemySurface = IMG_Load(pSurfacePath);//../imgs/enemies-4.png relative path
     if(enemySurface ==NULL){
         SDL_Log("%s",SDL_GetError());
@@ -118,8 +119,8 @@ static int SDLCALL initEnemy(void *ptr){
 }
 static int SDLCALL initMario(void *ptr){
     //marioSurface = IMG_Load("../imgs/MarioSpriteSheet.gif");
-    char *pSurfacePath = SDL_malloc(1024);
-    SDL_snprintf(pSurfacePath,1024,"%simgs/mario-luigi_improved.png",SDL_GetBasePath());
+    char *pSurfacePath = SDL_malloc(PATHLEN);
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simgs/mario-luigi_improved.png",SDL_GetBasePath());
     marioSurface = IMG_Load(pSurfacePath);//../imgs/mario-luigi_improved.png relative path
     if(marioSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
@@ -129,8 +130,8 @@ static int SDLCALL initMario(void *ptr){
     //SDL_SetSurfaceColorKey(marioSurface,true,SDL_MapRGB(marioSurfaceFormat,NULL,0,128,0));
 }
 static int SDLCALL initBlocks(void *ptr){
-    char *pSurfacePath = SDL_malloc(1024);
-    SDL_snprintf(pSurfacePath,1024,"%simgs/oldblocks.png",SDL_GetBasePath());// ../imgs/oldblocks.png relative path
+    char *pSurfacePath = SDL_malloc(PATHLEN);
+    SDL_snprintf(pSurfacePath,PATHLEN,"%simgs/oldblocks.png",SDL_GetBasePath());// ../imgs/oldblocks.png relative path
     blockSurface = IMG_Load(pSurfacePath);
     if(blockSurface ==NULL){
         SDL_Log("%s",SDL_GetError());
