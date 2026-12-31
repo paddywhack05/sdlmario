@@ -41,7 +41,36 @@ void stringToSelectFrectIndexes(int *selectIndexArray,char *string,int size){
         //selectIndexArray[i] = '0' - RealChar;
     }
 }
-void renderText(SDL_Renderer *renderer,SDL_FRect *CharSelectFrects,int *IndexArray,int size,SDL_FRect *DestFrect){
+SDL_FRect *CharSelectFrects = NULL;
+void initTextFrects(){
+if(CharSelectFrects == NULL){
+    CharSelectFrects = SDL_calloc(41,sizeof(SDL_FRect));
+    for (int i = 0;i<40;i++){
+            //SDL_Log("aaaaa");
+        int yPadding=8;
+        int xPadding=(i*8)+264 + i;
+        //+9
+        if(i>15&&i<32){
+            yPadding+=9;
+            xPadding-=(16*8)+16;
+        }else if(i>31){
+            yPadding+=18;
+            xPadding-=(32*8)+32;
+        }
+        CharSelectFrects[i].x=(float)xPadding;
+        CharSelectFrects[i].y=(float)yPadding;
+        CharSelectFrects[i].w=8;
+        CharSelectFrects[i].h=8;
+    } 
+}
+}
+void freeTextFrects(){
+    if(CharSelectFrects!=NULL){
+        SDL_free(CharSelectFrects);
+        CharSelectFrects=NULL;
+    }
+}
+void renderText(SDL_Renderer *renderer,int *IndexArray,int size,SDL_FRect *DestFrect){
     /*SDL_FRect DestFrect={
         .x=x,
         .y=y,
@@ -65,27 +94,10 @@ void renderText(SDL_Renderer *renderer,SDL_FRect *CharSelectFrects,int *IndexArr
 void renderUI(SDL_Renderer *renderer,Player *mario){
 //x=264
 //y=8
-SDL_FRect CharSelectFrects[41];
-for (int i = 0;i<40;i++){
-        //SDL_Log("aaaaa");
-    int yPadding=8;
-    int xPadding=(i*8)+264 + i;
-    //+9
-    if(i>15&&i<32){
-        yPadding+=9;
-        xPadding-=(16*8)+16;
-    }else if(i>31){
-        yPadding+=18;
-        xPadding-=(32*8)+32;
-    }
-    CharSelectFrects[i].x=(float)xPadding;
-    CharSelectFrects[i].y=(float)yPadding;
-    CharSelectFrects[i].w=8;
-    CharSelectFrects[i].h=8;
-} 
+
 int MarioIndexArray[5];/* = {M,A,R,I,O};*/
 stringToSelectFrectIndexes(MarioIndexArray,"mario",5);
-renderText(renderer,CharSelectFrects,MarioIndexArray,5,&(SDL_FRect){.x=24,.y=16,.w=8,.h=8});(SDL_FRect){.x=24,.y=16,.w=8,.h=8};
+renderText(renderer,MarioIndexArray,5,&(SDL_FRect){.x=24,.y=16,.w=8,.h=8});(SDL_FRect){.x=24,.y=16,.w=8,.h=8};
 
 int scoreIndexArray[6];
 int score = mario->score;
@@ -93,20 +105,20 @@ for(int i=5;i>-1;i--){
     scoreIndexArray[i] = score%10;
     score/=10;
 }
-renderText(renderer,CharSelectFrects,scoreIndexArray,6,&(SDL_FRect){.x=24,.y=24,.w=8,.h=8});
+renderText(renderer,scoreIndexArray,6,&(SDL_FRect){.x=24,.y=24,.w=8,.h=8});
 int WorldIndexArray[5]={W,O,R,L,D};
-renderText(renderer,CharSelectFrects,WorldIndexArray,5,&(SDL_FRect){.x=144,.y=16,.w=8,.h=8});
+renderText(renderer,WorldIndexArray,5,&(SDL_FRect){.x=144,.y=16,.w=8,.h=8});
 int levelIndexArray[3]={gameState.world,DASH,gameState.level};
-renderText(renderer,CharSelectFrects,levelIndexArray,3,&(SDL_FRect){.x=152,.y=24,.w=8,.h=8});
+renderText(renderer,levelIndexArray,3,&(SDL_FRect){.x=152,.y=24,.w=8,.h=8});
 int TimeIndexArray[4]={T,I,M,E};
-renderText(renderer,CharSelectFrects,TimeIndexArray,4,&(SDL_FRect){.x=200,.y=16,.w=8,.h=8});
+renderText(renderer,TimeIndexArray,4,&(SDL_FRect){.x=200,.y=16,.w=8,.h=8});
 int TimeNumIndexArray[3]={0};
 int time = gameState.timer;
 for(int tI=2;tI>-1;tI--){
     TimeNumIndexArray[tI] = time%10;
     time/=10;
 }
-renderText(renderer,CharSelectFrects,TimeNumIndexArray,3,&(SDL_FRect){.x=208,.y=24,.w=8,.h=8});
+renderText(renderer,TimeNumIndexArray,3,&(SDL_FRect){.x=208,.y=24,.w=8,.h=8});
 int coinState = getFlashState();
 SDL_FRect coinSrcFrect={
     .x=264+(coinState*8)+(coinState*2),
@@ -137,7 +149,7 @@ for(int i=2;i>0;i--){
 CoinNumIndex[0]=COINx;
     //SDL_RenderRect(renderer,&coinDestFrect);
     SDL_RenderTexture(renderer,miscTexture,&coinSrcFrect,&coinDestFrect);
-    renderText(renderer,CharSelectFrects,CoinNumIndex,3,&(SDL_FRect){.x=96,.y=24,.w=8,.h=8});
+    renderText(renderer,CoinNumIndex,3,&(SDL_FRect){.x=96,.y=24,.w=8,.h=8});
 }
 void renderSelectUi(SDL_Renderer *renderer){
     //x 40, y 140
@@ -177,12 +189,12 @@ for (int i = 0;i<40;i++){
     CharSelectFrects[i].w=8;
     CharSelectFrects[i].h=8;
 } 
-    renderText(renderer,CharSelectFrects,&onePlayerText[0],13,&(SDL_FRect){.x=(88-RcameraPos),.y=144,.w=8,.h=8});&(SDL_FRect){.x=(88-RcameraPos),.y=144,.w=8,.h=8};
+    renderText(renderer,&onePlayerText[0],13,&(SDL_FRect){.x=(88-RcameraPos),.y=144,.w=8,.h=8});&(SDL_FRect){.x=(88-RcameraPos),.y=144,.w=8,.h=8};
     onePlayerText[0]=N2;
-    renderText(renderer,CharSelectFrects,&onePlayerText[0],13,&(SDL_FRect){.x=(88-RcameraPos),.y=160,.w=8,.h=8});
+    renderText(renderer,&onePlayerText[0],13,&(SDL_FRect){.x=(88-RcameraPos),.y=160,.w=8,.h=8});
 
     int LevelEditorText[12]={L,E,V,E,L,-1,E,D,I,T,O,R};
-    renderText(renderer,CharSelectFrects,&LevelEditorText[0],12,&(SDL_FRect){.x=(88-RcameraPos),.y=176,.w=8,.h=8});
+    renderText(renderer,&LevelEditorText[0],12,&(SDL_FRect){.x=(88-RcameraPos),.y=176,.w=8,.h=8});
     //x0,y360
     //10*gameState.levelPallete
     SDL_FRect mushroomSelectFrect = {
@@ -220,5 +232,5 @@ SDL_FRect CharSelectFrects[41];
     CharSelectFrects[i].h=8;
 } 
     int wipText[7]={W,I,P,-1,E,S,C};
-    renderText(renderer,CharSelectFrects,&wipText[0],7,&(SDL_FRect){.x=100,.y=120,.w=8,.h=8});
+    renderText(renderer,&wipText[0],7,&(SDL_FRect){.x=100,.y=120,.w=8,.h=8});
 }

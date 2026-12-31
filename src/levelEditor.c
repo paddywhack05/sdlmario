@@ -274,26 +274,7 @@ void renderTileBtns(SDL_Renderer *renderer){
         .b=50,
         .a=255,
     };
-    SDL_FRect CharSelectFrects[41];
-if(sideBar.w>(2*editorState.current_h/15)+20){
-    for (int i = 0;i<40;i++){
-            //SDL_Log("aaaaa");
-        int yPadding=8;
-        int xPadding=(i*8)+264 + i;
-        //+9
-        if(i>15&&i<32){
-            yPadding+=9;
-            xPadding-=(16*8)+16;
-        }else if(i>31){
-            yPadding+=18;
-            xPadding-=(32*8)+32;
-        }
-        CharSelectFrects[i].x=(float)xPadding;
-        CharSelectFrects[i].y=(float)yPadding;
-        CharSelectFrects[i].w=8;
-        CharSelectFrects[i].h=8;
-    } 
-}
+
     for(int i=editorState.btnOffset;i<editorState.btnOffset+NUM_BTNS;i++){
         if(i>=LEVELTILE_MAX){//i dont think the game trips to much about this one tho
             break;
@@ -342,31 +323,13 @@ if(sideBar.w>(2*editorState.current_h/15)+20){
     if(i%2==1){
         dstFrect.y+=dstFrect.h;
     }
-    renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
+    renderText(renderer,IndexArray,strsize,&dstFrect);
     SDL_free(IndexArray);
     }
     }
     drawColor(renderer,grey);
 }
 void renderEnemyBtns(SDL_Renderer *renderer){
-    SDL_FRect CharSelectFrects[41];
-        for (int i = 0;i<40;i++){
-            //SDL_Log("aaaaa");
-        int yPadding=8;
-        int xPadding=(i*8)+264 + i;
-        //+9
-        if(i>15&&i<32){
-            yPadding+=9;
-            xPadding-=(16*8)+16;
-        }else if(i>31){
-            yPadding+=18;
-            xPadding-=(32*8)+32;
-        }
-        CharSelectFrects[i].x=(float)xPadding;
-        CharSelectFrects[i].y=(float)yPadding;
-        CharSelectFrects[i].w=8;
-        CharSelectFrects[i].h=8;
-    } 
 
 for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
     if(i>=ENEMYEND){
@@ -401,7 +364,7 @@ for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
         .h=textWidth,
     };
         //dstFrect.y+=dstFrect.h;
-    renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
+    renderText(renderer,IndexArray,strsize,&dstFrect);
     }
 }
 void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){

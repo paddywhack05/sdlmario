@@ -33,6 +33,7 @@ void initRenderer(SDL_Renderer *renderer){
     //tile_map = tileMap;
     SDL_Log("path is %s",SDL_GetBasePath());
     initTextures(renderer);
+    initTextFrects();
 }
 void endRenderer(SDL_Renderer *renderer){
     (void)renderer;//for -w
