@@ -220,7 +220,7 @@ void RenderSprites(SDL_Renderer *renderer,int layer){
         }
     }
     //if(gameState.currentFragmentIndex>0){
-        SDL_Log("rendering bricks %d",gameState.currentFragmentIndex);
+        //SDL_Log("rendering bricks %d",gameState.currentFragmentIndex);
         //180 26
         SDL_FRect selectFrect = {
             .x=180,

@@ -158,7 +158,7 @@ void initLevelEditor(SDL_Renderer *renderer,SDL_Window *window){
 }
 
 void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
-        SDL_Log("enemy %d",id);//why keep id if the enemy struct contains the id i hear the crowd SCREAM
+        //SDL_Log("enemy %d",id);//why keep id if the enemy struct contains the id i hear the crowd SCREAM
         //because the id the enemy map stores and the one the array of Enemy structs gives you are different for platforms
         //big diff no but still if you want to know if a platform moves up or down you wouldnt be able to tell with just the enemy.id
     SDL_FRect  selectFrect=enemy->selectFrect;
@@ -207,6 +207,23 @@ void renderEnemyMap(SDL_Renderer *renderer){
                 enemy.hitBox.y+=enemy.y;
                 renderEnemy(renderer,enemyMap[i][j+mapOffSet],&enemy);
                 SDL_RenderRect(renderer,&(SDL_FRect){.x=(j*16)-(int)RcameraPos%16,.y=i*16,.w=16,.h=16});
+                if(enemy.id==SCALEPLATFORM){
+                    for(int i=14/*(int)(platform->y)%16*/; i>0; i--){
+                        if(tileMap[i][j+mapOffSet].tile_type==PULLEYLEFT||tileMap[i][j+mapOffSet].tile_type==PULLEYRIGHT){
+                            int maxY=i*16+16;
+                            SDL_FRect pulleyLine;
+                            int xStart = ((j+mapOffSet)*16);
+                            pulleyLine.x=xStart-RcameraPos;
+                            pulleyLine.w=16;
+                            pulleyLine.y=maxY;//(yIndex*16)+16;
+                            pulleyLine.h=(enemy.y)-(maxY);
+                            SDL_FRect pulleySelect;
+                            pulleySelect = getBlockFrect(pLevelTiles[PULLEYROPE].tile_frect,pLevelTiles[PULLEYROPE].tile_Pallete);
+                            SDL_RenderTexture(renderer,blockTexture,&pulleySelect,&pulleyLine);
+                            break;
+                        }
+                    }
+                }
             }
             //whoever made DRY im sorry
             //enemyMap[i][j+mapOffSet];
@@ -229,7 +246,7 @@ SDL_FRect renderLevelTexture(SDL_Renderer *renderer,SDL_Texture *windowTexture){
     SDL_SetRenderTarget(renderer,NULL);
     SDL_RenderClear(renderer);
     SDL_SetRenderLogicalPresentation(renderer,width,height,SDL_LOGICAL_PRESENTATION_LETTERBOX);
-    SDL_SetRenderVSync(renderer, 1); 
+    //SDL_SetRenderVSync(renderer, 1); 
     //windowTexture->h
 
     SDL_FRect gameRect;
@@ -576,6 +593,26 @@ void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,f
     destFrect.y=((enemy.y)*yScaleFactor)+hoveredTile.y;
 
     SDL_SetTextureAlphaMod(texture, 128);
+        if(enemy.id==SCALEPLATFORM){
+            enemy.y=tileY<<4;//so the drawing works
+        for(int i=0/*(int)(platform->y)%16*/; i<14; i++){
+            if(tileMap[i][tileX+mapOffSet].tile_type==PULLEYLEFT||tileMap[i][tileX+mapOffSet].tile_type==PULLEYRIGHT){
+                int maxY=i*16+16;
+                SDL_FRect pulleyLine;
+                int xStart = ((tileX+mapOffSet)*16);
+                pulleyLine.x=(xStart-RcameraPos)*xScaleFactor;
+                pulleyLine.w=16*xScaleFactor;
+                pulleyLine.y=maxY*yScaleFactor;//(yIndex*16)+16;
+                pulleyLine.h=((enemy.y)-(maxY))*yScaleFactor;
+                SDL_FRect pulleySelect;
+                pulleySelect = getBlockFrect(pLevelTiles[PULLEYROPE].tile_frect,pLevelTiles[PULLEYROPE].tile_Pallete);
+                SDL_SetTextureAlphaMod(blockTexture, 128);
+                SDL_RenderTexture(renderer,blockTexture,&pulleySelect,&pulleyLine);
+                SDL_SetTextureAlphaMod(blockTexture, 255);
+                break;
+            }
+        }
+    }
     if(amount){
         enemy.x=destFrect.x;
         enemy.y=destFrect.y;

@@ -196,7 +196,7 @@ bool groundCheck(Player *mario,SDL_FPoint leftLegPoint,SDL_FPoint rightLegPoint)
    // marioTileX+=mapOffSet;
     marioTileY = ((int)leftLegPoint.y)>>4;//divide 16
     realMarioX = (mario->x+cameraPos);
-SDL_Log("left leg, mtx:%d,mty %d",marioTileX,marioTileY);
+//SDL_Log("left leg, mtx:%d,mty %d",marioTileX,marioTileY);
     if(mario->y/16.0-(marioTileY*16) > 15){
         SDL_Log("mario died");
     }
@@ -215,7 +215,7 @@ SDL_Log("left leg, mtx:%d,mty %d",marioTileX,marioTileY);
         marioTileX = ((int)rightLegPoint.x)>>4;//divide 16
     // marioTileX+=mapOffSet;
         marioTileY = ((int)rightLegPoint.y)>>4;//divide 16
-        SDL_Log("right leg, mtx:%d,mty %d",marioTileX,marioTileY);
+        //SDL_Log("right leg, mtx:%d,mty %d",marioTileX,marioTileY);
         if(tileMap[marioTileY][marioTileX].isFloor){
             checkMarioFloorPos(mario,rightLegPoint);
         }

@@ -175,7 +175,7 @@ void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_
         if(!gameState.gamePause){
         //collisionCheck(&mario);
         manageInput(mario,keyboardState);
-        SDL_Log("%f",gameState.marioGravity);
+        //SDL_Log("%f",gameState.marioGravity);
         collisionCheck(mario);
         readEnemyData();
         enemyAI(mario);//:( seperate from mario for so long

@@ -43,7 +43,7 @@ void manageInput(Player *mario,const bool *state){
         goto SkipInput;
     }
 //----------------Actual ground movement code----------------------
-SDL_Log("mario x speed %f",mario->xSpeed);
+//SDL_Log("mario x speed %f",mario->xSpeed);
     if(mario->grounded){
     if(state[SDL_SCANCODE_LSHIFT] == true){
         runstate=RUNNING;

@@ -45,7 +45,7 @@ void frenzyEnemies(Enemy enemy, int numSpawn){
 }
 int getEnemyMulti(int id,Enemy *enemy){
     if(id<ENMEMYMULTIS){
-        SDL_Log("not multi");
+        //SDL_Log("not multi");
         return 0;
     }
     switch (id)
@@ -667,7 +667,7 @@ void enemyGravity(){
         centerPointF.y=gameState.enemyList[i].y+gameState.enemyList[i].h;
         centerPoint.x=(int)centerPointF.x;
         centerPoint.y=(int)centerPointF.y;
-        SDL_Log("%d center Point,x:%d,Y:%d",i,centerPoint.x,centerPoint.y);
+        //SDL_Log("%d center Point,x:%d,Y:%d",i,centerPoint.x,centerPoint.y);
         for(int j = -2;j<3;j++){
             if(enemyTileX+j<0){
                 continue;
