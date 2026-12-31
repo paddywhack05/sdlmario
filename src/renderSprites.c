@@ -58,6 +58,9 @@ SDL_FRect getBouncyBlockFrect(BouncyBlock *bouncyBlock){
     return selectFrect;
 }
 void getEnemySelectFrect(int id,SDL_FRect *selectFrect){
+        if((id>PLATFORMSTART&&id<PLATFORMEND)||id>ENMEMYMULTIS){//could be like 1 thing to check but idk i might change it
+            return;
+        }
         switch (id)
         {
             

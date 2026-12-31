@@ -17,7 +17,7 @@ void stringToSelectFrectIndexes(int *selectIndexArray,char *string,int size){
     for(int i = 0; i<size;i++){
         int RealChar = SDL_toupper(string[i]);
         
-        if(string[i]!=RealChar||(RealChar>64&&RealChar<90)){
+        if(string[i]!=RealChar||(RealChar>64&&RealChar<=90)){
             selectIndexArray[i] = RealChar - 'A'+10 ;
             continue;
         }

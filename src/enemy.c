@@ -43,38 +43,42 @@ void frenzyEnemies(Enemy enemy, int numSpawn){
         enemy.hitBox.x+=24;
     }
 }
+int getEnemyMulti(int id,Enemy *enemy){
+    if(id<ENMEMYMULTIS){
+        SDL_Log("not multi");
+        return 0;
+    }
+    switch (id)
+    {
+    case TWOGOOMBAS:
+    memcpy(enemy,&pEnemyStructArray[GOOMBA],sizeof(Enemy));
+    return 2;
+    break;
+    case THREEGOOMBAS:
+    memcpy(enemy,&pEnemyStructArray[GOOMBA],sizeof(Enemy));
+    return 3;
+    break;
+
+    default:
+
+    break;
+    }
+}
 void readEnemyData(){
     for(int i = 0;i<15;i++){
         for(int j = 0;j<18;j++){
             if(enemyMap[i][j+mapOffSet]){
                 if(enemyMap[i][j+mapOffSet]>ENMEMYMULTIS){
-
+                    
                 Enemy enemy;
-                    switch (enemyMap[i][j+mapOffSet])
-                    {
-                    case TWOGOOMBAS:
-                    enemy = pEnemyStructArray[GOOMBA];
-                    enemy.x=(j+mapOffSet)*16;
-                    enemy.y=i*16;
-                    enemy.y+=16-enemy.h;//dont spawn in the ground
+                int frenzyAmount = getEnemyMulti(enemyMap[i][j+mapOffSet],&enemy);
+                    enemy.x+=(j+mapOffSet)*16;
+                    enemy.y+=i*16;
+                    //enemy.y+=16-enemy.h;//dont spawn in the ground
                     enemy.hitBox.x+=enemy.x;
                     enemy.hitBox.y+=enemy.y;
-                    frenzyEnemies(enemy,2);
+                    frenzyEnemies(enemy,frenzyAmount);
                     memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
-                        break;
-                    case THREEGOOMBAS:
-                    enemy = pEnemyStructArray[GOOMBA];
-                    enemy.x=(j+mapOffSet)*16;
-                    enemy.y=i*16;
-                    enemy.y+=16-enemy.h;//dont spawn in the ground
-                    enemy.hitBox.x+=enemy.x;
-                    enemy.hitBox.y+=enemy.y;
-                    frenzyEnemies(enemy,3);
-                    memset((void *)&enemyMap[i][j+mapOffSet],0,sizeof(Uint8));
-                    break;
-                    default:
-                        break;
-                    }
                 }else{
                 Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
                 enemy.x+=(j+mapOffSet)*16;

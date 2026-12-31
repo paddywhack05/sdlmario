@@ -530,9 +530,9 @@ bool checkPlat(Player *mario,Enemy *platform,int i){
     int pointArrSize = setPoints(mario);
     bool wasGrounded=false;
     if(pointArrSize==5){
-        if(mario->ySpeed>=0){
+        //if(mario->ySpeed>=0){ check breaks drop plat
         wasGrounded = platformGroundCheck(mario,pointArray[3],pointArray[4],platform,i);
-        }
+        //}
         pointArrSize = setPoints(mario);
         platformHeadHitCheck(mario,pointArray[0],platform,i);
 
@@ -540,9 +540,9 @@ bool checkPlat(Player *mario,Enemy *platform,int i){
         platformBumpCheck(mario,platform,i);
     }else{
             //big mario
-            if(mario->ySpeed>=0){
+            //if(mario->ySpeed>=0){breaks drop plat but not having might also break shit
                 wasGrounded = platformGroundCheck(mario,pointArray[5],pointArray[6],platform,i);
-            }
+            //}
         pointArrSize = setPoints(mario);
         platformHeadHitCheck(mario,pointArray[0],platform,i);
         pointArrSize = setPoints(mario);

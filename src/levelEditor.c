@@ -15,6 +15,7 @@ EditorState editorState;
 MouseState mouseState;
 SDL_FRect sideBar={0};
 char ** tileDescriptor=NULL;//!you have to free this and everything thats in it n good place now because when ur in the level editor you are stuck
+char ** enemyDescriptor=NULL;
 #define NUM_BTNS 16
 void setUpEditorRenderer(SDL_Renderer *renderer){
     SDL_SetRenderLogicalPresentation(renderer,EDITOR_w,EDITOR_h,SDL_LOGICAL_PRESENTATION_DISABLED);
@@ -60,7 +61,53 @@ void initTileDescriptors(){
         }
         for(size_t j=0;j<curIndex;j++){
             SDL_Log("%s",tileDescriptor[j]);
-            if(curIndex==LEVELTILE_MAX){
+            if(curIndex==LEVELTILE_MAX+1){
+                SDL_Log("perffect");
+            }
+        }
+        SDL_free(data);
+}
+void initEnemyDescriptors(){
+        char path[PATHLEN];
+    size_t size;
+    void *data;
+        SDL_Log("%s",SDL_GetError());
+        SDL_snprintf(path,PATHLEN,"%sconfig/enemies.txt",SDL_GetBasePath());
+        data = SDL_LoadFile(&path[0],&size);
+        if(data==NULL){
+            SDL_Log("Error loading enemy names");
+            return;
+        }
+        char *stringData = (char*)data;//come on down to segfault town
+        size_t curIndex=0;
+        char buffer[40]={0};//buffer for current enum to be stored
+        int bufferIndex=0;
+        enemyDescriptor = SDL_malloc(sizeof(char*)*(ENEMYEND+1));
+        for(size_t i = 0;i<size;i++){
+            if(bufferIndex>39){
+                SDL_Log("long ass dumb ass name buffer overflow");
+                SDL_Quit();
+            }
+            if(stringData[i]==','){
+                char * str = SDL_malloc((bufferIndex+1)*sizeof(char));//I HATE C STRINGS
+                strcpy(str,&buffer[0]);
+                enemyDescriptor[curIndex]=str;
+                memset(&buffer[0],0,sizeof(char)*40);
+                curIndex++;
+                bufferIndex=0;
+                continue;
+            }
+            if(stringData[i]=='\n'||stringData[i]=='\r'||stringData[i]=='\t'||stringData[i]==' '||stringData[i]=='\0'){//horrrrrrayyyyy
+                bufferIndex=0;//breaks on windows without his
+                continue;
+            }
+            buffer[bufferIndex]=stringData[i];
+            bufferIndex++;
+            buffer[bufferIndex]='\0';
+        }
+        for(size_t j=0;j<curIndex;j++){
+            SDL_Log("%s",enemyDescriptor[j]);
+            if(curIndex==ENEMYEND+1){
                 SDL_Log("perffect");
             }
         }
@@ -101,6 +148,9 @@ void initLevelEditor(SDL_Renderer *renderer,SDL_Window *window){
     editorState.enemyOffset=0;
     editorState.levelPath=levelPath;
     initTileDescriptors();
+    initEnemyDescriptors();
+    
+    SDL_Log("%s",enemyDescriptor[2]);
     char *newPath = SDL_malloc(PATHLEN);
     SDL_snprintf(newPath,PATHLEN,"%slevels/",SDL_GetBasePath());
     SDL_ShowOpenFileDialog(fileDialogResult,NULL,NULL,NULL,0,newPath,false);//mutates editorState.levelpath
@@ -116,23 +166,21 @@ void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
     if(id>PLATFORMSTART&&id<PLATFORMEND){
         texture=spriteTexture;
     }
-    if(texture==enemyTexture){
     getEnemySelectFrect(id,&selectFrect);
-    }
+    
     SDL_FRect destFrect;
     destFrect.h=enemy->h;
     destFrect.w=enemy->w;
-    destFrect.x=(enemy->x-RcameraPos);
+    destFrect.x=(enemy->x);
     destFrect.y=(enemy->y);
     //SDL_RenderFillRect(renderer,&destFrect);
     SDL_RenderTexture(renderer,texture,&selectFrect,&destFrect);
 }
-void renderFrenzy(SDL_Renderer *renderer,Enemy *enemy, int numSpawn){
+void renderFrenzy(SDL_Renderer *renderer,Enemy *enemy, int numSpawn,float xOffset){
     for(int i=0;i<numSpawn;i++){
         SDL_Log("%d",i);
         renderEnemy(renderer,enemy->id,enemy);
-        enemy->x+=24;
-        enemy->hitBox.x+=24;
+        enemy->x+=xOffset;
     }
 }
 void renderEnemyMap(SDL_Renderer *renderer){
@@ -142,33 +190,18 @@ void renderEnemyMap(SDL_Renderer *renderer){
             if(enemyMap[i][j+mapOffSet]>0&&enemyMap[i][j+mapOffSet]<ENEMYEND){
 
                 if(enemyMap[i][j+mapOffSet]>ENMEMYMULTIS){
-                    switch (enemyMap[i][j+mapOffSet])
-                    {
-                    case TWOGOOMBAS:
-                    Enemy enemy = pEnemyStructArray[GOOMBA];
-                    enemy.x+=(j+mapOffSet)*16;
+                    Enemy enemy={0};
+                    int amount = getEnemyMulti(enemyMap[i][j+mapOffSet],&enemy);
+                    enemy.x+=((j+mapOffSet)*16)-RcameraPos;
                     enemy.y+=i*16;
-                    enemy.hitBox.x+=enemy.x;
-                    enemy.hitBox.y+=enemy.y;
-                        renderFrenzy(renderer,&enemy,2);
-                        break;
-                    case THREEGOOMBAS:
-                    Enemy enemy2 = pEnemyStructArray[GOOMBA];
-                    enemy2.x+=(j+mapOffSet)*16;
-                    enemy2.y+=i*16;
-                    enemy2.hitBox.x+=enemy2.x;
-                    enemy2.hitBox.y+=enemy2.y;
-                        renderFrenzy(renderer,&enemy2,3);
-                    break;
-                    default:
-                        break;
-                    }
+
+                    renderFrenzy(renderer,&enemy,amount,24);//24 is the game amount Nes hardcode unscaled
                     SDL_RenderRect(renderer,&(SDL_FRect){.x=(j*16)-(int)RcameraPos%16,.y=i*16,.w=16,.h=16});
                     continue;
                 }
 
                 Enemy enemy = pEnemyStructArray[enemyMap[i][j+mapOffSet]];
-                enemy.x+=(j+mapOffSet)*16;
+                enemy.x+=((j+mapOffSet)*16)-RcameraPos;
                 enemy.y+=i*16;
                 enemy.hitBox.x+=enemy.x;
                 enemy.hitBox.y+=enemy.y;
@@ -299,17 +332,59 @@ if(sideBar.w>(2*editorState.current_h/15)+20){
     drawColor(renderer,grey);
 }
 void renderEnemyBtns(SDL_Renderer *renderer){
+    SDL_FRect CharSelectFrects[41];
+        for (int i = 0;i<40;i++){
+            //SDL_Log("aaaaa");
+        int yPadding=8;
+        int xPadding=(i*8)+264 + i;
+        //+9
+        if(i>15&&i<32){
+            yPadding+=9;
+            xPadding-=(16*8)+16;
+        }else if(i>31){
+            yPadding+=18;
+            xPadding-=(32*8)+32;
+        }
+        CharSelectFrects[i].x=(float)xPadding;
+        CharSelectFrects[i].y=(float)yPadding;
+        CharSelectFrects[i].w=8;
+        CharSelectFrects[i].h=8;
+    } 
+
 for(int i=editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
-        if(i>=ENEMYEND){
-            break;
-        }
-        SDL_Texture *texture =enemyTexture;
-        if(i>PLATFORMSTART&&i<PLATFORMEND){
-            texture=spriteTexture;
-        }
-        Button btn = editorState.enemyButtons[i];
-        Enemy enemy = pEnemyStructArray[btn.id];
-        SDL_RenderTexture(renderer,texture,&enemy.selectFrect,&btn.btnFrect);
+    if(i>=ENEMYEND){
+        break;
+    }
+
+    Button btn = editorState.enemyButtons[i];
+    Enemy enemy = pEnemyStructArray[btn.id];
+    getEnemyMulti(i,&enemy);//if enemy is multi change enemy
+    enemy.x=btn.btnFrect.x;
+    enemy.y=btn.btnFrect.y;
+    enemy.w=btn.btnFrect.w;
+    enemy.h=btn.btnFrect.h;
+    renderEnemy(renderer,enemy.id,&enemy);
+    SDL_RenderRect(renderer,&btn.btnFrect);
+    //SDL_RenderTexture(renderer,texture,&selectFrect,&btn.btnFrect);
+    size_t strsize = strlen(enemyDescriptor[i]);
+    int *IndexArray=SDL_malloc((strsize+1)*sizeof(int));
+    stringToSelectFrectIndexes(IndexArray,enemyDescriptor[i],strsize);
+    float xScaleFactor= editorState.gameRect.w / width;
+
+    float textWidth=3*xScaleFactor;//need to keep size consistent
+    float totalLen = (textWidth)*strsize;
+    float startX=btn.btnFrect.x+(btn.btnFrect.w/2) - totalLen/2;
+    if(startX<0){
+        startX=0;
+    }
+    SDL_FRect dstFrect={
+        .x=startX,
+        .y=btn.btnFrect.y+btn.btnFrect.h,
+        .w=textWidth,
+        .h=textWidth,
+    };
+        //dstFrect.y+=dstFrect.h;
+    renderText(renderer,&CharSelectFrects[0],IndexArray,strsize,&dstFrect);
     }
 }
 void renderEditor(SDL_Renderer *renderer,SDL_Texture *windowTexture){
@@ -386,11 +461,17 @@ void makeEnemyBtns(){
         }
         float xScaleFactor= editorState.gameRect.w / width;
         float yScaleFactor= editorState.gameRect.h / height;
+        //if(){
+
+        //}
+        Enemy enemy = pEnemyStructArray[i];
+        getEnemyMulti(i,&enemy);//should only change to enemy if its a multi
+        
         SDL_FRect btn={
-            .h=pEnemyStructArray[i].h*yScaleFactor,//(editorState.current_h/5)/3,
-            .w=pEnemyStructArray[i].w*xScaleFactor,//(editorState.current_h/5)/3,
+            .h=enemy.h*yScaleFactor,//(editorState.current_h/5)/3,
+            .w=enemy.w*xScaleFactor,//(editorState.current_h/5)/3,
             .x=0,
-            .y=24*yScaleFactor*(i-editorState.enemyOffset),
+            .y=32*yScaleFactor*(i-editorState.enemyOffset-GOOMBA),//24 -GOOMBA because its the first enemy you can put in enemy map
         };
         editorState.enemyButtons[i].id=i;
         editorState.enemyButtons[i].btnFrect=btn;
@@ -485,18 +566,29 @@ void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,f
         .w=16*xScaleFactor,//scale up no longer renders in the texture
         .h=16*yScaleFactor,//unscale
     };
-    Enemy *enemy=&pEnemyStructArray[editorState.selectedEnemy];
+    Enemy enemy=pEnemyStructArray[editorState.selectedEnemy];
+
+    int amount = getEnemyMulti(editorState.selectedEnemy,&enemy);
     SDL_FRect destFrect;
-    destFrect.h=enemy->h*yScaleFactor;
-    destFrect.w=enemy->w*xScaleFactor;
-    destFrect.x=((enemy->x)*xScaleFactor)+hoveredTile.x;
-    destFrect.y=((enemy->y)*yScaleFactor)+hoveredTile.y;
-    SDL_FRect selectFrect=enemy->selectFrect;
-    if(texture==enemyTexture){
-    getEnemySelectFrect(pEnemyStructArray[editorState.selectedEnemy].id,&selectFrect);
-    }
+    destFrect.h=enemy.h*yScaleFactor;
+    destFrect.w=enemy.w*xScaleFactor;
+    destFrect.x=((enemy.x)*xScaleFactor)+hoveredTile.x;
+    destFrect.y=((enemy.y)*yScaleFactor)+hoveredTile.y;
+
     SDL_SetTextureAlphaMod(texture, 128);
-    SDL_RenderTexture(renderer,texture,&selectFrect,&destFrect);
+    if(amount){
+        enemy.x=destFrect.x;
+        enemy.y=destFrect.y;
+        enemy.w=destFrect.w;
+        enemy.h=destFrect.h;
+        renderFrenzy(renderer,&enemy,amount,24*xScaleFactor);
+    }else{
+        enemy.x=destFrect.x;
+        enemy.y=destFrect.y;
+        enemy.w=destFrect.w;
+        enemy.h=destFrect.h;
+        renderEnemy(renderer,enemy.id,&enemy);
+    }
     SDL_SetTextureAlphaMod(texture, 255);
     drawColor(renderer,greenColor);
     SDL_RenderRect(renderer,&hoveredTile);
@@ -586,6 +678,14 @@ void endLevelEditor(){
             }
         }
         SDL_free(tileDescriptor);
+    }
+        if(enemyDescriptor!=NULL){
+        for(int i = 0;i<ENEMYEND+1;i++){
+            if(enemyDescriptor[i]!=NULL){
+                SDL_free(enemyDescriptor[i]);
+            }
+        }
+        SDL_free(enemyDescriptor);
     }
 }
 void runLevelEditor(SDL_Renderer *renderer, SDL_Window *window,const bool *keyboardState,SDL_Texture *windowTexture){

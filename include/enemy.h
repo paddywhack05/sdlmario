@@ -1,6 +1,6 @@
 #ifndef ENEMY_H_
 #define ENEMY_H_
-#include "../include/enemy.h"
+
 #include "../include/game.h"
 enum enemyState{
     ALIVE,
@@ -13,7 +13,8 @@ enum enemyDirection{
     Enemy_Right=1,
 };
 enum enemyTexture{
-    MUSHROOM=1,
+    NOENEMY,
+    MUSHROOM,
     FIREFLOWER,
     STAR,
     ONEUP,
@@ -65,4 +66,5 @@ void SpawnPowerUp(Player *mario,int tileY, int tileX);
 void SpawnStar(Player *mario,int tileY, int tileX);
 void SpawnOneUp(Player *mario,int tileY, int tileX);
 void readEnemyData();
+int getEnemyMulti(int id,Enemy *enemy);//returns amount and changes pointer data to the correct enemy
 #endif
