@@ -244,7 +244,10 @@ void stompAbleCollision(Player *mario,int index){
 }
 
 void marioCollision(Player *mario,int index){
-
+    if(index==SPECIAL_SLOT){ 
+        checkPowerUp(mario,index);
+        return;
+    }
     //42
     if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
         return;
@@ -261,7 +264,6 @@ void marioCollision(Player *mario,int index){
     {
     stompAbleCollision(mario,index);
     }
-checkPowerUp(mario,index);
 }
 
 meta_tile* powerUpPointer;

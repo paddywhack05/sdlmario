@@ -498,7 +498,14 @@ SDL_assert(lineNumHeaderData == 5 && fileRow > 0 && fileCol > 0);
 
     for(size_t i = mapDataStart;i<size;i++){
         if(stringData[i]=='e'){
-            enemyMapDataStart=i+2;//+2 is to get past the e and the \n
+            size_t nextIndex = i;
+            while(stringData[nextIndex]!='\n'){//search because sometimes its \r\n like on windows
+                if(nextIndex<size){
+                    break;
+                }
+                nextIndex++;
+            }
+            enemyMapDataStart=nextIndex+1;
             break;
         }
         if(stringData[i]=='\0'){
