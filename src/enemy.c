@@ -102,6 +102,7 @@ void stompEnemy(Player *mario,int index){
         //mario->score+=scoreArray[score];
         return;
     }
+    mario->stompTimer=14;//0x0e
     if(gameState.enemyList[index].id==GOOMBA){
         mario->ySpeed = -4;
         gameState.enemyList[index].frames=0;
@@ -145,97 +146,8 @@ void stompEnemy(Player *mario,int index){
     gameState.scoreCombo++;
     }
 }
-void marioCollision(Player *mario,int index){
-
-    //42
-    if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
-        return;
-    }
-    if(gameState.enemyList[index].id==PIRANHAPLANT){
-        marioDamage(mario,index);
-    }
-    if(gameState.enemyList[index].id==SPINY){
-        marioDamage(mario,index);
-    }
-    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE||gameState.enemyList[index].id==GREENPARATROOPAJUMP){
-        SDL_Log("enemy intersect");
-        if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
-
-            SDL_Log("mario damage");
-            //if(!(gameState.enemyList[index].state==SLIDING&&gameState.enemyList[index].frames)){
-            //if(gameState.enemyList[index].id!=GREENKOOPA||gameState.enemyList[index].frames==0){
-                marioDamage(mario,index);
-            //}
-           // return;
-            //}
-
-        }
-        /*if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&(gameState.enemyList[index].frames)&&gameState.enemyList[index].state==SLIDING){
-        gameState.enemyList[index].frames--;this is not called every frame its dumb i need a diff way to make mario not get hurt after stomping paratroopa or shell like a variable
-        }*/
-        if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING&&!(gameState.enemyList[index].frames)){
-            marioDamage(mario,index);
-            return;
-        }
-        if(!mario->grounded&&mario->ySpeed>0){
-            if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
-                gameState.enemyList[index].state=SLIDING;
-                mario->ySpeed=0;
-                gameState.enemyList[index].frames=16;
-                if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
-                    gameState.enemyList[index].direction=Enemy_Right;
-                    gameState.enemyList[index].xSpeed=3.0;
-                }else{
-                    gameState.enemyList[index].direction=Enemy_Left;
-                    gameState.enemyList[index].xSpeed= -3.0;
-                }
-                gameState.scoreCombo+=2;
-                if(gameState.scoreCombo>10){
-                    gameState.scoreCombo=10;
-                }
-                int score = gameState.scoreCombo;
-                addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
-                mario->score+=scoreArray[score];
-            }else if(gameState.enemyList[index].state==ALIVE){
-            stompEnemy(mario,index);
-            }else if(gameState.enemyList[index].state==SLIDING){
-                SDL_Log("koopa frames %d",gameState.enemyList[index].frames);
-            if(!(gameState.enemyList[index].frames)){
-                stompEnemy(mario,index);
-                //gameState.enemyList[index].frames=16;
-            }else{
-                //gameState.enemyList[index].frames--;
-            }
-            //mario->ySpeed = -4;
-            }
-            return;
-        }
-        if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
-            if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
-                    gameState.enemyList[index].direction=Enemy_Right;
-                    gameState.enemyList[index].xSpeed = 3.0;
-                }else{
-                    gameState.enemyList[index].direction=Enemy_Left;
-                    gameState.enemyList[index].xSpeed = -3.0;
-                }
-            gameState.enemyList[index].state = SLIDING;
-            gameState.enemyList[index].frames=16;
-
-            gameState.scoreCombo+=2;
-            int score = gameState.scoreCombo;
-            addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
-            mario->score+=scoreArray[score];
-        }
-        else if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SLIDING){
-            //gameState.enemyList[index].frames=0;
-            //gameState.enemyList[index].state=DEAD;
-            if(!gameState.enemyList[index].frames){
-            marioDamage(mario,index);
-            }
-            //stompEnemy(mario,index);
-        }
-    }
-    if(gameState.enemyList[index].id==ONEUP){
+void checkPowerUp(Player *mario,int index){
+        if(gameState.enemyList[index].id==ONEUP){
         addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),10);
         mario->lives++;
         DestroyEnemy(index);
@@ -258,6 +170,98 @@ void marioCollision(Player *mario,int index){
         mario->score+=scoreArray[5];
         DestroyEnemy(index);
     }
+}
+void stompAbleCollision(Player *mario,int index){
+        SDL_Log("enemy intersect");
+        if((mario->grounded||mario->ySpeed<0)&&(gameState.enemyList[index].state==ALIVE)){
+
+                marioDamage(mario,index);
+                return;
+        }
+        if((gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)){
+            if((mario->grounded||mario->ySpeed<0)&&gameState.enemyList[index].state==SLIDING&&!(mario->stompTimer)/*!(gameState.enemyList[index].frames)*/)
+            {
+                marioDamage(mario,index);
+                return;
+            }
+
+        }
+        if(!mario->grounded&&mario->ySpeed>0){//if falling
+
+                if(gameState.enemyList[index].state==SHELL){
+                    gameState.enemyList[index].state=SLIDING;
+                    mario->ySpeed=0;
+                    //gameState.enemyList[index].frames=16;
+                    if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
+                        gameState.enemyList[index].direction=Enemy_Right;
+                        gameState.enemyList[index].xSpeed=3.0;
+                    }else{
+                        gameState.enemyList[index].direction=Enemy_Left;
+                        gameState.enemyList[index].xSpeed= -3.0;
+                    }
+                    mario->stompTimer=14;
+                    gameState.scoreCombo+=2;
+                    if(gameState.scoreCombo>10){
+                        gameState.scoreCombo=10;
+                    }
+                    int score = gameState.scoreCombo;
+                    addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+                    mario->score+=scoreArray[score];
+                }else if(gameState.enemyList[index].state==ALIVE){
+                    stompEnemy(mario,index);
+                }else if(gameState.enemyList[index].state==SLIDING){
+                    if(!(mario->stompTimer)){
+                        stompEnemy(mario,index);
+                        //gameState.enemyList[index].frames=16;
+                    }
+                }
+                return;
+            }
+
+    if(mario->grounded&&(gameState.enemyList[index].id==GREENKOOPA||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE)&&gameState.enemyList[index].state==SHELL){
+        if(mario->marioEnemyHitbox.x+cameraPos<gameState.enemyList[index].hitBox.x){
+                gameState.enemyList[index].direction=Enemy_Right;
+                gameState.enemyList[index].xSpeed = 3.0;
+            }else{
+                gameState.enemyList[index].direction=Enemy_Left;
+                gameState.enemyList[index].xSpeed = -3.0;
+            }
+        gameState.enemyList[index].state = SLIDING;
+        //gameState.enemyList[index].frames=16;
+        mario->stompTimer=14;
+
+        gameState.scoreCombo+=2;
+        int score = gameState.scoreCombo;
+        addScoreBox((int)(gameState.enemyList[index].y),(int)(gameState.enemyList[index].x),score);
+        mario->score+=scoreArray[score];
+    }
+    else if(gameState.enemyList[index].state==SLIDING){
+        if(!(mario->stompTimer)/*!gameState.enemyList[index].frames*/){
+        marioDamage(mario,index);
+        }
+        //stompEnemy(mario,index);
+    }
+}
+
+void marioCollision(Player *mario,int index){
+
+    //42
+    if(gameState.enemyList[index].state==DEAD&&gameState.enemyList[index].rotState==ROT_FLIPPED){
+        return;
+    }
+
+    if(gameState.enemyList[index].id==PIRANHAPLANT||gameState.enemyList[index].id==SPINY){
+        marioDamage(mario,index);
+    }
+
+
+    if(gameState.enemyList[index].id==GOOMBA||gameState.enemyList[index].id==GREENKOOPA
+    ||gameState.enemyList[index].id==REDKOOPA||gameState.enemyList[index].id==BUZZYBEATLE
+    ||gameState.enemyList[index].id==GREENPARATROOPAJUMP)
+    {
+    stompAbleCollision(mario,index);
+    }
+checkPowerUp(mario,index);
 }
 
 meta_tile* powerUpPointer;

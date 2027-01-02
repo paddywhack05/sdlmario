@@ -206,6 +206,7 @@ typedef struct
     bool hasFire;
     int invincible;
     int starTimer;
+    int stompTimer;
     bool grounded;
     int groundPlatform;
     bool crouched;

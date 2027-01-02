@@ -617,7 +617,7 @@ void loadLevel(int level,int world){
 }
 void SDLCALL loadLevelFromDialogCallBack(void *userdata, const char * const *filelist, int filter){
     SDL_Log("call returned, %s",*filelist);
-    int *toggle = (int *)userdata;
+    bool *toggle = (bool *)userdata;
     *toggle=false;
 
     if(*filelist==NULL){

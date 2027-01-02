@@ -40,6 +40,7 @@ int main(int argc, char* argv[]){
         .isBig=false,
         .invincible=0,
         .starTimer=0,
+        .stompTimer=0,
         .hasFire=false,
         .grounded=false,
         .crouched=false,
@@ -202,6 +203,9 @@ void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_
             //star power 35 frame rules
         }
         frameRuleTick();
+        if(mario->stompTimer){
+            mario->stompTimer--;
+        }
         }
         updateAnimations(mario);
                 //for enemy collision
