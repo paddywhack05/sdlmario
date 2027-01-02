@@ -704,43 +704,22 @@ LevelTiles[HILLSLOPERIGHT].tile_frect.x+=17;
 LevelTiles[HILLPEAK]=LevelTiles[HILLMIDDLE];
 LevelTiles[HILLPEAK].tile_type=HILLPEAK;
 LevelTiles[HILLPEAK].tile_frect.y-=17;
-//!should probly use another system for this
-/*
-//GOOMBA
-LevelTiles[GOOMBA].layer=1;
-LevelTiles[GOOMBA].tile_type=GOOMBA;
-LevelTiles[GOOMBA].isFloor=false;
-LevelTiles[GOOMBA].interactable=false;
 
-LevelTiles[GOOMBA].tile_frect.w=16;
-LevelTiles[GOOMBA].tile_frect.h=16;
-LevelTiles[GOOMBA].tile_frect.x=0;
-LevelTiles[GOOMBA].tile_frect.y=16;
+//FLAGPOLETOP
+LevelTiles[FLAGPOLETOP].layer=1;
+LevelTiles[FLAGPOLETOP].tile_type=FLAGPOLETOP;
+LevelTiles[FLAGPOLETOP].isFloor=false;
+LevelTiles[FLAGPOLETOP].interactable=true;
+LevelTiles[FLAGPOLETOP].tile_Pallete=TILE_PIPES;
 
-//GREENKOOPA
-LevelTiles[GREENKOOPA].layer=1;
-LevelTiles[GREENKOOPA].tile_type=GREENKOOPA;
-LevelTiles[GREENKOOPA].isFloor=false;
-LevelTiles[GREENKOOPA].interactable=false;
+LevelTiles[FLAGPOLETOP].tile_frect.w=16;
+LevelTiles[FLAGPOLETOP].tile_frect.h=16;
+LevelTiles[FLAGPOLETOP].tile_frect.x=136;
+LevelTiles[FLAGPOLETOP].tile_frect.y=230;
 
-LevelTiles[GREENKOOPA].tile_frect.w=16;
-LevelTiles[GREENKOOPA].tile_frect.h=24;
-LevelTiles[GREENKOOPA].tile_frect.x=96;
-LevelTiles[GREENKOOPA].tile_frect.y=8;
+//FLAGPOLE
+LevelTiles[FLAGPOLE]=LevelTiles[FLAGPOLETOP];
+LevelTiles[FLAGPOLE].tile_type=FLAGPOLE;
+LevelTiles[FLAGPOLE].tile_frect.y+=17;
 
-//REDKOOPA
-LevelTiles[REDKOOPA]=LevelTiles[GREENKOOPA];
-LevelTiles[REDKOOPA].tile_type=REDKOOPA;
-
-//BUZZYBEATLE
-LevelTiles[BUZZYBEATLE].layer=1;
-LevelTiles[BUZZYBEATLE].tile_type=BUZZYBEATLE;
-LevelTiles[BUZZYBEATLE].isFloor=false;
-LevelTiles[BUZZYBEATLE].interactable=false;
-
-LevelTiles[BUZZYBEATLE].tile_frect.w=16;
-LevelTiles[BUZZYBEATLE].tile_frect.h=16;
-LevelTiles[BUZZYBEATLE].tile_frect.x=512;
-LevelTiles[BUZZYBEATLE].tile_frect.y=16;
-*/
 }

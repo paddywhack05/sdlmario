@@ -261,6 +261,7 @@ enum menuSelect{
     ONEPLAYER,
     TWOPLAYER,
     LEVELEDITOR,
+    LEVELSELECT,
 };
 extern game_t gameState;
 extern int scoreArray[11];

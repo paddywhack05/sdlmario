@@ -604,7 +604,8 @@ SDL_assert(lineNumHeaderData == 5 && fileRow > 0 && fileCol > 0);
 void loadLevel(int level,int world){
         //loadmap();
         //return;
-
+    gameState.level=level;
+    gameState.world=world;
     char *levelPath = SDL_malloc(PATHLEN);
     if(level==1&&world==1){
     SDL_snprintf(levelPath,PATHLEN,"%slevels/%d-%d-real.txt",SDL_GetBasePath(),world,level);
@@ -614,7 +615,22 @@ void loadLevel(int level,int world){
     loadLevelFile(levelPath);
     SDL_free(levelPath);
 }
+void SDLCALL loadLevelFromDialogCallBack(void *userdata, const char * const *filelist, int filter){
+    SDL_Log("call returned, %s",*filelist);
+    int *toggle = (int *)userdata;
+    *toggle=false;
 
+    if(*filelist==NULL){
+        //gameState.menuMode=ONEPLAYER; not needed only resets menu cursor
+        gameState.inMenu=true;
+        return;
+    }
+
+    char * levelPath = SDL_strdup(*filelist);
+    loadLevelFile(levelPath);
+    //gameState.menuMode=ONEPLAYER;//manageInput is run if in the menu make that false and the game freezes not in ONEPLAYER until this callback
+    gameState.inMenu=true;
+}
 void mapToLevelData(const char *path){
     size_t totalSize = ((((rows*cols)*2)*2)*3)+10;//the size is idk the biggest possible is all 3 digit nums which are represented as 111, so 4 chars total this is stupid
     char *LevelText = SDL_calloc(totalSize,sizeof(char));

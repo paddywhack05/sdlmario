@@ -122,6 +122,8 @@ enum tileTypes{
     HILLSLOPERIGHT,
     HILLPEAK,
 
+    FLAGPOLETOP,
+    FLAGPOLE,
     LEVELTILE_MAX,
 };
 enum tilePalletes{
@@ -144,6 +146,7 @@ void loadmap();
 void loadLevel(int level,int world);
 void loadLevelFile(const char *path);
 void mapToLevelData(const char *path);//im scared
+void SDLCALL loadLevelFromDialogCallBack(void *userdata, const char * const *filelist, int filter);
 extern meta_tile** tileMap;
 extern Uint8 **enemyMap;
 

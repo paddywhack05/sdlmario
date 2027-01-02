@@ -34,7 +34,7 @@ void manageInput(Player *mario,const bool *state){
     if(gameState.inMenu){
         if(state[SDL_SCANCODE_BACKSPACE]){
             if(backspaceHeld==false){
-            gameState.menuMode=(gameState.menuMode==LEVELEDITOR) ? ONEPLAYER : gameState.menuMode+1;
+            gameState.menuMode=(gameState.menuMode==LEVELSELECT) ? ONEPLAYER : gameState.menuMode+1;
         }
             backspaceHeld=true;
         }else{

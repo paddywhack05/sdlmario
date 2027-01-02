@@ -195,6 +195,9 @@ for (int i = 0;i<40;i++){
 
     int LevelEditorText[12]={L,E,V,E,L,-1,E,D,I,T,O,R};
     renderText(renderer,&LevelEditorText[0],12,&(SDL_FRect){.x=(88-RcameraPos),.y=176,.w=8,.h=8});
+
+    int LevelSelect[12]={L,E,V,E,L,-1,S,E,L,E,C,T};
+    renderText(renderer,&LevelSelect[0],12,&(SDL_FRect){.x=(88-RcameraPos),.y=192,.w=8,.h=8});
     //x0,y360
     //10*gameState.levelPallete
     SDL_FRect mushroomSelectFrect = {

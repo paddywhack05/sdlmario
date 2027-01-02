@@ -178,7 +178,6 @@ void renderEnemy(SDL_Renderer *renderer,int id,Enemy *enemy){
 }
 void renderFrenzy(SDL_Renderer *renderer,Enemy *enemy, int numSpawn,float xOffset){
     for(int i=0;i<numSpawn;i++){
-        SDL_Log("%d",i);
         renderEnemy(renderer,enemy->id,enemy);
         enemy->x+=xOffset;
     }
@@ -599,7 +598,6 @@ void enemySelect(SDL_Renderer *renderer,int tileX,int tileY,float xScaleFactor,f
         }
     }else if(mouseState.rMouseBtn){
         if(enemyMap[tileY][tileX+mapOffSet]!=editorState.selectedEnemy){
-        editorState.selectedEnemy = enemyMap[tileY][tileX+mapOffSet];
         }
     }
     
@@ -656,6 +654,9 @@ if(editorState.mode==EDITOR_TILEMODE){
 }else if(editorState.mode==EDITOR_ENEMYMODE){
         if(mouseState.lMouseBtn||mouseState.rMouseBtn){
         for(int i = editorState.enemyOffset;i<editorState.enemyOffset+NUM_BTNS;i++){
+            if(i>=ENEMYEND){
+                break;
+            }
             SDL_FRect btn = editorState.enemyButtons[i].btnFrect;
             if(mouseState.y>btn.y&&mouseState.y<btn.y+btn.h){
                 if(mouseState.x>btn.x&&mouseState.x<btn.w+btn.x){

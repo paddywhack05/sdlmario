@@ -60,7 +60,7 @@ int getEnemyMulti(int id,Enemy *enemy){
     break;
 
     default:
-
+        return 1;
     break;
     }
 }

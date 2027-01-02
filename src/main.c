@@ -72,15 +72,11 @@ int main(int argc, char* argv[]){
     //loadLevel(0,0);
     //loadLevel(55,0);
     char *levelPath = SDL_malloc(PATHLEN);
-    SDL_snprintf(levelPath,PATHLEN,"%slevels/editorExample.txt",SDL_GetBasePath());
+    SDL_snprintf(levelPath,PATHLEN,"%slevels/1-1-real.txt",SDL_GetBasePath());
     loadLevelFile(levelPath);
     SDL_free(levelPath);
 
-//gameState.levelPallete=UNDERWATER;
-    //marioPowerUp(&mario);
     marioPowerUp(&mario);
-    //marioSetStarPower(&mario);
-    //marioSetStarPower(&mario);
     bool spinLock=false;
     while (running) {
         bool wheelEvent=false;
@@ -132,7 +128,7 @@ int main(int argc, char* argv[]){
         exit:
         if(gameState.inMenu||gameState.menuMode==ONEPLAYER){
         runGame(&mario,renderer,keyboardState,windowTexture,window);
-        }else{
+        }else if(gameState.menuMode==LEVELEDITOR){
             static bool startUp=1;
             if(startUp==1){
                 initLevelEditor(renderer,window);
@@ -141,6 +137,19 @@ int main(int argc, char* argv[]){
             runLevelEditor(renderer,window,keyboardState,windowTexture);
         //renderLevelEditor(renderer);
             renderToWindow(renderer,windowTexture,window);
+        }else if(gameState.menuMode==LEVELSELECT){
+            static bool levelSelected = false;
+            if(levelSelected){
+                continue;
+            }
+            levelSelected=true;
+            char *newPath = SDL_malloc(PATHLEN);
+            SDL_snprintf(newPath,PATHLEN,"%slevels/",SDL_GetBasePath());
+            SDL_ShowOpenFileDialog(loadLevelFromDialogCallBack,&levelSelected,NULL,NULL,0,newPath,false);//callback flips levelSelected back and puts us back in menu mode
+            SDL_free(newPath);
+            continue;
+        }else if(gameState.menuMode==TWOPLAYER){
+            continue;
         }
 
 
@@ -163,9 +172,7 @@ int main(int argc, char* argv[]){
 
 void runGame(Player *mario,SDL_Renderer *renderer,const bool *keyboardState,SDL_Texture *windowTexture,SDL_Window *window){
     UpdatePrng();
-    for(int i = 0;i<7;i++){
-        //SDL_Log("rng%d: %d,",i,gameState.PRNG[i]);
-    }
+
     if(gameState.playerPause) return;
         SDL_PumpEvents();
         //frameRuleTick();
