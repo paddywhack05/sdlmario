@@ -559,6 +559,9 @@ SDL_assert(lineNumHeaderData == 5 && fileRow > 0 && fileCol > 0);
             break;
         }
         if(stringData[i]=='\n'){
+            if(mapCol==0){//break it on windows works on linux break it on linux works on windows so maybe this will fix it
+                continue;
+            }
             mapRow++;
             mapCol=0;
             if(mapRow>=15){
